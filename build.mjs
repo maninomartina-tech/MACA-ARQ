@@ -4,7 +4,8 @@
 import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-const OUT = "public";
+const PREVIEW = !!process.env.PREVIEW;
+const OUT = PREVIEW ? "preview" : "public";
 
 /* =========================================================
    CONFIGURACIÓN — completar antes de publicar
@@ -197,7 +198,11 @@ const NAV = [
 function layout({ route, title, description, body, claro = false, current }) {
   const depth = route ? route.split("/").filter(Boolean).length : 0;
   const R = depth ? "../".repeat(depth) : "./";
-  const link = p => (p ? R + p : R);
+  const link = p => {
+    if (!PREVIEW) return p ? R + p : R;
+    const [path, q] = (p || "").split("?");
+    return R + path + "index.html" + (q ? "?" + q : "");
+  };
   const marca = SITE.logo
     ? `<img src="${R}${SITE.logo}" alt="${SITE.nombre}" width="200" height="40">`
     : `<span class="marca-iso" aria-hidden="true"><span>M</span></span><span class="marca-txt"><strong>Manino Alemany</strong><small>arch studio</small></span>`;
@@ -222,6 +227,7 @@ function layout({ route, title, description, body, claro = false, current }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
+<meta name="claude:search" content="Sitio web de un estudio de arquitectura comercial y corporativa en borgoña y amarillo. Se recorre la portada, proyectos con filtros, casos, servicios, asesorías, método, estudio y contacto. Vista previa editable de un sitio institucional de arquitectura.">
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="website">
@@ -237,7 +243,7 @@ function layout({ route, title, description, body, claro = false, current }) {
 <link rel="stylesheet" href="${R}assets/styles.css">
 ${ld}
 </head>
-<body${claro ? ' class="claro"' : ""}>
+<body${claro ? ' class="claro"' : ""}${PREVIEW ? " data-preview" : ""}>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="header">
   <div class="wrap">
@@ -941,6 +947,7 @@ for (const p of pages) {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, layout(p));
 }
+if (!PREVIEW) {
 // 404 con rutas absolutas (se sirve desde cualquier profundidad)
 writeFileSync(join(OUT, "404.html"), layout(page404).replaceAll('href="./', 'href="/').replaceAll('src="./', 'src="/'));
 
@@ -948,5 +955,6 @@ writeFileSync(join(OUT, "404.html"), layout(page404).replaceAll('href="./', 'hre
 writeFileSync(join(OUT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `  <url><loc>${SITE.dominio}/${p.route}</loc></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE.dominio}/sitemap.xml\n`);
+}
 
 console.log(`✓ ${pages.length + 1} páginas generadas en ${OUT}/`);

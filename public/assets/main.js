@@ -118,6 +118,12 @@
       e.preventDefault();
       if (!form.reportValidity()) return;
       const btn = form.querySelector("[type=submit]");
+      if (document.body.hasAttribute("data-preview")) {
+        form.classList.add("enviado");
+        const ok = form.nextElementSibling;
+        if (ok) ok.querySelector("p").textContent = "Vista previa: el formulario se activa cuando la web se publique en Netlify. Nada fue enviado.";
+        return;
+      }
       btn.disabled = true; btn.textContent = "Enviando…";
       try {
         const res = await fetch("/", {
