@@ -863,3 +863,51 @@ a.celda:hover .celda-num { color: var(--tierra); transform: translateY(-6px) rot
 }
 .panel .media img { width: 100%; height: 100%; object-fit: cover; }
 .panel .media:has(img)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(29,5,9,.82) 0%, rgba(29,5,9,.35) 45%, rgba(29,5,9,0) 70%); pointer-events: none; }
+
+/* =========================================================
+   v4 — páginas internas con el lenguaje del inicio
+   ========================================================= */
+.hero-pagina .hero-contenido { min-height: 82svh; }
+.hero-pagina .hero-titular { font-size: clamp(2.2rem, 5.8vw, 6.4rem); }
+.hero-pagina .hero-gesto { margin-top: auto; }
+.hero-eyebrow { color: #fff; margin: 0; }
+.hero-eyebrow::before { background: currentColor; }
+.hero-eyebrow a { text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.5); }
+.js .hero-pagina .hero-titular span { animation-delay: .15s; }
+.js .hero-pagina .hero-titular .l2 { animation-delay: .27s; } .js .hero-pagina .hero-titular .l3 { animation-delay: .39s; }
+
+.sec-gesto { font-size: clamp(1.5rem, 2.2vw, 2rem); color: var(--tierra); margin: 0 0 4px; transform: rotate(-2deg); transform-origin: left; }
+.sec-claro2 { background: #EFEAE3; }
+
+/* Grilla de celdas reutilizable */
+.celdas-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); border-top: 1px solid rgba(68,14,24,.22); border-left: 1px solid rgba(68,14,24,.22); }
+.celdas-grid.c3 { --cols: 3; }
+.celdas-grid .celda { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 28px; min-height: clamp(200px, 18vw, 260px); padding: 22px; }
+.celdas-grid .celda-num { align-self: flex-end; order: -1; }
+.celdas-grid .celda-txt { max-width: 34ch; font-size: .88rem; line-height: 1.45; }
+.celdas-grid .celda-txt strong { font-family: var(--f-titulo); font-weight: 400; font-size: 1.25rem; line-height: 1.1; margin-bottom: 8px; color: var(--borgona); }
+.celdas-grid.larga .celda { min-height: 0; padding: 28px 24px 26px; }
+.celda-entrega { display: block; font-style: normal; margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(68,14,24,.18); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; opacity: .7; }
+.celdas-grid .celda:hover { background: rgba(255,255,255,.55); }
+.celdas-grid .celda:hover .celda-num { color: var(--tierra); transform: translateY(-6px) rotate(-4deg); }
+.sec-borgona .celdas-grid { border-color: rgba(248,238,174,.25); }
+.sec-borgona .celdas-grid .celda { border-color: rgba(248,238,174,.25); color: rgba(248,238,174,.85); }
+.sec-borgona .celdas-grid .celda-num { color: var(--tierra); }
+.sec-borgona .celdas-grid .celda-txt strong { color: var(--amarillo); }
+.sec-borgona .celdas-grid .celda:hover { background: rgba(248,238,174,.06); }
+@media (max-width: 1000px) { .celdas-grid, .celdas-grid.c3 { --cols: 2; } }
+@media (max-width: 560px) { .celdas-grid, .celdas-grid.c3 { --cols: 1; } .celdas-grid .celda { min-height: 0; } }
+
+/* Lista de servicios: números manuscritos */
+.servicio .num { font-family: var(--f-gesto); font-size: 2.4rem; font-weight: 400; color: var(--tierra); opacity: 1; line-height: .7; }
+.servicio.destacado { background: #EFEAE3; }
+
+/* Ficha del caso como rótulo de plano */
+.ficha-sec { padding: clamp(40px, 6vw, 72px) 0; }
+.rotulo-ficha { width: 100%; max-width: none; margin: 0; }
+.rotulo-ficha th { width: 12%; }
+@media (max-width: 760px) {
+  .rotulo-ficha, .rotulo-ficha tbody, .rotulo-ficha tr { display: block; }
+  .rotulo-ficha tr { display: grid; grid-template-columns: 38% 62%; }
+  .rotulo-ficha th { width: auto; }
+}

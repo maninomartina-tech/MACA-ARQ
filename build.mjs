@@ -756,6 +756,37 @@ const serviciosGrid = (link, R) => `
   </div>
 </section>`;
 
+
+/* ---------- Bloques compartidos con el inicio ---------- */
+const heroPagina = ({ R, foto, pos = "50% 50%", gesto, lineas, bajada = "", eyebrow = "", cta = "", label = "" }) => `
+<section class="hero hero-editorial hero-pagina">
+  <div class="hero-fondo" aria-hidden="true">${foto ? `<img src="${R}assets/${foto}" alt="" style="object-position:${pos}">` : HERO_ESCENA}</div>
+  <div class="wrap hero-contenido">
+    ${eyebrow ? `<p class="eyebrow hero-eyebrow">${eyebrow}</p>` : ""}
+    <p class="hero-gesto gesto">${gesto}</p>
+    <h1 class="hero-titular" aria-label="${esc(label || lineas.join(" "))}">${lineas.map((l, i) => `<span class="l${i + 1}" aria-hidden="true">${esc(l)}</span>`).join("")}</h1>
+    ${bajada || cta ? `<div class="hero-pie"><span></span><div class="hero-bajada">${bajada ? `<p>${bajada}</p>` : ""}${cta}</div></div>` : ""}
+  </div>
+</section>`;
+
+// Grilla de celdas con líneas finas y números manuscritos (misma familia que servicios del inicio)
+const celdas = (items, { cols = 4, oscura = null, larga = false } = {}) => `
+<div class="celdas-grid c${cols}${larga ? " larga" : ""}">
+  ${items.map((it, i) => `
+  <div class="celda rv" style="--d:${(i % cols) * 0.06}s">
+    <span class="celda-num">${it.n ?? String(i + 1).padStart(2, "0")}</span>
+    <span class="celda-txt"><strong>${esc(it.t)}</strong>${esc(it.d)}${it.e ? `<em class="celda-entrega">Entregable · ${esc(it.e)}</em>` : ""}</span>
+  </div>`).join("")}
+  ${oscura ? `<div class="celda celda-oscura rv"><p>${oscura.p}</p>${oscura.a || ""}</div>` : ""}
+</div>`;
+
+const encabezado = ({ eyebrow, gesto = "", titulo, id = "" }) => `
+<div class="sec-head">
+  <p class="eyebrow">${eyebrow}</p>
+  ${gesto ? `<p class="gesto sec-gesto">${gesto}</p>` : ""}
+  <h2${id ? ` id="${id}"` : ""} class="rv">${titulo}</h2>
+</div>`;
+
 /* =========================================================
    PÁGINAS
    ========================================================= */
@@ -839,13 +870,7 @@ pages.push({
   title: "Proyectos | Retail, gastronomía, corporativo y franquicias · Manino Alemany Arch Studio",
   description: "Casos de arquitectura comercial, gastronómica, corporativa y de franquicias en Mendoza y Santiago de Chile. Cada caso muestra desafío, decisiones y resultado.",
   body: (link, R) => `
-<section class="hero-int">
-  <div class="wrap">
-    <p class="eyebrow">Proyectos</p>
-    <h1>Casos que muestran criterio.</h1>
-    <p class="lead">Distintas marcas. Distintas formas de habitar. Cada caso cuenta el desafío, las decisiones y cómo se resolvió.</p>
-  </div>
-</section>
+${heroPagina({ R, foto: "proyectos/flores-en-fuego/salon.webp", pos: "50% 55%", gesto: "distintas formas de habitar", lineas: ["Casos que", "muestran", "criterio"], bajada: "Distintas marcas. Cada caso cuenta el desafío, las decisiones y cómo se resolvió." })}
 <section class="sec">
   <div class="wrap">
     <div class="filtros" data-filtros role="group" aria-label="Filtrar proyectos">
@@ -876,24 +901,19 @@ CASOS.forEach((c, idx) => {
     title: `${c.nombre} · ${c.ciudad} | ${c.tipologia} · Manino Alemany Arch Studio`,
     description: `${c.nombre} (${c.ciudad}, ${c.pais}): ${c.bajada} Caso de ${c.tipologia.toLowerCase()} por Manino Alemany Arch Studio.`,
     body: (link, R) => `
-<section class="hero-int">
+${heroPagina({ R, foto: c.impacto && c.impacto.src, pos: c.impacto && c.impacto.pos, eyebrow: `<a href="${link("proyectos/")}">Proyectos</a> / ${esc(c.tipologia)}`, gesto: esc(c.ciudad.toLowerCase()), lineas: [c.nombre], bajada: esc(c.bajada) })}
+
+<section class="sec ficha-sec">
   <div class="wrap">
-    <p class="eyebrow"><a href="${link("proyectos/")}" style="text-decoration:none">Proyectos</a> / ${esc(c.tipologia)}</p>
-    <h1>${esc(c.nombre)}</h1>
-    <p class="lead">${esc(c.bajada)}</p>
-    <dl class="ficha">
-      <div><dt>Ciudad</dt><dd>${esc(c.ciudad)}, ${esc(c.pais)}</dd></div>
-      <div><dt>Tipología</dt><dd>${esc(c.tipologia)}</dd></div>
-      <div><dt>Superficie</dt><dd>${pend(c.m2)}</dd></div>
-      <div><dt>Año · Estado</dt><dd>${c.anio || c.estado ? esc([c.anio, c.estado].filter(Boolean).join(" · ")) : pend(null)}</dd></div>
-    </dl>
+    <table class="rotulo rotulo-ficha rv">
+      <tr><th>Proyecto</th><td>${esc(c.nombre)}</td><th>Tipología</th><td>${esc(c.tipologia)}</td></tr>
+      <tr><th>Ciudad</th><td>${esc(c.ciudad)}, ${esc(c.pais)}</td><th>Superficie</th><td>${pend(c.m2)}</td></tr>
+      <tr><th>Estudio</th><td>Manino Alemany Arch Studio</td><th>Año · Estado</th><td>${c.anio || c.estado ? esc([c.anio, c.estado].filter(Boolean).join(" · ")) : pend(null)}</td></tr>
+    </table>
   </div>
 </section>
-<div class="wrap caso-cover">${c.impacto
-  ? `<div class="media">${img(R, c.impacto.src, `${c.nombre}, ${c.ciudad}`, ` style="object-position:${c.impacto.pos || "50% 50%"}"`)}</div>`
-  : ph(`${c.nombre} · imagen de impacto`, c.variante)}</div>
 
-<section class="sec">
+<section class="sec" style="padding-top:0">
   <div class="wrap">
     <div class="relato rv">
       <h2>El desafío</h2>
@@ -944,31 +964,23 @@ pages.push({
   current: "servicios/",
   title: "Servicios | Arquitectura comercial, gastronómica, corporativa y franquicias · Mendoza",
   description: "Diseño de locales comerciales, arquitectura gastronómica y corporativa, franquicias, identidad espacial, proyecto ejecutivo y asesorías para locales en Mendoza y Chile.",
-  body: link => `
-<section class="hero-int">
-  <div class="wrap">
-    <p class="eyebrow">Servicios</p>
-    <h1>Lo que hacemos.</h1>
-    <p class="lead">Diseñamos espacios que reúnen identidad, operación y experiencia, adaptando el alcance a cada marca y a cada etapa del proyecto.</p>
-  </div>
-</section>
+  body: (link, R) => `
+${heroPagina({ R, foto: "proyectos/ai-sushi/tubos.webp", pos: "40% 50%", gesto: "identidad, operación y experiencia", lineas: ["Lo que", "hacemos"], bajada: "Diseñamos espacios que reúnen identidad, operación y experiencia, adaptando el alcance a cada marca y a cada etapa." })}
 <section class="sec">
   <div class="wrap">
+    ${encabezado({ eyebrow: "Servicios", gesto: "siete formas de acompañarte", titulo: "Un mismo criterio, distintas escalas." })}
     ${listaServicios(link, { abrirPrimero: true })}
   </div>
 </section>
-<section class="sec sec-amarillo">
+<section class="sec sec-claro2">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Para quién trabajamos</p>
-      <h2>Marcas en distintas etapas.</h2>
-    </div>
-    <div class="tarjetas x4">
-      <div class="tarjeta rv"><h3>Primer local</h3><p>Emprendedores que abren su primer espacio y necesitan que identidad y operación arranquen alineadas.</p></div>
-      <div class="tarjeta rv" style="--d:.06s"><h3>Marcas que evolucionan</h3><p>Marcas consolidadas que necesitan renovar su espacio sin perder reconocimiento.</p></div>
-      <div class="tarjeta rv" style="--d:.12s"><h3>Cadenas y franquicias</h3><p>Conceptos replicables con criterios claros de adaptación por formato.</p></div>
-      <div class="tarjeta rv" style="--d:.18s"><h3>Empresas y hospitality</h3><p>Empresas que quieren expresar su cultura, y operadores gastronómicos y de hospitalidad.</p></div>
-    </div>
+    ${encabezado({ eyebrow: "Para quién trabajamos", gesto: "cada marca en su momento", titulo: "Marcas en distintas etapas." })}
+    ${celdas([
+      { t: "Primer local", d: "Emprendedores que abren su primer espacio y necesitan que identidad y operación arranquen alineadas." },
+      { t: "Marcas que evolucionan", d: "Marcas consolidadas que necesitan renovar su espacio sin perder reconocimiento." },
+      { t: "Cadenas y franquicias", d: "Conceptos replicables con criterios claros de adaptación por formato." },
+      { t: "Empresas y hospitality", d: "Empresas que quieren expresar su cultura, y operadores gastronómicos y de hospitalidad." },
+    ])}
   </div>
 </section>
 <section class="sec sec-borgona">
@@ -991,22 +1003,14 @@ pages.push({
   current: "asesorias/",
   title: "Asesorías para locales comerciales | ¿Por qué tu local no funciona? · Manino Alemany",
   description: "Diagnóstico espacial y operativo para locales existentes o por abrir en Mendoza: layout, recorridos, exhibición, iluminación e identidad. Recomendaciones priorizadas.",
-  body: link => `
-<section class="hero-int">
-  <div class="wrap">
-    <p class="eyebrow">Asesorías comerciales</p>
-    <h1>¿Por qué tu local no funciona?</h1>
-    <p class="lead">No siempre necesitás empezar de cero. A veces, necesitás entender qué no está funcionando.</p>
-    <div class="btns" style="margin-top:32px">
-      <a class="btn btn-primario" href="#solicitar">Solicitá una asesoría <span class="flecha">→</span></a>
-    </div>
-  </div>
-</section>
+  body: (link, R) => `
+${heroPagina({ R, foto: "proyectos/michela/salon.webp", pos: "50% 60%", eyebrow: "Asesorías comerciales", gesto: "no siempre hay que empezar de cero", lineas: ["¿Por qué", "tu local", "no funciona?"], bajada: "A veces, necesitás entender qué no está funcionando.", cta: `<a class="btn btn-blanco" href="#solicitar">Solicitá una asesoría</a>` })}
 
 <section class="sec">
   <div class="wrap cols-2">
     <div>
       <p class="eyebrow">Para quién</p>
+      <p class="gesto sec-gesto">antes de invertir</p>
       <h2 class="rv" style="font-size:clamp(1.8rem,3.4vw,2.8rem);margin-bottom:28px">Marcas que necesitan claridad antes de invertir.</h2>
       <ul class="lista-check">
         <li>Locales existentes con problemas de circulación, exhibición, atención, distribución u operación.</li>
@@ -1030,16 +1034,13 @@ pages.push({
 
 <section class="sec sec-borgona">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Cómo funciona</p>
-      <h2>Cuatro pasos, sin exigir un proyecto integral.</h2>
-    </div>
-    <div class="tarjetas x4">
-      <div class="tarjeta rv"><span class="num">1</span><h3>Conversación</h3><p>Conversación y diagnóstico inicial con Macarena.</p></div>
-      <div class="tarjeta rv" style="--d:.06s"><span class="num">2</span><h3>Revisión</h3><p>Revisión del local, fotos o planos; presencial o remota según acuerdo.</p></div>
-      <div class="tarjeta rv" style="--d:.12s"><span class="num">3</span><h3>Recomendaciones</h3><p>Recomendaciones priorizadas y próximos pasos.</p></div>
-      <div class="tarjeta rv" style="--d:.18s"><span class="num">4</span><h3>Si hace falta</h3><p>Propuesta de proyecto integral independiente.</p></div>
-    </div>
+    ${encabezado({ eyebrow: "Cómo funciona", gesto: "paso a paso", titulo: "Cuatro pasos, sin exigir un proyecto integral." })}
+    ${celdas([
+      { t: "Conversación", d: "Conversación y diagnóstico inicial con Macarena." },
+      { t: "Revisión", d: "Revisión del local, fotos o planos; presencial o remota según acuerdo." },
+      { t: "Recomendaciones", d: "Recomendaciones priorizadas y próximos pasos." },
+      { t: "Si hace falta", d: "Propuesta de proyecto integral independiente." },
+    ])}
   </div>
 </section>
 
@@ -1082,33 +1083,25 @@ pages.push({
   current: "metodo/",
   title: "Método | Del boceto a la obra · Manino Alemany Arch Studio",
   description: "Escuchar, interpretar, diseñar, documentar, materializar y evolucionar: el proceso de Manino Alemany Arch Studio para espacios comerciales y corporativos.",
-  body: link => `
-<section class="hero-int">
-  <div class="wrap">
-    <p class="eyebrow">Método</p>
-    <h1>Del boceto a la obra.</h1>
-    <p class="lead">Cada decisión tiene un motivo. Nuestro proceso combina exploración creativa y planificación técnica.</p>
-  </div>
-</section>
+  body: (link, R) => `
+${heroPagina({ R, foto: "proyectos/ai-sushi/linea-luz.webp", pos: "50% 45%", gesto: "cada decisión tiene un motivo", lineas: ["Del boceto", "a la obra"], bajada: "Nuestro proceso combina exploración creativa y planificación técnica." })}
 ${laminaProceso(link)}
-<section class="sec" style="padding-top:0">
+<section class="sec">
   <div class="wrap">
-    ${bloquePasos()}
+    ${encabezado({ eyebrow: "Las seis etapas", gesto: "en detalle", titulo: "Qué pasa en cada etapa." })}
+    ${celdas(PASOS.map(p => ({ n: p.n, t: p.t, d: p.d, e: p.e })), { cols: 3, larga: true })}
     <p class="aviso" style="margin-top:48px">El alcance se adapta a cada proyecto: podés contratar etapas puntuales o el proceso completo. Acompañamiento presencial o remoto según ubicación.</p>
   </div>
 </section>
-<section class="sec sec-amarillo">
+<section class="sec sec-claro2">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Cuatro pilares</p>
-      <h2>Lo que sostiene cada proyecto.</h2>
-    </div>
-    <div class="pilares">
-      <div class="pilar rv"><h3>Estrategia</h3><p>Negocio, público, operación y contexto.</p></div>
-      <div class="pilar rv" style="--d:.06s"><h3>Identidad</h3><p>Concepto, recorrido, materialidad, iluminación y atmósfera.</p></div>
-      <div class="pilar rv" style="--d:.12s"><h3>Arquitectura</h3><p>Diseño, documentación, coordinación y ejecución según alcance.</p></div>
-      <div class="pilar rv" style="--d:.18s"><h3>Cercanía</h3><p>Escucha directa de Macarena y capacidad para revelar necesidades no detectadas.</p></div>
-    </div>
+    ${encabezado({ eyebrow: "Cuatro pilares", gesto: "lo que no cambia", titulo: "Lo que sostiene cada proyecto." })}
+    ${celdas([
+      { t: "Estrategia", d: "Negocio, público, operación y contexto." },
+      { t: "Identidad", d: "Concepto, recorrido, materialidad, iluminación y atmósfera." },
+      { t: "Arquitectura", d: "Diseño, documentación, coordinación y ejecución según alcance." },
+      { t: "Cercanía", d: "Escucha directa de Macarena y capacidad para revelar necesidades no detectadas." },
+    ])}
   </div>
 </section>
 <section class="sec sec-borgona">
@@ -1125,18 +1118,13 @@ pages.push({
   current: "estudio/",
   title: "Estudio | Macarena Manino Alemany, arquitecta · Mendoza",
   description: "Macarena Manino Alemany, arquitecta y fundadora de Manino Alemany Arch Studio. Arquitectura, identidad y estrategia para marcas en Argentina y Chile.",
-  body: link => `
-<section class="hero-int">
-  <div class="wrap">
-    <p class="eyebrow">Estudio</p>
-    <h1>Hola, soy Macarena.</h1>
-    <p class="lead">Mi trabajo empieza mucho antes de dibujar: empieza por escucharte.</p>
-  </div>
-</section>
+  body: (link, R) => `
+${heroPagina({ R, foto: "proyectos/flores-en-fuego/mesa.webp", pos: "50% 55%", eyebrow: "Estudio", gesto: "hola, soy Macarena", lineas: ["Mi trabajo", "empieza antes", "de dibujar"], label: "Hola, soy Macarena. Mi trabajo empieza mucho antes de dibujar.", bajada: "Empieza por escucharte." })}
 <section class="sec estudio">
   <div class="wrap">
     <div class="rv">${ph("Retrato de Macarena", "v-tierra")}</div>
     <div>
+      <p class="gesto sec-gesto rv">una historia de escucha</p>
       <p class="rv" style="font-size:1.15rem">Soy Macarena Manino Alemany, arquitecta y fundadora de Manino Alemany Arch Studio. Mi manera de entender la arquitectura nace de observar cómo vivimos, viajamos y nos relacionamos con los lugares. Cada cultura, cada material y cada encuentro me recuerda que el espacio tiene la capacidad de transformar nuestra experiencia.</p>
       <p class="rv muted">Desde Mendoza, desarrollamos proyectos que vinculan arquitectura, identidad y estrategia. Nos especializamos en espacios comerciales y corporativos, acompañando a las marcas en la creación de ambientes que expresen quiénes son y cómo quieren conectar con las personas.</p>
       <p class="rv muted">Aunque somos un equipo, acompaño personalmente cada proyecto. Escucho, pregunto y busco entender qué necesita cambiar, incluso cuando el problema todavía no está claro. Trabajamos con una mirada colaborativa, sensible y técnicamente rigurosa.</p>
@@ -1162,11 +1150,12 @@ pages.push({
       </div>
       <p class="lead muted">De Mendoza a Santiago: gastronomía, retail, franquicias y espacios de bienestar.</p>
     </div>
-    <div class="secuencia">
-      <div class="rv">${ph("Equipo / proceso de trabajo", "v-arena")}</div>
-      <div class="rv">${ph("Detalle de planos", "v-gris")}</div>
-      <div class="rv">${ph("Visita de obra", "v-noche")}</div>
-      <div class="rv">${ph("Materiales y muestras", "v-tierra")}</div>
+    <div class="fotos-caso">
+      <figure class="rv ancho">${img(R, "proyectos/ai-sushi/recorrido.webp", "AI Sushi, Mendoza: pared de círculos iluminados")}</figure>
+      <figure class="rv">${img(R, "proyectos/michela/mostrador.webp", "Michela, Guaymallén: mostrador curvo frente al arco rojo")}</figure>
+      <figure class="rv">${img(R, "proyectos/flores-en-fuego/barra.webp", "Flores en Fuego, Mendoza: barra bajo luz roja")}</figure>
+      <figure class="rv">${img(R, "proyectos/ai-sushi/tubos-aro.webp", "AI Sushi: tubos bordó y aro de luz")}</figure>
+      <figure class="rv">${img(R, "proyectos/michela/silla.webp", "Michela: silla de terciopelo rojo")}</figure>
     </div>
     <div class="btns" style="margin-top:48px">
       <a class="btn btn-borgona" href="${link("proyectos/")}">Ver proyectos <span class="flecha">→</span></a>
