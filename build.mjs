@@ -201,7 +201,6 @@ const ICONOS = [
   `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="22" width="16" height="20"/><rect x="24" y="22" width="16" height="20"/><rect x="42" y="22" width="16" height="20"/><path d="M14 48 V54 H50 V48" stroke-dasharray="3 3"/></svg>`,
 ];
 
-const CURVA = `<svg class="curva" viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke="#F8EEAE" stroke-width="2"><path d="M0 300 C 150 120 300 480 450 300 S 600 120 700 260"/><path d="M0 340 C 150 160 300 520 450 340 S 600 160 700 300"/><path d="M0 380 C 150 200 300 560 450 380 S 600 200 700 340"/><path d="M0 420 C 150 240 300 600 450 420 S 600 240 700 380"/></svg>`;
 
 
 /* =========================================================
@@ -227,7 +226,7 @@ const INTRO_CAPAS = [
   { bg: "#2A080E", m: "axono", c: "#CB9A62" },
   { bg: "#8F2A3E" },
   { bg: "#440E18", m: "ovalos", c: "#F5F4F2" },
-  { bg: "#E8B983", m: "curvas", c: "#741D2F" },
+  { bg: "#E8B983" },
   { bg: "#4D4D4D" },
   { bg: "#F8EEAE", m: "medios", c: "#440E18" },
   { bg: "#440E18", m: "iso", c: "#F8EEAE" },
@@ -841,7 +840,6 @@ pages.push({
   description: "Casos de arquitectura comercial, gastronómica, corporativa y de franquicias en Mendoza y Santiago de Chile. Cada caso muestra desafío, decisiones y resultado.",
   body: (link, R) => `
 <section class="hero-int">
-  ${CURVA}
   <div class="wrap">
     <p class="eyebrow">Proyectos</p>
     <h1>Casos que muestran criterio.</h1>
@@ -879,7 +877,6 @@ CASOS.forEach((c, idx) => {
     description: `${c.nombre} (${c.ciudad}, ${c.pais}): ${c.bajada} Caso de ${c.tipologia.toLowerCase()} por Manino Alemany Arch Studio.`,
     body: (link, R) => `
 <section class="hero-int">
-  ${CURVA}
   <div class="wrap">
     <p class="eyebrow"><a href="${link("proyectos/")}" style="text-decoration:none">Proyectos</a> / ${esc(c.tipologia)}</p>
     <h1>${esc(c.nombre)}</h1>
@@ -949,7 +946,6 @@ pages.push({
   description: "Diseño de locales comerciales, arquitectura gastronómica y corporativa, franquicias, identidad espacial, proyecto ejecutivo y asesorías para locales en Mendoza y Chile.",
   body: link => `
 <section class="hero-int">
-  ${CURVA}
   <div class="wrap">
     <p class="eyebrow">Servicios</p>
     <h1>Lo que hacemos.</h1>
@@ -997,7 +993,6 @@ pages.push({
   description: "Diagnóstico espacial y operativo para locales existentes o por abrir en Mendoza: layout, recorridos, exhibición, iluminación e identidad. Recomendaciones priorizadas.",
   body: link => `
 <section class="hero-int">
-  ${CURVA}
   <div class="wrap">
     <p class="eyebrow">Asesorías comerciales</p>
     <h1>¿Por qué tu local no funciona?</h1>
@@ -1089,7 +1084,6 @@ pages.push({
   description: "Escuchar, interpretar, diseñar, documentar, materializar y evolucionar: el proceso de Manino Alemany Arch Studio para espacios comerciales y corporativos.",
   body: link => `
 <section class="hero-int">
-  ${CURVA}
   <div class="wrap">
     <p class="eyebrow">Método</p>
     <h1>Del boceto a la obra.</h1>
@@ -1133,7 +1127,6 @@ pages.push({
   description: "Macarena Manino Alemany, arquitecta y fundadora de Manino Alemany Arch Studio. Arquitectura, identidad y estrategia para marcas en Argentina y Chile.",
   body: link => `
 <section class="hero-int">
-  ${CURVA}
   <div class="wrap">
     <p class="eyebrow">Estudio</p>
     <h1>Hola, soy Macarena.</h1>
@@ -1192,7 +1185,6 @@ pages.push({
   description: "Contanos sobre tu local, oficina o marca. Arquitectura comercial y corporativa en Mendoza y Chile. Formulario, WhatsApp e Instagram.",
   body: link => `
 <section class="hero-int contacto-final" style="padding-bottom:clamp(80px,10vw,140px)">
-  ${CURVA}
   <div class="wrap contacto-grid">
 ${contactoIntro({ h1: true, eyebrow: "Contacto", pre: "empecemos por entenderlo", titulo: "¿Qué querés que las personas sientan cuando entren a tu espacio?", texto: "¿Tenés un local que no funciona como esperabas o una marca que necesita su propio lugar? Contanos qué sucede.", extra: `<p style="margin-top:28px"><a class="btn btn-linea" href="${link("asesorias/")}">¿Buscás una asesoría puntual? →</a></p>` })}
     <div>${formulario({ id: "contacto" })}</div>
@@ -1208,7 +1200,6 @@ const page404 = {
   description: "La página que buscás no existe.",
   body: link => `
 <section class="hero-int" style="min-height:80vh;display:flex;align-items:center">
-  ${CURVA}
   <div class="wrap">
     <p class="eyebrow">404</p>
     <h1>Este espacio todavía no existe.</h1>

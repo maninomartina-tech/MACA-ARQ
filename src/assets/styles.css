@@ -157,11 +157,6 @@ button { font: inherit; color: inherit; }
     radial-gradient(90% 70% at 100% 0%, rgba(248, 238, 174, .18) 0%, transparent 60%),
     var(--c1, #440e18);
 }
-.media.ph::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .22;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%23F8EEAE' stroke-width='1.2'%3E%3Cpath d='M-40 420 C 120 300 240 520 380 380 S 600 260 680 340'/%3E%3Cpath d='M-40 460 C 120 340 240 560 380 420 S 600 300 680 380'/%3E%3Cpath d='M-40 500 C 120 380 240 600 380 460 S 600 340 680 420'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: cover;
-}
 .media .ph-label {
   position: absolute; left: 16px; bottom: 14px; right: 16px;
   font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; opacity: .8;
@@ -196,7 +191,6 @@ button { font: inherit; color: inherit; }
 .hero-int { background: var(--borgona); color: var(--amarillo); padding: 170px 0 clamp(60px, 9vw, 110px); position: relative; overflow: hidden; }
 .hero-int h1 { font-size: clamp(2.4rem, 5.6vw, 5.2rem); max-width: 16ch; margin-bottom: 24px; }
 .hero-int .lead { opacity: .9; }
-.hero-int .curva { position: absolute; right: -10%; bottom: -30%; width: 60%; opacity: .14; pointer-events: none; }
 
 /* ---------- Secciones ---------- */
 section { position: relative; }
