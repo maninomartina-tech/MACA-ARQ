@@ -52,6 +52,16 @@ const CASOS = [
       "Atmósfera construida desde la luz, los materiales y el recorrido.",
     ],
     galeria: ["Planta general", "Escena del salón", "Detalle de atmósfera", "Recorrido"],
+    cover: "proyectos/flores-en-fuego/barra.webp",
+    impacto: { src: "proyectos/flores-en-fuego/salon.webp", pos: "50% 55%" },
+    fotos: [
+      { src: "proyectos/flores-en-fuego/barra.webp", alt: "Barra con banquetas rojas, cava de vinos y vegetación seca suspendida bajo luz roja" },
+      { src: "proyectos/flores-en-fuego/salon.webp", alt: "Salón longitudinal con barra a un lado, mesas de madera y apliques de ramas en la pared", f: "ancho" },
+      { src: "proyectos/flores-en-fuego/mesa.webp", alt: "Mesa de madera con lámpara de mesa encendida y sillas de esterilla en penumbra cálida", f: "ancho" },
+      { src: "proyectos/flores-en-fuego/pasillo.webp", alt: "Recorrido entre mesas con apliques de ramas, neón rojo y piso calcáreo junto a la barra" },
+      { src: "proyectos/flores-en-fuego/neon-florecer.webp", alt: "Neón «Flor es ser florecer» sobre muro de ladrillo con malla metálica", f: "mitad" },
+      { src: "proyectos/flores-en-fuego/neon-fuego.webp", alt: "Neón «Es fuego y a mí me gusta arder» en un muro oscuro", f: "mitad" },
+    ],
   },
   {
     slug: "bollo-guella",
@@ -894,7 +904,7 @@ CASOS.forEach((c, idx) => {
   <div class="wrap">
     <p class="eyebrow">Secuencia · plano, detalle y resultado</p>
     ${c.fotos
-      ? `<div class="fotos-caso">${c.fotos.map((f, i) => `<figure class="rv" style="--d:${(i % 3) * 0.08}s">${img(R, f.src, f.alt)}</figure>`).join("")}</div>`
+      ? `<div class="fotos-caso${c.fotos.some(f => f.f) ? "" : " escalonado"}">${c.fotos.map((f, i) => `<figure class="rv${f.f ? " " + f.f : ""}" style="--d:${(i % 3) * 0.08}s">${img(R, f.src, f.alt)}</figure>`).join("")}</div>`
       : `<div class="secuencia">
       ${c.galeria.map((g, i) => `<div class="rv" style="--d:${(i % 2) * 0.1}s">${ph(g, ["v-gris", "v-arena", "v-tierra", c.variante][i])}</div>`).join("")}
     </div>`}
