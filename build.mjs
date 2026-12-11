@@ -769,6 +769,23 @@ const heroPagina = ({ R, foto, pos = "50% 50%", gesto, lineas, bajada = "", eyeb
   </div>
 </section>`;
 
+
+// Llamado a la acción: un arco con foto, centrado, con línea de piso
+const ctaArco = ({ R, foto = "", pos = "50% 50%", gesto, titulo, botones, id = "" }) => `
+<section class="sec cta-arco-sec"${id ? ` aria-labelledby="${id}"` : ""}>
+  <div class="wrap">
+    <div class="cta-arco rv">
+      ${foto ? `<img class="cta-arco-foto" src="${R}assets/${foto}" alt="" style="object-position:${pos}" loading="lazy">` : ""}
+      <div class="cta-arco-txt">
+        <p class="gesto">${gesto}</p>
+        <h2${id ? ` id="${id}"` : ""}>${titulo}</h2>
+        <div class="cta-arco-btns">${botones.map(b => `<a class="btn ${b.linea ? "btn-linea-clara" : "btn-blanco"}" href="${b.href}">${b.t}</a>`).join("")}</div>
+      </div>
+    </div>
+    <span class="cta-arco-piso" aria-hidden="true"></span>
+  </div>
+</section>`;
+
 // Grilla de celdas con líneas finas y números manuscritos (misma familia que servicios del inicio)
 const celdas = (items, { cols = 4, oscura = null, larga = false } = {}) => `
 <div class="celdas-grid c${cols}${larga ? " larga" : ""}">
@@ -843,15 +860,7 @@ ${laminaProceso(link, { home: true })}
 
 ${estudioDibujado(link)}
 
-<section class="sec sec-tierra" aria-labelledby="ase-t">
-  <div class="wrap cta-banda">
-    <div>
-      <p class="eyebrow">Asesorías comerciales</p>
-      <h2 id="ase-t" class="rv">¿Tenés un local que no funciona como esperabas?</h2>
-    </div>
-    <a class="btn btn-borgona" href="${link("asesorias/")}">Reservar asesoría <span class="flecha">→</span></a>
-  </div>
-</section>
+${ctaArco({ R, id: "ase-t", foto: "proyectos/michela/mostrador.webp", pos: "50% 40%", gesto: "asesorías comerciales", titulo: "¿Tenés un local que no funciona como esperabas?", botones: [{ t: "Reservar asesoría", href: link("asesorias/") }] })}
 
 <section class="sec sec-borgona contacto-final" id="contacto" aria-labelledby="cont-t">
   <div class="wrap contacto-grid">
@@ -881,12 +890,7 @@ ${heroPagina({ R, foto: "proyectos/flores-en-fuego/salon.webp", pos: "50% 55%", 
     <p class="nota-residencial">También desarrollamos proyectos residenciales seleccionados. <a href="${link("contacto/")}">Consultanos</a>.</p>
   </div>
 </section>
-<section class="sec sec-borgona">
-  <div class="wrap cta-banda">
-    <h2>¿Tu marca necesita un espacio con identidad propia?</h2>
-    <a class="btn btn-primario" href="${link("contacto/")}">Hablemos de tu proyecto <span class="flecha">→</span></a>
-  </div>
-</section>`,
+${ctaArco({ R, foto: "proyectos/flores-en-fuego/neon-florecer.webp", pos: "50% 45%", gesto: "tu marca, tu lugar", titulo: "¿Tu marca necesita un espacio con identidad propia?", botones: [{ t: "Hablemos de tu proyecto", href: link("contacto/") }] })}`,
 });
 
 /* ---------- CASOS ---------- */
@@ -940,12 +944,7 @@ ${heroPagina({ R, foto: c.impacto && c.impacto.src, pos: c.impacto && c.impacto.
   </div>
 </section>
 
-<section class="sec sec-tierra">
-  <div class="wrap cta-banda">
-    <h2>¿Tu proyecto tiene un desafío parecido?</h2>
-    <a class="btn btn-borgona" href="${link(`contacto/?tipo=${encodeURIComponent(SERVICIOS.find(s => s.id === (c.cats.includes("corporativo") ? "corporativa" : c.cats.includes("gastronomia") ? "gastronomia" : "comercial")).t)}`)}">Hablemos de tu proyecto <span class="flecha">→</span></a>
-  </div>
-</section>
+${ctaArco({ R, foto: c.cover || "", gesto: "¿algo parecido?", titulo: "¿Tu proyecto tiene un desafío parecido?", botones: [{ t: "Hablemos de tu proyecto", href: link(`contacto/?tipo=${encodeURIComponent(SERVICIOS.find(s => s.id === (c.cats.includes("corporativo") ? "corporativa" : c.cats.includes("gastronomia") ? "gastronomia" : "comercial")).t)}`) }] })}
 
 <section class="sec" style="padding:60px 0">
   <div class="wrap caso-nav">
@@ -981,18 +980,7 @@ ${heroPagina({ R, foto: "proyectos/ai-sushi/tubos.webp", pos: "40% 50%", gesto: 
     ])}
   </div>
 </section>
-<section class="sec sec-borgona">
-  <div class="wrap cta-banda">
-    <div>
-      <p class="eyebrow">¿Cómo trabajamos?</p>
-      <h2>Seis etapas, un alcance a medida.</h2>
-    </div>
-    <div class="btns">
-      <a class="btn btn-linea" href="${link("metodo/")}">Ver el método</a>
-      <a class="btn btn-primario" href="${link("contacto/")}">Hablemos de tu proyecto <span class="flecha">→</span></a>
-    </div>
-  </div>
-</section>`,
+${ctaArco({ R, foto: "proyectos/ai-sushi/pared-circulos.webp", pos: "50% 40%", gesto: "¿cómo trabajamos?", titulo: "Seis etapas, un alcance a medida.", botones: [{ t: "Hablemos de tu proyecto", href: link("contacto/") }, { t: "Ver el método", href: link("metodo/"), linea: true }] })}`,
 });
 
 /* ---------- ASESORÍAS ---------- */
@@ -1101,12 +1089,7 @@ ${laminaProceso(link)}
     ])}
   </div>
 </section>
-<section class="sec sec-borgona">
-  <div class="wrap cta-banda">
-    <h2>El primer paso es una conversación.</h2>
-    <a class="btn btn-primario" href="${link("contacto/")}">Hablemos de tu proyecto <span class="flecha">→</span></a>
-  </div>
-</section>`,
+${ctaArco({ R, foto: "proyectos/michela/plantas.webp", pos: "50% 35%", gesto: "empecemos", titulo: "El primer paso es una conversación.", botones: [{ t: "Hablemos de tu proyecto", href: link("contacto/") }] })}`,
 });
 
 /* ---------- ESTUDIO ---------- */
