@@ -1,23 +1,92 @@
 {
   "inicio": {
-    "portada": { "imagen": "assets/hero.webp", "encuadre": "centro" },
-    "servicios": { "imagen": "", "encuadre": "centro" },
-    "estudio": { "imagen": "", "encuadre": "centro" }
+    "portada": {
+      "imagen": "assets/hero.webp",
+      "encuadre": "centro"
+    },
+    "servicios": {
+      "imagen": "",
+      "encuadre": "centro"
+    },
+    "estudio": {
+      "imagen": "",
+      "encuadre": "centro"
+    }
   },
-  "proyectos": { "portada": { "imagen": "assets/proyectos/flores-en-fuego/salon.webp", "encuadre": "centro" } },
-  "servicios": { "portada": { "imagen": "assets/proyectos/ai-sushi/tubos.webp", "encuadre": "izquierda" } },
-  "asesorias": { "portada": { "imagen": "assets/proyectos/michela/salon.webp", "encuadre": "abajo" } },
-  "metodo": { "portada": { "imagen": "assets/proyectos/ai-sushi/linea-luz.webp", "encuadre": "centro" } },
+  "proyectos": {
+    "portada": {
+      "imagen": "assets/proyectos/flores-en-fuego/salon.webp",
+      "encuadre": "centro"
+    }
+  },
+  "servicios": {
+    "portada": {
+      "imagen": "assets/proyectos/ai-sushi/tubos.webp",
+      "encuadre": "izquierda"
+    }
+  },
+  "asesorias": {
+    "portada": {
+      "imagen": "assets/proyectos/michela/salon.webp",
+      "encuadre": "abajo"
+    }
+  },
+  "metodo": {
+    "portada": {
+      "imagen": "assets/proyectos/ai-sushi/linea-luz.webp",
+      "encuadre": "centro"
+    }
+  },
   "estudio": {
-    "portada": { "imagen": "assets/proyectos/flores-en-fuego/mesa.webp", "encuadre": "centro" },
-    "retrato": { "imagen": "", "encuadre": "centro" },
+    "portada": {
+      "imagen": "assets/proyectos/flores-en-fuego/mesa.webp",
+      "encuadre": "centro"
+    },
+    "retrato": {
+      "imagen": "",
+      "encuadre": "centro"
+    },
     "galeria": [
-      { "imagen": "assets/proyectos/ai-sushi/recorrido.webp", "descripcion": "AI Sushi, Mendoza: pared de círculos iluminados", "formato": "ancho" },
-      { "imagen": "assets/proyectos/michela/mostrador.webp", "descripcion": "Michela, Guaymallén: mostrador curvo frente al arco rojo", "formato": "vertical" },
-      { "imagen": "assets/proyectos/flores-en-fuego/barra.webp", "descripcion": "Flores en Fuego, Mendoza: barra bajo luz roja", "formato": "vertical" },
-      { "imagen": "assets/proyectos/ai-sushi/tubos-aro.webp", "descripcion": "AI Sushi: tubos bordó y aro de luz", "formato": "vertical" },
-      { "imagen": "assets/proyectos/michela/silla.webp", "descripcion": "Michela: silla de terciopelo rojo", "formato": "vertical" }
+      {
+        "imagen": "assets/proyectos/ai-sushi/recorrido.webp",
+        "descripcion": "AI Sushi, Mendoza: pared de círculos iluminados",
+        "formato": "ancho"
+      },
+      {
+        "imagen": "assets/proyectos/michela/mostrador.webp",
+        "descripcion": "Michela, Guaymallén: mostrador curvo frente al arco rojo",
+        "formato": "vertical"
+      },
+      {
+        "imagen": "assets/proyectos/flores-en-fuego/barra.webp",
+        "descripcion": "Flores en Fuego, Mendoza: barra bajo luz roja",
+        "formato": "vertical"
+      },
+      {
+        "imagen": "assets/proyectos/ai-sushi/tubos-aro.webp",
+        "descripcion": "AI Sushi: tubos bordó y aro de luz",
+        "formato": "vertical"
+      },
+      {
+        "imagen": "assets/proyectos/michela/silla.webp",
+        "descripcion": "Michela: silla de terciopelo rojo",
+        "formato": "vertical"
+      }
     ]
   },
-  "intro": { "imagenes": [] }
+  "intro": {
+    "imagenes": [
+      "assets/proyectos/flores-en-fuego/barra.webp",
+      "assets/proyectos/ai-sushi/banqueta.webp",
+      "assets/proyectos/michela/mostrador.webp",
+      "assets/proyectos/flores-en-fuego/neon-florecer.webp",
+      "assets/proyectos/ai-sushi/tubos-aro.webp",
+      "assets/proyectos/michela/silla.webp",
+      "assets/proyectos/flores-en-fuego/pasillo.webp",
+      "assets/proyectos/ai-sushi/pared-circulos.webp",
+      "assets/proyectos/michela/curva.webp",
+      "assets/proyectos/flores-en-fuego/mesa.webp",
+      "assets/proyectos/ai-sushi/linea-luz.webp"
+    ]
+  }
 }

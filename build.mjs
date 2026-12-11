@@ -219,7 +219,7 @@ const INTRO_BASE = [
 // Si desde /admin se cargan fotos para la intro, se intercalan con los bloques de color (el último, el isotipo, se mantiene)
 const INTRO_FOTOS = (IMG.intro?.imagenes || []).map(x => typeof x === "string" ? x : x && x.imagen).filter(Boolean);
 const INTRO_CAPAS = INTRO_FOTOS.length
-  ? INTRO_BASE.map((k, i) => (i % 2 === 1 && i < INTRO_BASE.length - 1) ? { bg: k.bg, img: INTRO_FOTOS[((i - 1) / 2) % INTRO_FOTOS.length] } : k)
+  ? INTRO_BASE.map((k, i) => i < INTRO_BASE.length - 1 ? { bg: k.bg, img: INTRO_FOTOS[i % INTRO_FOTOS.length] } : k)
   : INTRO_BASE;
 const introHTML = R => `
 <div class="intro" aria-hidden="true">
