@@ -32,3 +32,17 @@ Inicio · Proyectos (filtros) · 5 casos con URL propia · Servicios · Asesorí
 Frase "Espacios con intención." → capas que se apilan y crecen → logo → se abre la web (~5 s).
 Se muestra al entrar por primera vez en la sesión y en cada recarga; se saltea con el botón o Esc, y no aparece si el dispositivo pide reducir animaciones.
 Para poner fotos: en `build.mjs`, `INTRO_CAPAS`, agregar `img: "assets/proyectos/archivo.webp"` a cada capa.
+
+## Panel de imágenes (/admin)
+
+Las imágenes de proyectos y páginas se cargan desde `https://<dominio>/admin` (Decap CMS).
+
+- Contenido: `content/paginas.json` y `content/proyectos/<slug>.json`.
+- Las fotos subidas quedan en `src/assets/uploads/`; Netlify las optimiza al servirlas.
+- Cada "Publicar" hace un commit en GitHub y Netlify vuelve a generar el sitio (~1 min).
+
+Configuración única:
+1. Publicar el repo en Netlify (rama `claude/eager-hypatia-puwlsp`).
+2. En GitHub → Settings → Developer settings → OAuth Apps → New: callback `https://api.netlify.com/auth/done`.
+3. En Netlify → Site configuration → Access & security → OAuth → Install provider → GitHub, con el Client ID y Secret.
+4. Quien edite necesita una cuenta de GitHub con permiso de escritura en el repo.

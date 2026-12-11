@@ -1,7 +1,7 @@
 // Generador estático sin dependencias: `node build.mjs` → carpeta public/
 // Todo el contenido sale del Brief web (dic. 2026). Datos marcados "A confirmar"
 // deben validarse con Macarena antes de publicar (brief p. 14).
-import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync } from "node:fs";
+import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const PREVIEW = !!process.env.PREVIEW;
@@ -17,7 +17,6 @@ const SITE = {
   whatsapp: "", // TODO: número del estudio en formato internacional, ej. 5492611234567
   email: "",    // TODO: email del estudio
   ciudad: "Mendoza, Argentina",
-  heroImg: "assets/hero.webp",  // TODO: foto/render de portada a pantalla completa, ej. "assets/hero.webp"
   logo: "assets/logo.svg", // logo oficial extraído en vector del manual (p. 10); toma el color del texto
 };
 
@@ -52,16 +51,6 @@ const CASOS = [
       "Atmósfera construida desde la luz, los materiales y el recorrido.",
     ],
     galeria: ["Planta general", "Escena del salón", "Detalle de atmósfera", "Recorrido"],
-    cover: "proyectos/flores-en-fuego/barra.webp",
-    impacto: { src: "proyectos/flores-en-fuego/salon.webp", pos: "50% 55%" },
-    fotos: [
-      { src: "proyectos/flores-en-fuego/barra.webp", alt: "Barra con banquetas rojas, cava de vinos y vegetación seca suspendida bajo luz roja" },
-      { src: "proyectos/flores-en-fuego/salon.webp", alt: "Salón longitudinal con barra a un lado, mesas de madera y apliques de ramas en la pared", f: "ancho" },
-      { src: "proyectos/flores-en-fuego/mesa.webp", alt: "Mesa de madera con lámpara de mesa encendida y sillas de esterilla en penumbra cálida", f: "ancho" },
-      { src: "proyectos/flores-en-fuego/pasillo.webp", alt: "Recorrido entre mesas con apliques de ramas, neón rojo y piso calcáreo junto a la barra" },
-      { src: "proyectos/flores-en-fuego/neon-florecer.webp", alt: "Neón «Flor es ser florecer» sobre muro de ladrillo con malla metálica", f: "mitad" },
-      { src: "proyectos/flores-en-fuego/neon-fuego.webp", alt: "Neón «Es fuego y a mí me gusta arder» en un muro oscuro", f: "mitad" },
-    ],
   },
   {
     slug: "bollo-guella",
@@ -104,19 +93,6 @@ const CASOS = [
       "Criterios de adaptación por superficie para replicar el concepto.",
     ],
     galeria: ["Antes / después del formato", "Salón", "Detalle de texturas", "Criterios por superficie"],
-    cover: "proyectos/ai-sushi/banqueta.webp",
-    impacto: { src: "proyectos/ai-sushi/tubos.webp", pos: "50% 45%" },
-    fotos: [
-      { src: "proyectos/ai-sushi/recorrido.webp", alt: "Recorrido junto a la barra, con pared bordó de círculos iluminados con el logo AI y una persona en movimiento", f: "ancho" },
-      { src: "proyectos/ai-sushi/pared-circulos.webp", alt: "Pared bordó perforada con círculos espejados e iluminados con el logo AI frente a mesas redondas" },
-      { src: "proyectos/ai-sushi/banqueta.webp", alt: "Banqueta gris con respaldo bordó, revestimiento de azulejo negro y lámpara lineal de neón sobre tubos colgantes" },
-      { src: "proyectos/ai-sushi/salon.webp", alt: "Salón con muro gris texturado, líneas de luz verticales y banqueta corrida" },
-      { src: "proyectos/ai-sushi/linea-luz.webp", alt: "Mesa de madera y sillas de respaldo redondo junto a una línea de luz embutida en el muro" },
-      { src: "proyectos/ai-sushi/tubos.webp", alt: "Cielorraso de tubos bordó suspendidos con un aro de luz", f: "pleno" },
-      { src: "proyectos/ai-sushi/tubos-aro.webp", alt: "Tubos bordó colgantes y aro de luz sobre la barra de azulejo negro" },
-      { src: "proyectos/ai-sushi/cenital.webp", alt: "Vista cenital de la lámpara lineal curva y los tubos del cielorraso" },
-      { src: "proyectos/ai-sushi/entre-tubos.webp", alt: "La pared de círculos con el logo AI vista entre los tubos verticales" },
-    ],
   },
   {
     slug: "michela",
@@ -138,16 +114,6 @@ const CASOS = [
       "Cada requerimiento de elaboración convertido en una decisión de diseño.",
     ],
     galeria: ["Espacio de atención", "Área de producción", "Detalle de identidad", "Exhibición"],
-    cover: "proyectos/michela/mostrador.webp",
-    impacto: { src: "proyectos/michela/salon.webp", pos: "50% 62%" },
-    fotos: [
-      { src: "proyectos/michela/mostrador.webp", alt: "Mostrador curvo en madera clara frente al arco de azulejos rojos con el cartel de Michela" },
-      { src: "proyectos/michela/salon.webp", alt: "Salón con banqueta corrida, mesas de madera, sillas de terciopelo rojo y plantas colgantes" },
-      { src: "proyectos/michela/curva.webp", alt: "Detalle del canto curvo del mostrador de madera" },
-      { src: "proyectos/michela/silla.webp", alt: "Silla de terciopelo rojo y mesa redonda de madera vistas desde arriba" },
-      { src: "proyectos/michela/plantas.webp", alt: "Plantas colgantes en macetas de fibra bajo luz cálida" },
-      { src: "proyectos/michela/escena.webp", alt: "Persona sentada en la banqueta del salón, con el cartel de Michela de fondo" },
-    ],
   },
   {
     slug: "jm-alamo",
@@ -171,6 +137,25 @@ const CASOS = [
     galeria: ["Recepción", "Planta", "Detalle de curvas", "Consultorio"],
   },
 ];
+
+/* ---------- Imágenes editables desde /admin (carpeta content/) ---------- */
+const leerJSON = (f, def) => existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : def;
+const ENCUADRE = { centro: "50% 50%", arriba: "50% 25%", abajo: "50% 75%", izquierda: "30% 50%", derecha: "70% 50%" };
+const enc = e => ENCUADRE[e] || ENCUADRE.centro;
+const IMG = leerJSON("content/paginas.json", {});
+const foto = (o) => (o && o.imagen) ? { src: o.imagen, pos: enc(o.encuadre) } : null;
+CASOS.forEach(c => {
+  const d = leerJSON(`content/proyectos/${c.slug}.json`, {});
+  if (d.franja) c.cover = d.franja;
+  if (d.principal && d.principal.imagen) c.impacto = foto(d.principal);
+  const g = (d.galeria || []).filter(x => x.imagen);
+  if (g.length) c.fotos = g.map(x => ({ src: x.imagen, alt: x.descripcion || `${c.nombre}, ${c.ciudad}`, f: x.formato && x.formato !== "vertical" ? x.formato : undefined }));
+});
+// Ruta de imagen relativa a la raíz del sitio (acepta "assets/...", "/assets/..." o "proyectos/...")
+const ruta = f => { f = String(f || "").replace(/^\/+/, ""); return f.startsWith("assets/") ? f : "assets/" + f; };
+// Las fotos subidas desde el panel llegan sin optimizar: en Netlify se sirven redimensionadas y en webp por su Image CDN.
+const srcImg = (R, f) => { const r = ruta(f); return !PREVIEW && r.startsWith("assets/uploads/") ? `/.netlify/images?url=/${encodeURI(r)}&w=2000&q=80&fm=webp` : R + r; };
+
 
 const SERVICIOS = [
   { n: "01", t: "Arquitectura comercial & retail", d: "Diseño de locales, tiendas, showrooms y puntos de venta. Estudiamos el layout, la circulación, la exhibición, la fachada y la experiencia del cliente para construir espacios coherentes con la identidad y el funcionamiento de cada negocio.", id: "comercial", c: "Locales, tiendas, showrooms y puntos de venta." },
@@ -217,7 +202,7 @@ const M = {
   axono: c => `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="${c}" stroke-width="3"><path d="M200 90 L340 170 L200 250 L60 170Z"/><path d="M60 170 V330 L200 410 V250 M340 170 V330 L200 410"/><path d="M130 210 V300 M270 210 V300 M200 130 L270 170" stroke-dasharray="5 7"/></svg>`,
   iso: (c, R) => `<svg viewBox="0 0 168 161" preserveAspectRatio="xMidYMid meet" style="color:${c};width:62%;height:62%;margin:auto"><use href="${R}${SITE.logo}#iso"/></svg>`,
 };
-const INTRO_CAPAS = [
+const INTRO_BASE = [
   { bg: "#440E18", m: "plano", c: "#F8EEAE" },
   { bg: "#741D2F" },
   { bg: "#F8EEAE", m: "arcos", c: "#440E18" },
@@ -231,13 +216,18 @@ const INTRO_CAPAS = [
   { bg: "#F8EEAE", m: "medios", c: "#440E18" },
   { bg: "#440E18", m: "iso", c: "#F8EEAE" },
 ];
+// Si desde /admin se cargan fotos para la intro, se intercalan con los bloques de color (el último, el isotipo, se mantiene)
+const INTRO_FOTOS = (IMG.intro?.imagenes || []).map(x => typeof x === "string" ? x : x && x.imagen).filter(Boolean);
+const INTRO_CAPAS = INTRO_FOTOS.length
+  ? INTRO_BASE.map((k, i) => (i % 2 === 1 && i < INTRO_BASE.length - 1) ? { bg: k.bg, img: INTRO_FOTOS[((i - 1) / 2) % INTRO_FOTOS.length] } : k)
+  : INTRO_BASE;
 const introHTML = R => `
 <div class="intro" aria-hidden="true">
   <div class="intro-marco">
     <span class="intro-linea arriba"></span><span class="intro-linea abajo"></span>
     <p class="intro-frase"><span>Espacios</span> <span>con intención.</span></p>
     <div class="intro-capas">
-      ${INTRO_CAPAS.map(k => `<div class="capa" style="background:${k.bg}">${k.img ? `<img src="${R}${k.img}" alt="">` : k.m ? M[k.m](k.c, R) : ""}</div>`).join("")}
+      ${INTRO_CAPAS.map(k => `<div class="capa" style="background:${k.bg}">${k.img ? `<img src="${srcImg(R, k.img)}" alt="">` : k.m ? M[k.m](k.c, R) : ""}</div>`).join("")}
     </div>
     <div class="intro-logo">
       <svg class="logo" viewBox="0 0 659 161"><use href="${R}${SITE.logo}#logo"/></svg>
@@ -258,7 +248,7 @@ const waUrl = (msg = "Hola Macarena, quiero contarte sobre mi proyecto.") =>
 const ph = (label, variante = "", ar = "") =>
   `<div class="media ph ${variante}"${ar ? ` style="--ar:${ar}"` : ""} role="img" aria-label="${esc(label)} (imagen pendiente)"><span class="ph-label">${esc(label)}</span></div>`;
 
-const img = (R, f, alt, extra = "") => `<img src="${R}assets/${f}" alt="${esc(alt)}" loading="lazy" decoding="async"${extra}>`;
+const img = (R, f, alt, extra = "") => `<img src="${srcImg(R, f)}" alt="${esc(alt)}" loading="lazy" decoding="async"${extra}>`;
 const pend = v => v ? esc(v) : `<span class="pend">A confirmar</span>`;
 
 /* =========================================================
@@ -658,7 +648,7 @@ const estudioDibujado = link => `
 <section class="sec dibujado" aria-labelledby="est-t">
   <div class="wrap dibujado-grid">
     <figure class="composicion rv">
-      <div class="composicion-foto">${ph("Retrato de Macarena / espacio real", "v-arena")}</div>
+      <div class="composicion-foto">${foto(IMG.inicio?.estudio) ? `<div class="media">${img("./", IMG.inicio.estudio.imagen, "Macarena Manino Alemany", ` style="object-position:${enc(IMG.inicio.estudio.encuadre)}"`)}</div>` : ph("Retrato de Macarena / espacio real", "v-arena")}</div>
       ${BOCETO}
       <p class="composicion-manuscrito gesto" aria-hidden="true"><span>Una historia de</span><span>escucha,</span><span>materia</span><span>y colaboración.</span></p>
     </figure>
@@ -737,7 +727,7 @@ const serviciosGrid = (link, R) => `
       <h2 id="serv-t" class="rv servicios-ed-logo"><span class="sr-only">Lo que hacemos en Manino Alemany</span><svg viewBox="0 0 659 161" aria-hidden="true"><use href="${R}${SITE.logo}#logo"/></svg></h2>
       <p class="rv">Diseñamos espacios que reúnen identidad, operación y experiencia, adaptando el alcance a cada marca y a cada etapa del proyecto.</p>
       <div class="servicios-ed-foto rv">
-        ${ph("Detalle de obra / materialidad", "v-tierra")}
+        ${foto(IMG.inicio?.servicios) ? `<div class="media">${img(R, IMG.inicio.servicios.imagen, "Detalle de obra", ` style="object-position:${enc(IMG.inicio.servicios.encuadre)}"`)}</div>` : ph("Detalle de obra / materialidad", "v-tierra")}
         <svg class="boceto boceto-mini" viewBox="0 0 300 220" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           ${trazo("M20 200 C90 198 200 199 290 196")}
           ${trazo("M40 198 C40 150 41 110 40 80 C42 40 110 38 112 80 C113 120 112 160 113 197")}
@@ -764,7 +754,7 @@ const serviciosGrid = (link, R) => `
 /* ---------- Bloques compartidos con el inicio ---------- */
 const heroPagina = ({ R, foto, pos = "50% 50%", gesto, lineas, bajada = "", eyebrow = "", cta = "", label = "" }) => `
 <section class="hero hero-editorial hero-pagina">
-  <div class="hero-fondo" aria-hidden="true">${foto ? `<img src="${R}assets/${foto}" alt="" style="object-position:${pos}">` : HERO_ESCENA}</div>
+  <div class="hero-fondo" aria-hidden="true">${foto ? `<img src="${srcImg(R, foto)}" alt="" style="object-position:${pos}">` : HERO_ESCENA}</div>
   <div class="wrap hero-contenido">
     ${eyebrow ? `<p class="eyebrow hero-eyebrow">${eyebrow}</p>` : ""}
     <p class="hero-gesto gesto">${gesto}</p>
@@ -808,7 +798,7 @@ pages.push({
   description: "Estudio de arquitectura en Mendoza especializado en espacios comerciales, corporativos y experiencias de marca. Retail, gastronomía, franquicias y asesorías para locales.",
   body: (link, R) => `
 <section class="hero hero-editorial" aria-label="Presentación">
-  <div class="hero-fondo" aria-hidden="true">${SITE.heroImg ? `<img src="${SITE.heroImg}" alt="">` : HERO_ESCENA}</div>
+  <div class="hero-fondo" aria-hidden="true">${foto(IMG.inicio?.portada) ? `<img src="${srcImg(R, IMG.inicio.portada.imagen)}" alt=""${IMG.inicio.portada.encuadre && IMG.inicio.portada.encuadre !== "centro" ? ` style="object-position:${enc(IMG.inicio.portada.encuadre)}"` : ""}>` : HERO_ESCENA}</div>
   <div class="wrap hero-contenido">
     <p class="hero-gesto gesto">espacios con intención</p>
     <h1 class="hero-titular" aria-label="Creamos universos de marca a través de la arquitectura.">
@@ -867,7 +857,7 @@ pages.push({
   title: "Proyectos | Retail, gastronomía, corporativo y franquicias · Manino Alemany Arch Studio",
   description: "Casos de arquitectura comercial, gastronómica, corporativa y de franquicias en Mendoza y Santiago de Chile. Cada caso muestra desafío, decisiones y resultado.",
   body: (link, R) => `
-${heroPagina({ R, foto: "proyectos/flores-en-fuego/salon.webp", pos: "50% 55%", gesto: "distintas formas de habitar", lineas: ["Casos que", "muestran", "criterio"], bajada: "Distintas marcas. Cada caso cuenta el desafío, las decisiones y cómo se resolvió." })}
+${heroPagina({ R, foto: foto(IMG.proyectos?.portada)?.src, pos: foto(IMG.proyectos?.portada)?.pos, gesto: "distintas formas de habitar", lineas: ["Casos que", "muestran", "criterio"], bajada: "Distintas marcas. Cada caso cuenta el desafío, las decisiones y cómo se resolvió." })}
 <section class="sec">
   <div class="wrap">
     <div class="filtros" data-filtros role="group" aria-label="Filtrar proyectos">
@@ -950,7 +940,7 @@ pages.push({
   title: "Servicios | Arquitectura comercial, gastronómica, corporativa y franquicias · Mendoza",
   description: "Diseño de locales comerciales, arquitectura gastronómica y corporativa, franquicias, identidad espacial, proyecto ejecutivo y asesorías para locales en Mendoza y Chile.",
   body: (link, R) => `
-${heroPagina({ R, foto: "proyectos/ai-sushi/tubos.webp", pos: "40% 50%", gesto: "identidad, operación y experiencia", lineas: ["Lo que", "hacemos"], bajada: "Diseñamos espacios que reúnen identidad, operación y experiencia, adaptando el alcance a cada marca y a cada etapa." })}
+${heroPagina({ R, foto: foto(IMG.servicios?.portada)?.src, pos: foto(IMG.servicios?.portada)?.pos, gesto: "identidad, operación y experiencia", lineas: ["Lo que", "hacemos"], bajada: "Diseñamos espacios que reúnen identidad, operación y experiencia, adaptando el alcance a cada marca y a cada etapa." })}
 <section class="sec">
   <div class="wrap">
     ${encabezado({ eyebrow: "Servicios", gesto: "siete formas de acompañarte", titulo: "Un mismo criterio, distintas escalas." })}
@@ -978,7 +968,7 @@ pages.push({
   title: "Asesorías para locales comerciales | ¿Por qué tu local no funciona? · Manino Alemany",
   description: "Diagnóstico espacial y operativo para locales existentes o por abrir en Mendoza: layout, recorridos, exhibición, iluminación e identidad. Recomendaciones priorizadas.",
   body: (link, R) => `
-${heroPagina({ R, foto: "proyectos/michela/salon.webp", pos: "50% 60%", eyebrow: "Asesorías comerciales", gesto: "no siempre hay que empezar de cero", lineas: ["¿Por qué", "tu local", "no funciona?"], bajada: "A veces, necesitás entender qué no está funcionando.", cta: `<a class="btn btn-blanco" href="#solicitar">Solicitá una asesoría</a>` })}
+${heroPagina({ R, foto: foto(IMG.asesorias?.portada)?.src, pos: foto(IMG.asesorias?.portada)?.pos, eyebrow: "Asesorías comerciales", gesto: "no siempre hay que empezar de cero", lineas: ["¿Por qué", "tu local", "no funciona?"], bajada: "A veces, necesitás entender qué no está funcionando.", cta: `<a class="btn btn-blanco" href="#solicitar">Solicitá una asesoría</a>` })}
 
 <section class="sec">
   <div class="wrap cols-2">
@@ -1057,7 +1047,7 @@ pages.push({
   title: "Método | Del boceto a la obra · Manino Alemany Arch Studio",
   description: "Escuchar, interpretar, diseñar, documentar, materializar y evolucionar: el proceso de Manino Alemany Arch Studio para espacios comerciales y corporativos.",
   body: (link, R) => `
-${heroPagina({ R, foto: "proyectos/ai-sushi/linea-luz.webp", pos: "50% 45%", gesto: "cada decisión tiene un motivo", lineas: ["Del boceto", "a la obra"], bajada: "Nuestro proceso combina exploración creativa y planificación técnica." })}
+${heroPagina({ R, foto: foto(IMG.metodo?.portada)?.src, pos: foto(IMG.metodo?.portada)?.pos, gesto: "cada decisión tiene un motivo", lineas: ["Del boceto", "a la obra"], bajada: "Nuestro proceso combina exploración creativa y planificación técnica." })}
 ${laminaProceso(link)}
 <section class="sec">
   <div class="wrap">
@@ -1086,10 +1076,10 @@ pages.push({
   title: "Estudio | Macarena Manino Alemany, arquitecta · Mendoza",
   description: "Macarena Manino Alemany, arquitecta y fundadora de Manino Alemany Arch Studio. Arquitectura, identidad y estrategia para marcas en Argentina y Chile.",
   body: (link, R) => `
-${heroPagina({ R, foto: "proyectos/flores-en-fuego/mesa.webp", pos: "50% 55%", eyebrow: "Estudio", gesto: "hola, soy Macarena", lineas: ["Mi trabajo", "empieza antes", "de dibujar"], label: "Hola, soy Macarena. Mi trabajo empieza mucho antes de dibujar.", bajada: "Empieza por escucharte." })}
+${heroPagina({ R, foto: foto(IMG.estudio?.portada)?.src, pos: foto(IMG.estudio?.portada)?.pos, eyebrow: "Estudio", gesto: "hola, soy Macarena", lineas: ["Mi trabajo", "empieza antes", "de dibujar"], label: "Hola, soy Macarena. Mi trabajo empieza mucho antes de dibujar.", bajada: "Empieza por escucharte." })}
 <section class="sec estudio">
   <div class="wrap">
-    <div class="rv">${ph("Retrato de Macarena", "v-tierra")}</div>
+    <div class="rv">${foto(IMG.estudio?.retrato) ? `<div class="media">${img(R, IMG.estudio.retrato.imagen, "Retrato de Macarena Manino Alemany", ` style="object-position:${enc(IMG.estudio.retrato.encuadre)}"`)}</div>` : ph("Retrato de Macarena", "v-tierra")}</div>
     <div>
       <p class="gesto sec-gesto rv">una historia de escucha</p>
       <p class="rv" style="font-size:1.15rem">Soy Macarena Manino Alemany, arquitecta y fundadora de Manino Alemany Arch Studio. Mi manera de entender la arquitectura nace de observar cómo vivimos, viajamos y nos relacionamos con los lugares. Cada cultura, cada material y cada encuentro me recuerda que el espacio tiene la capacidad de transformar nuestra experiencia.</p>
@@ -1118,11 +1108,7 @@ ${heroPagina({ R, foto: "proyectos/flores-en-fuego/mesa.webp", pos: "50% 55%", e
       <p class="lead muted">De Mendoza a Santiago: gastronomía, retail, franquicias y espacios de bienestar.</p>
     </div>
     <div class="fotos-caso">
-      <figure class="rv ancho">${img(R, "proyectos/ai-sushi/recorrido.webp", "AI Sushi, Mendoza: pared de círculos iluminados")}</figure>
-      <figure class="rv">${img(R, "proyectos/michela/mostrador.webp", "Michela, Guaymallén: mostrador curvo frente al arco rojo")}</figure>
-      <figure class="rv">${img(R, "proyectos/flores-en-fuego/barra.webp", "Flores en Fuego, Mendoza: barra bajo luz roja")}</figure>
-      <figure class="rv">${img(R, "proyectos/ai-sushi/tubos-aro.webp", "AI Sushi: tubos bordó y aro de luz")}</figure>
-      <figure class="rv">${img(R, "proyectos/michela/silla.webp", "Michela: silla de terciopelo rojo")}</figure>
+      ${(IMG.estudio?.galeria || []).filter(x => x.imagen).map(x => `<figure class="rv${x.formato && x.formato !== "vertical" ? " " + x.formato : ""}">${img(R, x.imagen, x.descripcion || "Proyecto de Manino Alemany Arch Studio")}</figure>`).join("")}
     </div>
     <div class="btns" style="margin-top:48px">
       <a class="btn btn-borgona" href="${link("proyectos/")}">Ver proyectos <span class="flecha">→</span></a>
@@ -1172,6 +1158,7 @@ const page404 = {
 if (existsSync(OUT)) rmSync(OUT, { recursive: true });
 mkdirSync(OUT, { recursive: true });
 cpSync("src/assets", join(OUT, "assets"), { recursive: true });
+if (!PREVIEW) cpSync("src/admin", join(OUT, "admin"), { recursive: true });
 
 for (const p of pages) {
   const file = join(OUT, p.route, "index.html");

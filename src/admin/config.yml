@@ -1,0 +1,238 @@
+# Panel de imágenes (Decap CMS). Se abre en https://<dominio>/admin/
+locale: "es"
+backend:
+  name: github
+  repo: maninomartina-tech/MACA-ARQ
+  branch: claude/eager-hypatia-puwlsp
+  commit_messages:
+    create: "Panel: crear {{slug}}"
+    update: "Panel: actualizar imágenes de {{slug}}"
+    uploadMedia: "Panel: subir {{path}}"
+    deleteMedia: "Panel: borrar {{path}}"
+media_folder: "src/assets/uploads"
+public_folder: "assets/uploads"
+site_url: "https://mmaninoarchstudio.com.ar"
+display_url: "https://mmaninoarchstudio.com.ar"
+
+collections:
+  - name: "proyectos"
+    label: "Proyectos"
+    label_singular: "Proyecto"
+    description: "Fotos de cada caso: la vertical de la franja del inicio, la principal (portada del caso y tarjeta) y la galería."
+    editor: { preview: false }
+    files:
+      - label: "Flores en Fuego"
+        name: "flores-en-fuego"
+        file: "content/proyectos/flores-en-fuego.json"
+        fields:
+          - { label: "Foto vertical (franja del inicio)", name: "franja", widget: "image", required: false, choose_url: false, hint: "Vertical. Se ve como arco en la franja de proyectos del inicio." }
+          - label: "Foto principal"
+            name: "principal"
+            widget: "object"
+            hint: "Horizontal. Portada del caso y tarjeta en la página Proyectos."
+            fields:
+              - { label: "Imagen", name: "imagen", widget: "image", required: false, choose_url: false }
+              - { label: "Encuadre", name: "encuadre", widget: "select", default: "centro", options: [{label: "Centro", value: "centro"}, {label: "Arriba", value: "arriba"}, {label: "Abajo", value: "abajo"}, {label: "Izquierda", value: "izquierda"}, {label: "Derecha", value: "derecha"}], hint: "Qué parte de la foto se prioriza cuando se recorta." }
+          - label: "Galería"
+            name: "galeria"
+            widget: "list"
+            hint: "Arrastrá para cambiar el orden. Combiná verticales y horizontales para que las filas cierren."
+            summary: "{{fields.formato}} · {{fields.descripcion}}"
+            fields:
+              - { label: "Imagen", name: "imagen", widget: "image", choose_url: false }
+              - { label: "Descripción (para Google y accesibilidad)", name: "descripcion", widget: "string", hint: "Qué se ve en la foto, en una frase." }
+              - { label: "Formato en la galería", name: "formato", widget: "select", default: "vertical", options: [{label: "Vertical (1 columna)", value: "vertical"}, {label: "Horizontal grande (2 columnas)", value: "ancho"}, {label: "Mitad de fila", value: "mitad"}, {label: "Ancho completo", value: "pleno"}] }
+      - label: "Bollo Güella"
+        name: "bollo-guella"
+        file: "content/proyectos/bollo-guella.json"
+        fields:
+          - { label: "Foto vertical (franja del inicio)", name: "franja", widget: "image", required: false, choose_url: false, hint: "Vertical. Se ve como arco en la franja de proyectos del inicio." }
+          - label: "Foto principal"
+            name: "principal"
+            widget: "object"
+            hint: "Horizontal. Portada del caso y tarjeta en la página Proyectos."
+            fields:
+              - { label: "Imagen", name: "imagen", widget: "image", required: false, choose_url: false }
+              - { label: "Encuadre", name: "encuadre", widget: "select", default: "centro", options: [{label: "Centro", value: "centro"}, {label: "Arriba", value: "arriba"}, {label: "Abajo", value: "abajo"}, {label: "Izquierda", value: "izquierda"}, {label: "Derecha", value: "derecha"}], hint: "Qué parte de la foto se prioriza cuando se recorta." }
+          - label: "Galería"
+            name: "galeria"
+            widget: "list"
+            hint: "Arrastrá para cambiar el orden. Combiná verticales y horizontales para que las filas cierren."
+            summary: "{{fields.formato}} · {{fields.descripcion}}"
+            fields:
+              - { label: "Imagen", name: "imagen", widget: "image", choose_url: false }
+              - { label: "Descripción (para Google y accesibilidad)", name: "descripcion", widget: "string", hint: "Qué se ve en la foto, en una frase." }
+              - { label: "Formato en la galería", name: "formato", widget: "select", default: "vertical", options: [{label: "Vertical (1 columna)", value: "vertical"}, {label: "Horizontal grande (2 columnas)", value: "ancho"}, {label: "Mitad de fila", value: "mitad"}, {label: "Ancho completo", value: "pleno"}] }
+      - label: "AI Sushi"
+        name: "ai-sushi"
+        file: "content/proyectos/ai-sushi.json"
+        fields:
+          - { label: "Foto vertical (franja del inicio)", name: "franja", widget: "image", required: false, choose_url: false, hint: "Vertical. Se ve como arco en la franja de proyectos del inicio." }
+          - label: "Foto principal"
+            name: "principal"
+            widget: "object"
+            hint: "Horizontal. Portada del caso y tarjeta en la página Proyectos."
+            fields:
+              - { label: "Imagen", name: "imagen", widget: "image", required: false, choose_url: false }
+              - { label: "Encuadre", name: "encuadre", widget: "select", default: "centro", options: [{label: "Centro", value: "centro"}, {label: "Arriba", value: "arriba"}, {label: "Abajo", value: "abajo"}, {label: "Izquierda", value: "izquierda"}, {label: "Derecha", value: "derecha"}], hint: "Qué parte de la foto se prioriza cuando se recorta." }
+          - label: "Galería"
+            name: "galeria"
+            widget: "list"
+            hint: "Arrastrá para cambiar el orden. Combiná verticales y horizontales para que las filas cierren."
+            summary: "{{fields.formato}} · {{fields.descripcion}}"
+            fields:
+              - { label: "Imagen", name: "imagen", widget: "image", choose_url: false }
+              - { label: "Descripción (para Google y accesibilidad)", name: "descripcion", widget: "string", hint: "Qué se ve en la foto, en una frase." }
+              - { label: "Formato en la galería", name: "formato", widget: "select", default: "vertical", options: [{label: "Vertical (1 columna)", value: "vertical"}, {label: "Horizontal grande (2 columnas)", value: "ancho"}, {label: "Mitad de fila", value: "mitad"}, {label: "Ancho completo", value: "pleno"}] }
+      - label: "Michela"
+        name: "michela"
+        file: "content/proyectos/michela.json"
+        fields:
+          - { label: "Foto vertical (franja del inicio)", name: "franja", widget: "image", required: false, choose_url: false, hint: "Vertical. Se ve como arco en la franja de proyectos del inicio." }
+          - label: "Foto principal"
+            name: "principal"
+            widget: "object"
+            hint: "Horizontal. Portada del caso y tarjeta en la página Proyectos."
+            fields:
+              - { label: "Imagen", name: "imagen", widget: "image", required: false, choose_url: false }
+              - { label: "Encuadre", name: "encuadre", widget: "select", default: "centro", options: [{label: "Centro", value: "centro"}, {label: "Arriba", value: "arriba"}, {label: "Abajo", value: "abajo"}, {label: "Izquierda", value: "izquierda"}, {label: "Derecha", value: "derecha"}], hint: "Qué parte de la foto se prioriza cuando se recorta." }
+          - label: "Galería"
+            name: "galeria"
+            widget: "list"
+            hint: "Arrastrá para cambiar el orden. Combiná verticales y horizontales para que las filas cierren."
+            summary: "{{fields.formato}} · {{fields.descripcion}}"
+            fields:
+              - { label: "Imagen", name: "imagen", widget: "image", choose_url: false }
+              - { label: "Descripción (para Google y accesibilidad)", name: "descripcion", widget: "string", hint: "Qué se ve en la foto, en una frase." }
+              - { label: "Formato en la galería", name: "formato", widget: "select", default: "vertical", options: [{label: "Vertical (1 columna)", value: "vertical"}, {label: "Horizontal grande (2 columnas)", value: "ancho"}, {label: "Mitad de fila", value: "mitad"}, {label: "Ancho completo", value: "pleno"}] }
+      - label: "JM Álamo"
+        name: "jm-alamo"
+        file: "content/proyectos/jm-alamo.json"
+        fields:
+          - { label: "Foto vertical (franja del inicio)", name: "franja", widget: "image", required: false, choose_url: false, hint: "Vertical. Se ve como arco en la franja de proyectos del inicio." }
+          - label: "Foto principal"
+            name: "principal"
+            widget: "object"
+            hint: "Horizontal. Portada del caso y tarjeta en la página Proyectos."
+            fields:
+              - { label: "Imagen", name: "imagen", widget: "image", required: false, choose_url: false }
+              - { label: "Encuadre", name: "encuadre", widget: "select", default: "centro", options: [{label: "Centro", value: "centro"}, {label: "Arriba", value: "arriba"}, {label: "Abajo", value: "abajo"}, {label: "Izquierda", value: "izquierda"}, {label: "Derecha", value: "derecha"}], hint: "Qué parte de la foto se prioriza cuando se recorta." }
+          - label: "Galería"
+            name: "galeria"
+            widget: "list"
+            hint: "Arrastrá para cambiar el orden. Combiná verticales y horizontales para que las filas cierren."
+            summary: "{{fields.formato}} · {{fields.descripcion}}"
+            fields:
+              - { label: "Imagen", name: "imagen", widget: "image", choose_url: false }
+              - { label: "Descripción (para Google y accesibilidad)", name: "descripcion", widget: "string", hint: "Qué se ve en la foto, en una frase." }
+              - { label: "Formato en la galería", name: "formato", widget: "select", default: "vertical", options: [{label: "Vertical (1 columna)", value: "vertical"}, {label: "Horizontal grande (2 columnas)", value: "ancho"}, {label: "Mitad de fila", value: "mitad"}, {label: "Ancho completo", value: "pleno"}] }
+  - name: "paginas"
+    label: "Páginas y secciones"
+    description: "Portadas de cada página y fotos sueltas del sitio."
+    editor: { preview: false }
+    files:
+      - label: "Todas las imágenes de páginas"
+        name: "paginas"
+        file: "content/paginas.json"
+        fields:
+          - label: "Inicio"
+            name: "inicio"
+            widget: "object"
+            fields:
+              - label: "Portada (pantalla completa)"
+                name: "portada"
+                widget: "object"
+                hint: "Horizontal, de buena resolución (2400 px de ancho o más)."
+                fields:
+                  - { label: "Imagen", name: "imagen", widget: "image", required: false, choose_url: false }
+                  - { label: "Encuadre", name: "encuadre", widget: "select", default: "centro", options: [{label: "Centro", value: "centro"}, {label: "Arriba", value: "arriba"}, {label: "Abajo", value: "abajo"}, {label: "Izquierda", value: "izquierda"}, {label: "Derecha", value: "derecha"}], hint: "Qué parte de la foto se prioriza cuando se recorta." }
+              - label: "Foto de la sección Servicios"
+                name: "servicios"
+                widget: "object"
+                hint: "Horizontal. Detalle de obra o materiales."
+                fields:
+                  - { label: "Imagen", name: "imagen", widget: "image", required: false, choose_url: false }
+                  - { label: "Encuadre", name: "encuadre", widget: "select", default: "centro", options: [{label: "Centro", value: "centro"}, {label: "Arriba", value: "arriba"}, {label: "Abajo", value: "abajo"}, {label: "Izquierda", value: "izquierda"}, {label: "Derecha", value: "derecha"}], hint: "Qué parte de la foto se prioriza cuando se recorta." }
+              - label: "Foto de la sección Estudio (la que sigue en dibujo)"
+                name: "estudio"
+                widget: "object"
+                hint: "Retrato de Macarena o un espacio real."
+                fields:
+                  - { label: "Imagen", name: "imagen", widget: "image", required: false, choose_url: false }
+                  - { label: "Encuadre", name: "encuadre", widget: "select", default: "centro", options: [{label: "Centro", value: "centro"}, {label: "Arriba", value: "arriba"}, {label: "Abajo", value: "abajo"}, {label: "Izquierda", value: "izquierda"}, {label: "Derecha", value: "derecha"}], hint: "Qué parte de la foto se prioriza cuando se recorta." }
+          - label: "Página Proyectos"
+            name: "proyectos"
+            widget: "object"
+            fields:
+              - label: "Portada"
+                name: "portada"
+                widget: "object"
+                hint: "Horizontal, pantalla completa."
+                fields:
+                  - { label: "Imagen", name: "imagen", widget: "image", required: false, choose_url: false }
+                  - { label: "Encuadre", name: "encuadre", widget: "select", default: "centro", options: [{label: "Centro", value: "centro"}, {label: "Arriba", value: "arriba"}, {label: "Abajo", value: "abajo"}, {label: "Izquierda", value: "izquierda"}, {label: "Derecha", value: "derecha"}], hint: "Qué parte de la foto se prioriza cuando se recorta." }
+          - label: "Página Servicios"
+            name: "servicios"
+            widget: "object"
+            fields:
+              - label: "Portada"
+                name: "portada"
+                widget: "object"
+                hint: "Horizontal, pantalla completa."
+                fields:
+                  - { label: "Imagen", name: "imagen", widget: "image", required: false, choose_url: false }
+                  - { label: "Encuadre", name: "encuadre", widget: "select", default: "centro", options: [{label: "Centro", value: "centro"}, {label: "Arriba", value: "arriba"}, {label: "Abajo", value: "abajo"}, {label: "Izquierda", value: "izquierda"}, {label: "Derecha", value: "derecha"}], hint: "Qué parte de la foto se prioriza cuando se recorta." }
+          - label: "Página Asesorías"
+            name: "asesorias"
+            widget: "object"
+            fields:
+              - label: "Portada"
+                name: "portada"
+                widget: "object"
+                hint: "Horizontal, pantalla completa."
+                fields:
+                  - { label: "Imagen", name: "imagen", widget: "image", required: false, choose_url: false }
+                  - { label: "Encuadre", name: "encuadre", widget: "select", default: "centro", options: [{label: "Centro", value: "centro"}, {label: "Arriba", value: "arriba"}, {label: "Abajo", value: "abajo"}, {label: "Izquierda", value: "izquierda"}, {label: "Derecha", value: "derecha"}], hint: "Qué parte de la foto se prioriza cuando se recorta." }
+          - label: "Página Método"
+            name: "metodo"
+            widget: "object"
+            fields:
+              - label: "Portada"
+                name: "portada"
+                widget: "object"
+                hint: "Horizontal, pantalla completa."
+                fields:
+                  - { label: "Imagen", name: "imagen", widget: "image", required: false, choose_url: false }
+                  - { label: "Encuadre", name: "encuadre", widget: "select", default: "centro", options: [{label: "Centro", value: "centro"}, {label: "Arriba", value: "arriba"}, {label: "Abajo", value: "abajo"}, {label: "Izquierda", value: "izquierda"}, {label: "Derecha", value: "derecha"}], hint: "Qué parte de la foto se prioriza cuando se recorta." }
+          - label: "Página Estudio"
+            name: "estudio"
+            widget: "object"
+            fields:
+              - label: "Portada"
+                name: "portada"
+                widget: "object"
+                hint: "Horizontal, pantalla completa."
+                fields:
+                  - { label: "Imagen", name: "imagen", widget: "image", required: false, choose_url: false }
+                  - { label: "Encuadre", name: "encuadre", widget: "select", default: "centro", options: [{label: "Centro", value: "centro"}, {label: "Arriba", value: "arriba"}, {label: "Abajo", value: "abajo"}, {label: "Izquierda", value: "izquierda"}, {label: "Derecha", value: "derecha"}], hint: "Qué parte de la foto se prioriza cuando se recorta." }
+              - label: "Retrato de Macarena"
+                name: "retrato"
+                widget: "object"
+                hint: "Vertical."
+                fields:
+                  - { label: "Imagen", name: "imagen", widget: "image", required: false, choose_url: false }
+                  - { label: "Encuadre", name: "encuadre", widget: "select", default: "centro", options: [{label: "Centro", value: "centro"}, {label: "Arriba", value: "arriba"}, {label: "Abajo", value: "abajo"}, {label: "Izquierda", value: "izquierda"}, {label: "Derecha", value: "derecha"}], hint: "Qué parte de la foto se prioriza cuando se recorta." }
+              - label: "Galería «Proyectos en Argentina y Chile»"
+                name: "galeria"
+                widget: "list"
+                hint: "Fotos de distintos proyectos."
+                summary: "{{fields.formato}} · {{fields.descripcion}}"
+                fields:
+                  - { label: "Imagen", name: "imagen", widget: "image", choose_url: false }
+                  - { label: "Descripción (para Google y accesibilidad)", name: "descripcion", widget: "string", hint: "Qué se ve en la foto, en una frase." }
+                  - { label: "Formato en la galería", name: "formato", widget: "select", default: "vertical", options: [{label: "Vertical (1 columna)", value: "vertical"}, {label: "Horizontal grande (2 columnas)", value: "ancho"}, {label: "Mitad de fila", value: "mitad"}, {label: "Ancho completo", value: "pleno"}] }
+          - label: "Intro (animación al cargar el inicio)"
+            name: "intro"
+            widget: "object"
+            fields:
+              - { label: "Fotos", name: "imagenes", widget: "list", field: { label: "Imagen", name: "imagen", widget: "image", choose_url: false }, hint: "Se intercalan con los bloques de color. Si la lista está vacía, la intro usa solo colores de la marca." }

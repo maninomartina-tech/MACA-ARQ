@@ -1,0 +1,39 @@
+{
+  "franja": "assets/proyectos/flores-en-fuego/barra.webp",
+  "principal": {
+    "imagen": "assets/proyectos/flores-en-fuego/salon.webp",
+    "encuadre": "centro"
+  },
+  "galeria": [
+    {
+      "imagen": "assets/proyectos/flores-en-fuego/barra.webp",
+      "descripcion": "Barra con banquetas rojas, cava de vinos y vegetación seca suspendida bajo luz roja",
+      "formato": "vertical"
+    },
+    {
+      "imagen": "assets/proyectos/flores-en-fuego/salon.webp",
+      "descripcion": "Salón longitudinal con barra a un lado, mesas de madera y apliques de ramas en la pared",
+      "formato": "ancho"
+    },
+    {
+      "imagen": "assets/proyectos/flores-en-fuego/mesa.webp",
+      "descripcion": "Mesa de madera con lámpara de mesa encendida y sillas de esterilla en penumbra cálida",
+      "formato": "ancho"
+    },
+    {
+      "imagen": "assets/proyectos/flores-en-fuego/pasillo.webp",
+      "descripcion": "Recorrido entre mesas con apliques de ramas, neón rojo y piso calcáreo junto a la barra",
+      "formato": "vertical"
+    },
+    {
+      "imagen": "assets/proyectos/flores-en-fuego/neon-florecer.webp",
+      "descripcion": "Neón «Flor es ser florecer» sobre muro de ladrillo con malla metálica",
+      "formato": "mitad"
+    },
+    {
+      "imagen": "assets/proyectos/flores-en-fuego/neon-fuego.webp",
+      "descripcion": "Neón «Es fuego y a mí me gusta arder» en un muro oscuro",
+      "formato": "mitad"
+    }
+  ]
+}

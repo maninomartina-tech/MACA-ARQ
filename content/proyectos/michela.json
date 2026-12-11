@@ -1,0 +1,39 @@
+{
+  "franja": "assets/proyectos/michela/mostrador.webp",
+  "principal": {
+    "imagen": "assets/proyectos/michela/salon.webp",
+    "encuadre": "abajo"
+  },
+  "galeria": [
+    {
+      "imagen": "assets/proyectos/michela/mostrador.webp",
+      "descripcion": "Mostrador curvo en madera clara frente al arco de azulejos rojos con el cartel de Michela",
+      "formato": "vertical"
+    },
+    {
+      "imagen": "assets/proyectos/michela/salon.webp",
+      "descripcion": "Salón con banqueta corrida, mesas de madera, sillas de terciopelo rojo y plantas colgantes",
+      "formato": "vertical"
+    },
+    {
+      "imagen": "assets/proyectos/michela/curva.webp",
+      "descripcion": "Detalle del canto curvo del mostrador de madera",
+      "formato": "vertical"
+    },
+    {
+      "imagen": "assets/proyectos/michela/silla.webp",
+      "descripcion": "Silla de terciopelo rojo y mesa redonda de madera vistas desde arriba",
+      "formato": "vertical"
+    },
+    {
+      "imagen": "assets/proyectos/michela/plantas.webp",
+      "descripcion": "Plantas colgantes en macetas de fibra bajo luz cálida",
+      "formato": "vertical"
+    },
+    {
+      "imagen": "assets/proyectos/michela/escena.webp",
+      "descripcion": "Persona sentada en la banqueta del salón, con el cartel de Michela de fondo",
+      "formato": "vertical"
+    }
+  ]
+}

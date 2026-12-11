@@ -1,0 +1,54 @@
+{
+  "franja": "assets/proyectos/ai-sushi/banqueta.webp",
+  "principal": {
+    "imagen": "assets/proyectos/ai-sushi/tubos.webp",
+    "encuadre": "centro"
+  },
+  "galeria": [
+    {
+      "imagen": "assets/proyectos/ai-sushi/recorrido.webp",
+      "descripcion": "Recorrido junto a la barra, con pared bordó de círculos iluminados con el logo AI y una persona en movimiento",
+      "formato": "ancho"
+    },
+    {
+      "imagen": "assets/proyectos/ai-sushi/pared-circulos.webp",
+      "descripcion": "Pared bordó perforada con círculos espejados e iluminados con el logo AI frente a mesas redondas",
+      "formato": "vertical"
+    },
+    {
+      "imagen": "assets/proyectos/ai-sushi/banqueta.webp",
+      "descripcion": "Banqueta gris con respaldo bordó, revestimiento de azulejo negro y lámpara lineal de neón sobre tubos colgantes",
+      "formato": "vertical"
+    },
+    {
+      "imagen": "assets/proyectos/ai-sushi/salon.webp",
+      "descripcion": "Salón con muro gris texturado, líneas de luz verticales y banqueta corrida",
+      "formato": "vertical"
+    },
+    {
+      "imagen": "assets/proyectos/ai-sushi/linea-luz.webp",
+      "descripcion": "Mesa de madera y sillas de respaldo redondo junto a una línea de luz embutida en el muro",
+      "formato": "vertical"
+    },
+    {
+      "imagen": "assets/proyectos/ai-sushi/tubos.webp",
+      "descripcion": "Cielorraso de tubos bordó suspendidos con un aro de luz",
+      "formato": "pleno"
+    },
+    {
+      "imagen": "assets/proyectos/ai-sushi/tubos-aro.webp",
+      "descripcion": "Tubos bordó colgantes y aro de luz sobre la barra de azulejo negro",
+      "formato": "vertical"
+    },
+    {
+      "imagen": "assets/proyectos/ai-sushi/cenital.webp",
+      "descripcion": "Vista cenital de la lámpara lineal curva y los tubos del cielorraso",
+      "formato": "vertical"
+    },
+    {
+      "imagen": "assets/proyectos/ai-sushi/entre-tubos.webp",
+      "descripcion": "La pared de círculos con el logo AI vista entre los tubos verticales",
+      "formato": "vertical"
+    }
+  ]
+}
