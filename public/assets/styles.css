@@ -925,8 +925,8 @@ a.celda:hover .celda-num { color: var(--tierra); transform: translateY(-6px) rot
 .pie-cierre-txt { display: block; font-family: var(--f-texto); font-weight: 300; text-transform: uppercase; font-size: clamp(2.4rem, 7.2vw, 7.8rem); line-height: .9; letter-spacing: -0.045em; }
 .pie-cierre-txt > span { display: block; transition: transform .7s var(--ease), color .4s; }
 .pie-cierre-txt > span:last-child { padding-left: 12vw; }
-.pie-cierre .flecha { display: inline-block; transition: transform .5s var(--ease); }
+.pie-cierre .flecha { display: inline-block; width: .95em; height: .5em; margin-left: .12em; vertical-align: .12em; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transform: rotate(-4deg); transition: transform .5s var(--ease); }
 .pie-cierre:hover .pie-cierre-txt > span:first-child { transform: translateX(1.5vw); }
 .pie-cierre:hover .pie-cierre-txt > span:last-child { color: var(--tierra); }
-.pie-cierre:hover .flecha { transform: translateX(.3em); }
+.pie-cierre:hover .flecha { transform: translateX(.3em) rotate(-4deg); }
 @media (max-width: 760px) { .pie-cierre-txt > span:last-child { padding-left: 8vw; } }
