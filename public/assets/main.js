@@ -3,6 +3,45 @@
   doc.classList.add("js");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+
+  /* Intro de carga: frase → capas que se apilan y crecen → logo → abre la web */
+  const intro = document.querySelector(".intro");
+  if (intro && doc.classList.contains("con-intro")) {
+    const capas = [...intro.querySelectorAll(".capa")];
+    const n = capas.length;
+    const ancho = window.innerWidth >= window.innerHeight;
+    // Tamaño y posición: crecen hasta llenar el marco; el desvío se achica al crecer
+    capas.forEach((c, i) => {
+      const p = Math.pow(i / (n - 1), 1.6);
+      const w = ancho ? 22 + p * 78 : 46 + p * 54;
+      const h = ancho ? 40 + p * 60 : 34 + p * 66;
+      const jx = (i % 2 ? 1 : -1) * (1 - p) * (6 + (i * 7) % 9);
+      const jy = (i % 3 - 1) * (1 - p) * 7;
+      c.style.setProperty("--w", w + "%");
+      c.style.setProperty("--h", h + "%");
+      c.style.setProperty("--l", Math.max(0, Math.min(100 - w, (100 - w) / 2 + jx)) + "%");
+      c.style.setProperty("--t", Math.max(0, Math.min(100 - h, (100 - h) / 2 + jy - (1 - p) * 6)) + "%");
+    });
+    const timers = [];
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    let cerrado = false;
+    const cerrar = () => {
+      if (cerrado) return; cerrado = true;
+      timers.forEach(clearTimeout);
+      intro.classList.add("sale");
+      doc.classList.remove("con-intro-lock");
+      setTimeout(() => { doc.classList.remove("con-intro"); intro.remove(); window.dispatchEvent(new Event("scroll")); }, 1000);
+    };
+    const T0 = 1050, STEP = 175;
+    at(T0, () => intro.classList.add("capas-on"));
+    capas.forEach((c, i) => at(T0 + i * STEP, () => c.classList.add("on")));
+    const tLogo = T0 + n * STEP + 380;
+    at(tLogo, () => intro.classList.add("logo-on"));
+    at(tLogo + 1500, cerrar);
+    intro.querySelector(".intro-saltar").addEventListener("click", cerrar);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
+  }
+
   /* Header: sólido al hacer scroll, se oculta al bajar */
   const header = document.querySelector(".header");
   let lastY = 0;

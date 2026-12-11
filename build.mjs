@@ -17,7 +17,7 @@ const SITE = {
   whatsapp: "", // TODO: número del estudio en formato internacional, ej. 5492611234567
   email: "",    // TODO: email del estudio
   ciudad: "Mendoza, Argentina",
-  logo: "",     // TODO: ruta al SVG oficial, ej. "assets/logo-amarillo.svg" (no reconstruir el logo)
+  logo: "assets/logo.svg", // logo oficial extraído en vector del manual (p. 10); toma el color del texto
 };
 
 /* =========================================================
@@ -169,6 +169,51 @@ const ICONOS = [
 
 const CURVA = `<svg class="curva" viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke="#F8EEAE" stroke-width="2"><path d="M0 300 C 150 120 300 480 450 300 S 600 120 700 260"/><path d="M0 340 C 150 160 300 520 450 340 S 600 160 700 300"/><path d="M0 380 C 150 200 300 560 450 380 S 600 200 700 340"/><path d="M0 420 C 150 240 300 600 450 420 S 600 240 700 380"/></svg>`;
 
+
+/* =========================================================
+   INTRO DE CARGA (home): frase → capas de proyectos que crecen → logo → abre la web
+   Para usar fotos reales: completar `img` en cada capa (ej. "assets/proyectos/flores.webp").
+   ========================================================= */
+const M = {
+  plano: c => `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="${c}" stroke-width="3"><rect x="40" y="60" width="320" height="380"/><path d="M40 230 H210 V440 M210 300 H360 M120 60 V170 H40 M270 60 V200"/><path d="M210 230 a70 70 0 0 1 70 70" stroke-dasharray="6 8"/><path d="M120 170 a50 50 0 0 0 -50 -50" stroke-dasharray="6 8"/><circle cx="290" cy="380" r="26"/><rect x="70" y="300" width="100" height="60" rx="8"/></svg>`,
+  rombos: c => `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><pattern id="pr" width="80" height="100" patternUnits="userSpaceOnUse"><path d="M40 0 L80 50 L40 100 L0 50Z" fill="${c}"/></pattern></defs><rect width="400" height="500" fill="url(#pr)"/></svg>`,
+  arcos: c => `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" fill="${c}"><path d="M30 500 V250 a85 85 0 0 1 170 0 V500Z"/><path d="M220 500 V330 a75 75 0 0 1 150 0 V500Z" opacity=".55"/><circle cx="300" cy="120" r="46" opacity=".8"/></svg>`,
+  ovalos: c => `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><defs><pattern id="po" width="100" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><ellipse cx="50" cy="60" rx="34" ry="52" fill="${c}"/></pattern></defs><rect width="400" height="500" fill="url(#po)"/></svg>`,
+  curvas: c => `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round">${[0,1,2,3,4,5].map(i => `<path d="M-40 ${120+i*55} C 80 ${30+i*55} 200 ${230+i*55} 440 ${100+i*55}"/>`).join("")}</svg>`,
+  medios: c => `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" fill="${c}">${[0,1,2,3,4].map(r => [0,1,2,3].map(k => `<path d="M${k*100} ${r*100+100} a50 50 0 0 1 100 0Z" transform="rotate(${(r+k)%2?180:0} ${k*100+50} ${r*100+75})"/>`).join("")).join("")}</svg>`,
+  axono: c => `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="${c}" stroke-width="3"><path d="M200 90 L340 170 L200 250 L60 170Z"/><path d="M60 170 V330 L200 410 V250 M340 170 V330 L200 410"/><path d="M130 210 V300 M270 210 V300 M200 130 L270 170" stroke-dasharray="5 7"/></svg>`,
+  iso: (c, R) => `<svg viewBox="0 0 168 161" preserveAspectRatio="xMidYMid meet" style="color:${c};width:62%;height:62%;margin:auto"><use href="${R}${SITE.logo}#iso"/></svg>`,
+};
+const INTRO_CAPAS = [
+  { bg: "#440E18", m: "plano", c: "#F8EEAE" },
+  { bg: "#741D2F" },
+  { bg: "#F8EEAE", m: "arcos", c: "#440E18" },
+  { bg: "#CB9A62" },
+  { bg: "#F5F4F2", m: "rombos", c: "#CB9A62" },
+  { bg: "#2A080E", m: "axono", c: "#CB9A62" },
+  { bg: "#8F2A3E" },
+  { bg: "#440E18", m: "ovalos", c: "#F5F4F2" },
+  { bg: "#E8B983", m: "curvas", c: "#741D2F" },
+  { bg: "#4D4D4D" },
+  { bg: "#F8EEAE", m: "medios", c: "#440E18" },
+  { bg: "#440E18", m: "iso", c: "#F8EEAE" },
+];
+const introHTML = R => `
+<div class="intro" aria-hidden="true">
+  <div class="intro-marco">
+    <span class="intro-linea arriba"></span><span class="intro-linea abajo"></span>
+    <p class="intro-frase"><span>Espacios</span> <span>con intención.</span></p>
+    <div class="intro-capas">
+      ${INTRO_CAPAS.map(k => `<div class="capa" style="background:${k.bg}">${k.img ? `<img src="${R}${k.img}" alt="">` : k.m ? M[k.m](k.c, R) : ""}</div>`).join("")}
+    </div>
+    <div class="intro-logo">
+      <svg class="logo" viewBox="0 0 659 161"><use href="${R}${SITE.logo}#logo"/></svg>
+      <span class="intro-url">${SITE.dominio.replace(/^https?:\/\//, "")}</span>
+    </div>
+  </div>
+  <button class="intro-saltar" type="button">Saltar intro</button>
+</div>`;
+
 /* =========================================================
    HELPERS
    ========================================================= */
@@ -195,7 +240,7 @@ const NAV = [
   ["Contacto", "contacto/"],
 ];
 
-function layout({ route, title, description, body, claro = false, current }) {
+function layout({ route, title, description, body, claro = false, current, intro = false }) {
   const depth = route ? route.split("/").filter(Boolean).length : 0;
   const R = depth ? "../".repeat(depth) : "./";
   const link = p => {
@@ -204,7 +249,7 @@ function layout({ route, title, description, body, claro = false, current }) {
     return R + path + "index.html" + (q ? "?" + q : "");
   };
   const marca = SITE.logo
-    ? `<img src="${R}${SITE.logo}" alt="${SITE.nombre}" width="200" height="40">`
+    ? `<svg class="logo" viewBox="0 0 659 161" role="img" aria-label="${SITE.nombre}"><use href="${R}${SITE.logo}#logo"/></svg>`
     : `<span class="marca-iso" aria-hidden="true"><span>M</span></span><span class="marca-txt"><strong>Manino Alemany</strong><small>arch studio</small></span>`;
   const wa = waUrl();
   const canonical = SITE.dominio + "/" + route;
@@ -241,9 +286,11 @@ function layout({ route, title, description, body, claro = false, current }) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${R}assets/styles.css">
+${intro ? `<script>try{var n=performance.getEntriesByType("navigation")[0],rl=n&&n.type==="reload",rm=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!rm&&(rl||!sessionStorage.getItem("ma-intro"))){document.documentElement.classList.add("con-intro");sessionStorage.setItem("ma-intro","1")}}catch(e){document.documentElement.classList.add("con-intro")}</script>` : ""}
 ${ld}
 </head>
 <body${claro ? ' class="claro"' : ""}${PREVIEW ? " data-preview" : ""}>
+${intro ? introHTML(R) : ""}
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="header">
   <div class="wrap">
@@ -436,6 +483,7 @@ const pages = [];
 pages.push({
   route: "",
   current: "",
+  intro: true,
   title: "Manino Alemany Arch Studio | Arquitectura comercial y experiencias de marca · Mendoza",
   description: "Estudio de arquitectura en Mendoza especializado en espacios comerciales, corporativos y experiencias de marca. Retail, gastronomía, franquicias y asesorías para locales.",
   body: link => `
