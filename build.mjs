@@ -17,7 +17,7 @@ const SITE = {
   whatsapp: "", // TODO: número del estudio en formato internacional, ej. 5492611234567
   email: "",    // TODO: email del estudio
   ciudad: "Mendoza, Argentina",
-  heroImg: "",  // TODO: foto/render de portada a pantalla completa, ej. "assets/hero.webp"
+  heroImg: "assets/hero.webp",  // TODO: foto/render de portada a pantalla completa, ej. "assets/hero.webp"
   logo: "assets/logo.svg", // logo oficial extraído en vector del manual (p. 10); toma el color del texto
 };
 
