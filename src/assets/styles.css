@@ -7,7 +7,14 @@
    Mientras no estén, el sitio cae en Montserrat sin romperse. */
 @font-face {
   font-family: "Bingo";
-  src: url("fonts/Bingo-Regular.woff2") format("woff2");
+  src: url("fonts/Bingo-Regular.woff2") format("woff2"), url("fonts/Bingo-Regular.woff") format("woff");
+  font-weight: 100 900; font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bingo";
+  src: url("fonts/Bingo-Italic.woff2") format("woff2"), url("fonts/Bingo-Italic.woff") format("woff");
+  font-weight: 100 900; font-style: italic;
   font-display: swap;
 }
 @font-face {
