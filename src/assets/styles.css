@@ -919,18 +919,14 @@ a.celda:hover .celda-num { color: var(--tierra); transform: translateY(-6px) rot
 .hero-eyebrow a { border-bottom: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .mosaico-eyebrow { font-family: var(--f-gesto); font-weight: 400; text-transform: lowercase; letter-spacing: 0; font-size: 1.6rem; }
 
-/* CTA en arco */
-.cta-arco-sec { padding: clamp(80px, 10vw, 140px) 0 clamp(60px, 8vw, 110px); }
-.cta-arco { position: relative; margin: 0 auto; width: min(620px, 100%); min-height: clamp(460px, 52vw, 640px); border-radius: 999px 999px 0 0; overflow: hidden; background: var(--borgona); color: var(--amarillo); display: flex; align-items: flex-end; justify-content: center; text-align: center; isolation: isolate; }
-.cta-arco::before { content: ""; position: absolute; inset: 14px 14px 0; border: 1px solid rgba(248,238,174,.55); border-bottom: 0; border-radius: 999px 999px 0 0; z-index: 2; pointer-events: none; }
-.cta-arco::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(29,5,9,.92) 0%, rgba(29,5,9,.6) 45%, rgba(29,5,9,.15) 100%); }
-.cta-arco-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: transform 1.6s var(--ease); }
-.cta-arco:hover .cta-arco-foto { transform: scale(1.04); }
-.cta-arco-txt { position: relative; z-index: 3; padding: 0 clamp(28px, 6vw, 72px) clamp(40px, 5vw, 64px); display: grid; justify-items: center; gap: 10px; }
-.cta-arco-txt .gesto { font-size: clamp(1.6rem, 2.4vw, 2.2rem); color: var(--tierra); margin: 0; transform: rotate(-3deg); }
-.cta-arco-txt h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.08; margin: 0 0 18px; max-width: 16ch; color: var(--amarillo); }
-.cta-arco-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-.btn-linea-clara { border: 1px solid rgba(248,238,174,.7); color: var(--amarillo); text-transform: uppercase; font-size: .78rem; letter-spacing: .08em; padding: 1em 2.2em; }
-.btn-linea-clara:hover { background: rgba(248,238,174,.12); }
-.cta-arco-piso { display: block; height: 1.5px; background: var(--borgona); opacity: .55; width: min(900px, 100%); margin: 0 auto; }
-@media (max-width: 560px) { .cta-arco { min-height: 480px; } .cta-arco-txt h2 { font-size: 1.8rem; } }
+/* Cierre en el pie: una sola frase grande, como la portada */
+.pie-cierre { display: block; text-decoration: none; color: var(--amarillo); padding: clamp(72px, 9vw, 130px) 0 clamp(56px, 7vw, 96px); margin-bottom: clamp(48px, 6vw, 80px); border-bottom: 1px solid rgba(248,238,174,.18); }
+.pie-cierre .gesto { display: block; font-size: clamp(1.6rem, 2.4vw, 2.3rem); color: var(--tierra); transform: rotate(-3deg); transform-origin: left; margin-bottom: .2em; }
+.pie-cierre-txt { display: block; font-family: var(--f-texto); font-weight: 300; text-transform: uppercase; font-size: clamp(2.4rem, 7.2vw, 7.8rem); line-height: .9; letter-spacing: -0.045em; }
+.pie-cierre-txt > span { display: block; transition: transform .7s var(--ease), color .4s; }
+.pie-cierre-txt > span:last-child { padding-left: 12vw; }
+.pie-cierre .flecha { display: inline-block; transition: transform .5s var(--ease); }
+.pie-cierre:hover .pie-cierre-txt > span:first-child { transform: translateX(1.5vw); }
+.pie-cierre:hover .pie-cierre-txt > span:last-child { color: var(--tierra); }
+.pie-cierre:hover .flecha { transform: translateX(.3em); }
+@media (max-width: 760px) { .pie-cierre-txt > span:last-child { padding-left: 8vw; } }

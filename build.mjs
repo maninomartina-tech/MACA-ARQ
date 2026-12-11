@@ -274,7 +274,7 @@ const NAV = [
   ["Contacto", "contacto/"],
 ];
 
-function layout({ route, title, description, body, claro = false, current, intro = false }) {
+function layout({ route, title, description, body, claro = false, current, intro = false, cierre = true }) {
   const depth = route ? route.split("/").filter(Boolean).length : 0;
   const R = depth ? "../".repeat(depth) : "./";
   const link = p => {
@@ -345,6 +345,10 @@ ${body(link, R)}
 </main>
 <footer class="footer">
   <div class="wrap">
+    ${cierre ? `<a class="pie-cierre" href="${link("contacto/")}">
+      <span class="gesto">¿empezamos?</span>
+      <span class="pie-cierre-txt"><span>Hablemos de</span><span>tu proyecto <span class="flecha" aria-hidden="true">→</span></span></span>
+    </a>` : ""}
     <div class="footer-grid">
       <div>
         <a class="marca" href="${link("")}" aria-label="${SITE.nombre}, inicio">${marca}</a>
@@ -770,21 +774,7 @@ const heroPagina = ({ R, foto, pos = "50% 50%", gesto, lineas, bajada = "", eyeb
 </section>`;
 
 
-// Llamado a la acción: un arco con foto, centrado, con línea de piso
-const ctaArco = ({ R, foto = "", pos = "50% 50%", gesto, titulo, botones, id = "" }) => `
-<section class="sec cta-arco-sec"${id ? ` aria-labelledby="${id}"` : ""}>
-  <div class="wrap">
-    <div class="cta-arco rv">
-      ${foto ? `<img class="cta-arco-foto" src="${R}assets/${foto}" alt="" style="object-position:${pos}" loading="lazy">` : ""}
-      <div class="cta-arco-txt">
-        <p class="gesto">${gesto}</p>
-        <h2${id ? ` id="${id}"` : ""}>${titulo}</h2>
-        <div class="cta-arco-btns">${botones.map(b => `<a class="btn ${b.linea ? "btn-linea-clara" : "btn-blanco"}" href="${b.href}">${b.t}</a>`).join("")}</div>
-      </div>
-    </div>
-    <span class="cta-arco-piso" aria-hidden="true"></span>
-  </div>
-</section>`;
+
 
 // Grilla de celdas con líneas finas y números manuscritos (misma familia que servicios del inicio)
 const celdas = (items, { cols = 4, oscura = null, larga = false } = {}) => `
@@ -813,6 +803,7 @@ pages.push({
   route: "",
   current: "",
   intro: true,
+  cierre: false,
   title: "Manino Alemany Arch Studio | Arquitectura comercial y experiencias de marca · Mendoza",
   description: "Estudio de arquitectura en Mendoza especializado en espacios comerciales, corporativos y experiencias de marca. Retail, gastronomía, franquicias y asesorías para locales.",
   body: (link, R) => `
@@ -860,11 +851,10 @@ ${laminaProceso(link, { home: true })}
 
 ${estudioDibujado(link)}
 
-${ctaArco({ R, id: "ase-t", foto: "proyectos/michela/mostrador.webp", pos: "50% 40%", gesto: "asesorías comerciales", titulo: "¿Tenés un local que no funciona como esperabas?", botones: [{ t: "Reservar asesoría", href: link("asesorias/") }] })}
 
 <section class="sec sec-borgona contacto-final" id="contacto" aria-labelledby="cont-t">
   <div class="wrap contacto-grid">
-${contactoIntro({ eyebrow: '<span id="cont-t">Contacto</span>', pre: "empecemos por entenderlo", titulo: "¿Qué querés que las personas sientan cuando entren a tu espacio?", texto: "¿Tenés un local que no funciona como esperabas o una marca que necesita su propio lugar? Contanos qué sucede." })}
+${contactoIntro({ eyebrow: '<span id="cont-t">Contacto</span>', pre: "empecemos por entenderlo", titulo: "¿Qué querés que las personas sientan cuando entren a tu espacio?", texto: "¿Tenés un local que no funciona como esperabas o una marca que necesita su propio lugar? Contanos qué sucede.", extra: `<p style="margin-top:28px"><a class="btn btn-linea" href="${link("asesorias/")}">¿Buscás una asesoría puntual? →</a></p>` })}
     <div>${formulario({ id: "contacto-home" })}</div>
   </div>
 </section>`,
@@ -889,8 +879,7 @@ ${heroPagina({ R, foto: "proyectos/flores-en-fuego/salon.webp", pos: "50% 55%", 
     </div>
     <p class="nota-residencial">También desarrollamos proyectos residenciales seleccionados. <a href="${link("contacto/")}">Consultanos</a>.</p>
   </div>
-</section>
-${ctaArco({ R, foto: "proyectos/flores-en-fuego/neon-florecer.webp", pos: "50% 45%", gesto: "tu marca, tu lugar", titulo: "¿Tu marca necesita un espacio con identidad propia?", botones: [{ t: "Hablemos de tu proyecto", href: link("contacto/") }] })}`,
+</section>`,
 });
 
 /* ---------- CASOS ---------- */
@@ -944,7 +933,6 @@ ${heroPagina({ R, foto: c.impacto && c.impacto.src, pos: c.impacto && c.impacto.
   </div>
 </section>
 
-${ctaArco({ R, foto: c.cover || "", gesto: "¿algo parecido?", titulo: "¿Tu proyecto tiene un desafío parecido?", botones: [{ t: "Hablemos de tu proyecto", href: link(`contacto/?tipo=${encodeURIComponent(SERVICIOS.find(s => s.id === (c.cats.includes("corporativo") ? "corporativa" : c.cats.includes("gastronomia") ? "gastronomia" : "comercial")).t)}`) }] })}
 
 <section class="sec" style="padding:60px 0">
   <div class="wrap caso-nav">
@@ -979,14 +967,14 @@ ${heroPagina({ R, foto: "proyectos/ai-sushi/tubos.webp", pos: "40% 50%", gesto: 
       { t: "Empresas y hospitality", d: "Empresas que quieren expresar su cultura, y operadores gastronómicos y de hospitalidad." },
     ])}
   </div>
-</section>
-${ctaArco({ R, foto: "proyectos/ai-sushi/pared-circulos.webp", pos: "50% 40%", gesto: "¿cómo trabajamos?", titulo: "Seis etapas, un alcance a medida.", botones: [{ t: "Hablemos de tu proyecto", href: link("contacto/") }, { t: "Ver el método", href: link("metodo/"), linea: true }] })}`,
+</section>`,
 });
 
 /* ---------- ASESORÍAS ---------- */
 pages.push({
   route: "asesorias/",
   current: "asesorias/",
+  cierre: false,
   title: "Asesorías para locales comerciales | ¿Por qué tu local no funciona? · Manino Alemany",
   description: "Diagnóstico espacial y operativo para locales existentes o por abrir en Mendoza: layout, recorridos, exhibición, iluminación e identidad. Recomendaciones priorizadas.",
   body: (link, R) => `
@@ -1088,8 +1076,7 @@ ${laminaProceso(link)}
       { t: "Cercanía", d: "Escucha directa de Macarena y capacidad para revelar necesidades no detectadas." },
     ])}
   </div>
-</section>
-${ctaArco({ R, foto: "proyectos/michela/plantas.webp", pos: "50% 35%", gesto: "empecemos", titulo: "El primer paso es una conversación.", botones: [{ t: "Hablemos de tu proyecto", href: link("contacto/") }] })}`,
+</section>`,
 });
 
 /* ---------- ESTUDIO ---------- */
@@ -1149,6 +1136,7 @@ ${heroPagina({ R, foto: "proyectos/flores-en-fuego/mesa.webp", pos: "50% 55%", e
 pages.push({
   route: "contacto/",
   current: "contacto/",
+  cierre: false,
   claro: false,
   title: "Contacto | Hablemos de tu proyecto · Manino Alemany Arch Studio",
   description: "Contanos sobre tu local, oficina o marca. Arquitectura comercial y corporativa en Mendoza y Chile. Formulario, WhatsApp e Instagram.",
@@ -1165,6 +1153,7 @@ ${contactoIntro({ h1: true, eyebrow: "Contacto", pre: "empecemos por entenderlo"
 const page404 = {
   route: "",
   current: null,
+  cierre: false,
   title: "Página no encontrada · Manino Alemany Arch Studio",
   description: "La página que buscás no existe.",
   body: link => `
