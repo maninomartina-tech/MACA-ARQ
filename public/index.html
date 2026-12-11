@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23440E18'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23F8EEAE'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/styles.css">
 <script>try{var n=performance.getEntriesByType("navigation")[0],rl=n&&n.type==="reload",rm=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!rm&&(rl||!sessionStorage.getItem("ma-intro"))){document.documentElement.classList.add("con-intro");sessionStorage.setItem("ma-intro","1")}}catch(e){document.documentElement.classList.add("con-intro")}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Manino Alemany Arch Studio","description":"Estudio de arquitectura especializado en espacios comerciales, corporativos y experiencias de marca.","url":"https://mmaninoarchstudio.com.ar","address":{"@type":"PostalAddress","addressLocality":"Mendoza","addressCountry":"AR"},"areaServed":["Argentina","Chile"],"founder":{"@type":"Person","name":"Macarena Manino Alemany"},"sameAs":["https://www.instagram.com/mmaninoalemany_archstudio/"]}</script>
@@ -59,47 +59,62 @@
 </header>
 <main id="contenido">
 
-<section class="hero" aria-label="Presentación">
-  <div class="hero-escenas" data-escenas aria-hidden="true">
-    <div class="media ph v-tierra hero-escena" role="img" aria-label="Escena 1 · Material (imagen pendiente)"><span class="ph-label">Escena 1 · Material</span></div>
-    <div class="media ph v-noche hero-escena" role="img" aria-label="Escena 2 · Recorrido (imagen pendiente)"><span class="ph-label">Escena 2 · Recorrido</span></div>
-    <div class="media ph v-arena hero-escena" role="img" aria-label="Escena 3 · Persona (imagen pendiente)"><span class="ph-label">Escena 3 · Persona</span></div>
-  </div>
+<section class="hero hero-editorial" aria-label="Presentación">
+  <div class="hero-fondo" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hw" x1="0" x2="1"><stop offset="0" stop-color="#cfb08a"/><stop offset=".55" stop-color="#b98e63"/><stop offset="1" stop-color="#8e6343"/></linearGradient>
+    <linearGradient id="hr" x1="0" x2="1"><stop offset="0" stop-color="#3a1418"/><stop offset="1" stop-color="#22090c"/></linearGradient>
+    <linearGradient id="ha" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e9d3b0"/><stop offset="1" stop-color="#c79e72"/></linearGradient>
+    <linearGradient id="hf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a87c56"/><stop offset="1" stop-color="#6e4630"/></linearGradient>
+    <radialGradient id="hl" cx=".3" cy=".25" r=".6"><stop offset="0" stop-color="#fff3d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>
+    <filter id="hb"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#hw)"/>
+  <rect x="860" y="0" width="740" height="700" fill="url(#hr)"/>
+  <g fill="url(#ha)">
+    <path d="M1180 700 V300 a70 70 0 0 1 140 0 V700Z"/>
+    <path d="M1360 700 V280 a80 80 0 0 1 160 0 V700Z"/>
+    <path d="M1550 700 V260 a90 90 0 0 1 180 0 V700Z"/>
+  </g>
+  <g fill="#2a0d10" opacity=".55"><path d="M1196 700 V318 a54 54 0 0 1 108 0 V700Z"/><path d="M1378 700 V298 a62 62 0 0 1 124 0 V700Z"/></g>
+  <rect x="940" y="230" width="150" height="330" fill="#140507"/>
+  <g stroke="#cb9a62" stroke-width="3" opacity=".7"><path d="M960 230 V560 M990 230 V560 M1020 230 V560 M1050 230 V560 M940 300 H1090 M940 380 H1090 M940 460 H1090"/></g>
+  <path d="M0 700 H1600 V900 H0Z" fill="url(#hf)"/>
+  <path d="M0 700 L860 700 L1600 700" stroke="#5a3826" stroke-width="2" opacity=".5"/>
+  <g transform="translate(1000 600)"><ellipse cx="0" cy="0" rx="90" ry="14" fill="#efe6d6"/><rect x="-10" y="0" width="20" height="120" fill="#d9cdb8"/><ellipse cx="0" cy="122" rx="50" ry="10" fill="#d9cdb8"/></g>
+  <path d="M780 120 V250" stroke="#2a0d10" stroke-width="2"/><path d="M730 290 Q780 220 830 290Z" fill="#f4e7cc"/><ellipse cx="780" cy="292" rx="52" ry="7" fill="#fff6dc"/>
+  <ellipse cx="780" cy="420" rx="260" ry="200" fill="#fff1cf" opacity=".18" filter="url(#hb)"/>
+  <g transform="translate(40 690)"><path d="M0 0 H520 L560 30 H40Z" fill="#8a5432"/><path d="M40 30 H560 V44 H40Z" fill="#5f3720"/><path d="M80 44 V210 M520 44 V210" stroke="#4a2a18" stroke-width="16"/></g>
+  <g transform="translate(150 640)" fill="#2b1a12"><rect x="0" y="0" width="160" height="22" rx="4"/><rect x="40" y="-30" width="18" height="30" rx="6" fill="#d8c4a0"/><rect x="90" y="-46" width="14" height="46" rx="6" fill="#cfb38a"/></g>
+  <g transform="translate(900 640)" fill="#6e3a24"><path d="M0 0 h110 v20 h-110z"/><path d="M10 20 v120 M100 20 v120" stroke="#4d2616" stroke-width="10"/><path d="M0 0 v-160 h14 v160z"/><path d="M96 0 v-160 h14 v160z"/><path d="M0 -160 h110 v14 h-110z"/></g>
+  <g opacity=".85" filter="url(#hb)"><ellipse cx="480" cy="300" rx="38" ry="44" fill="#1d0b0a"/><path d="M430 340 C420 470 440 600 470 720 L520 720 C540 600 540 460 530 340Z" fill="#1d0b0a"/></g>
+  <rect width="1600" height="900" fill="url(#hl)"/>
+</svg></div>
   <div class="wrap hero-contenido">
-    <p class="eyebrow">Arquitectura comercial, corporativa y experiencias de marca</p>
-    <h1>Creamos universos de marca a través de la <em>arquitectura.</em></h1>
-    <p class="lead">Estudio de arquitectura especializado en espacios comerciales, corporativos y experiencias de marca. Diseñamos desde el concepto hasta el detalle, conectando identidad, funcionalidad y emoción.</p>
+    <p class="hero-gesto gesto">espacios con intención</p>
+    <h1 class="hero-titular" aria-label="Creamos universos de marca a través de la arquitectura.">
+      <span class="l1" aria-hidden="true">Creamos universos</span>
+      <span class="l2" aria-hidden="true">de marca a través</span>
+      <span class="l3" aria-hidden="true">de la arquitectura</span>
+    </h1>
     <div class="hero-pie">
-      <div class="btns">
-        <a class="btn btn-primario" href="./proyectos/">Explorar proyectos <span class="flecha">→</span></a>
-        <a class="btn btn-linea" href="./contacto/">Hablemos de tu proyecto</a>
-      </div>
-      <div class="hero-controles">
-        <div class="dots" role="group" aria-label="Escenas">
-          <button data-dot aria-label="Escena material"></button>
-          <button data-dot aria-label="Escena recorrido"></button>
-          <button data-dot aria-label="Escena persona"></button>
-        </div>
-        <button class="btn-pausa" data-pausa-hero aria-pressed="false">Pausar</button>
+      <a class="hero-link" href="./proyectos/">Explorar proyectos <span class="flecha">→</span></a>
+      <div class="hero-bajada">
+        <p>Estudio de arquitectura especializado en espacios comerciales, corporativos y experiencias de marca.</p>
+        <a class="btn btn-blanco" href="./contacto/">Hablemos de tu proyecto</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="principio" aria-label="Principio de diseño">
-  <div class="wrap">
-    <blockquote class="rv">El diseño no tiene que competir con la funcionalidad.</blockquote>
-    <p class="rv" style="--d:.1s">Un espacio con identidad también tiene que resolver cómo se usa, cómo se recorre y cómo se trabaja en él. El diseño y la funcionalidad no compiten: se potencian.</p>
-  </div>
-</section>
 
-<section class="sec manifiesto" aria-labelledby="mani-t">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow" id="mani-t">Manifiesto</p>
-      <p class="manifiesto-texto" data-manifiesto>Una marca no termina en un logo. Se construye en cada encuentro: en la luz, en las texturas, en el recorrido, en la forma en que un espacio nos recibe. Creemos en una arquitectura que se siente, se vive y deja huella. Por eso diseñamos lugares que narran historias propias y responden a necesidades reales.</p>
-    </div>
-    <div class="rv"><div class="media ph v-arena" role="img" aria-label="Materialidad / escena humana (imagen pendiente)"><span class="ph-label">Materialidad / escena humana</span></div></div>
+<section class="mosaico" aria-labelledby="mos-t">
+  <div class="mosaico-grilla">
+    <div class="tesela rv" style="--c:1;--r:1;--mc:1;--mr:1;--d:0s" aria-hidden="true"><span class="t-yeso" style="flex:1.4"></span><span class="t-madera" style="flex:1"></span></div><div class="tesela rv" style="--c:3;--r:2;--mc:3;--mr:1;--d:0.07s" aria-hidden="true"><span class="t-piedra2" style="flex:1.4"></span><span class="t-piedra" style="flex:1"></span><span class="t-tierra" style="flex:1"></span></div><div class="tesela rv" style="--c:2;--r:3;--mc:2;--mr:2;--d:0.14s" aria-hidden="true"><span class="t-madera" style="flex:1.4"></span><span class="t-terrazo" style="flex:1"></span></div><div class="tesela rv" style="--c:3;--r:4;--mc:4;--mr:2;--d:0.21000000000000002s" aria-hidden="true"><span class="t-borgona" style="flex:1.4"></span><span class="t-piedra" style="flex:1"></span><span class="t-amarillo" style="flex:1"></span></div><div class="tesela rv solo-desk" style="--c:8;--r:3;--d:0.28s" aria-hidden="true"><span class="t-tierra" style="flex:1.4"></span><span class="t-madera2" style="flex:1"></span><span class="t-yeso" style="flex:1"></span></div><div class="tesela rv" style="--c:8;--r:5;--mc:4;--mr:5;--d:0s" aria-hidden="true"><span class="t-lino" style="flex:1"></span></div><div class="tesela rv" style="--c:7;--r:6;--mc:3;--mr:8;--d:0.07s" aria-hidden="true"><span class="t-borgona" style="flex:1.4"></span><span class="t-lino" style="flex:1"></span></div><div class="tesela rv" style="--c:8;--r:7;--mc:4;--mr:7;--d:0.14s" aria-hidden="true"><span class="t-lino" style="flex:1.4"></span><span class="t-cuero" style="flex:1"></span></div><div class="tesela rv" style="--c:1;--r:7;--mc:4;--mr:8;--d:0.21000000000000002s" aria-hidden="true"><span class="t-piedra" style="flex:1.4"></span><span class="t-amarillo" style="flex:1"></span></div><div class="tesela rv solo-desk" style="--c:6;--r:1;--d:0.28s" aria-hidden="true"><span class="t-amarillo" style="flex:1.4"></span><span class="t-madera2" style="flex:1"></span></div>
+    <p class="mosaico-eyebrow">Manifiesto</p>
+    <h2 class="mosaico-titulo rv" id="mos-t">Una marca no termina en un logo.</h2>
+    <p class="mosaico-texto rv">Se construye en cada encuentro: en la luz, en las texturas, en el recorrido, en la forma en que un espacio nos recibe. Creemos en una arquitectura que se siente, se vive y deja huella.</p>
+    <p class="mosaico-pie">Materia · Identidad · Experiencia<br><span>Mendoza · Argentina | Chile</span></p>
   </div>
 </section>
 
@@ -183,68 +198,59 @@
   </div>
 </section>
 
-<section class="sec" aria-labelledby="serv-t">
-  <div class="wrap">
-    <div class="sec-head split">
-      <div>
-        <p class="eyebrow">Lo que hacemos</p>
-        <h2 id="serv-t" class="rv">Servicios</h2>
+
+<section class="sec servicios-ed" aria-labelledby="serv-t">
+  <div class="wrap servicios-ed-grid">
+    <div class="servicios-ed-intro">
+      <p class="gesto servicios-ed-pre">lo que hacemos en</p>
+      <h2 id="serv-t" class="rv"><small>Manino</small> Alemany<span class="amp">,</span></h2>
+      <svg class="subrayado" viewBox="0 0 300 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 16 C60 6 130 4 200 10 C240 13 270 12 296 6" pathLength="1"/><path d="M30 21 C100 15 170 15 250 18" pathLength="1"/></svg>
+      <p class="rv">Diseñamos espacios que reúnen identidad, operación y experiencia, adaptando el alcance a cada marca y a cada etapa del proyecto.</p>
+      <div class="servicios-ed-foto rv">
+        <div class="media ph v-tierra" role="img" aria-label="Detalle de obra / materialidad (imagen pendiente)"><span class="ph-label">Detalle de obra / materialidad</span></div>
+        <svg class="boceto boceto-mini" viewBox="0 0 300 220" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M20 200 C90 198 200 199 290 196" pathLength="1"/>
+          <path d="M40 198 C40 150 41 110 40 80 C42 40 110 38 112 80 C113 120 112 160 113 197" pathLength="1"/>
+          <path d="M150 197 C150 160 151 130 150 110 C152 80 200 79 202 110 C203 140 202 170 203 196" pathLength="1"/>
+          <path d="M230 60 C240 52 252 52 262 60 M246 30 C246 40 246 48 246 54" pathLength="1"/>
+        </svg>
       </div>
-      <p class="lead rv muted" style="--d:.1s">Diseñamos espacios que reúnen identidad, operación y experiencia, adaptando el alcance a cada marca y a cada etapa del proyecto.</p>
     </div>
-    
-<div class="servicios">
-  
-  <details class="servicio rv" id="comercial">
-    <summary><span class="num">01</span><h3>Arquitectura comercial &amp; retail</h3><span class="mas" aria-hidden="true"></span></summary>
-    <div class="servicio-cuerpo">
-      <p>Diseño de locales, tiendas, showrooms y puntos de venta. Estudiamos el layout, la circulación, la exhibición, la fachada y la experiencia del cliente para construir espacios coherentes con la identidad y el funcionamiento de cada negocio.</p>
-      <p><a href="./contacto/?tipo=Arquitectura%20comercial%20%26%20retail">Consultar por este servicio →</a></p>
+    <div class="servicios-celdas">
+      
+      <a class="celda rv" href="./servicios/#comercial">
+        <span class="celda-txt"><strong>Arquitectura comercial &amp; retail</strong>Locales, tiendas, showrooms y puntos de venta.</span>
+        <span class="celda-num">01</span>
+      </a>
+      <a class="celda rv" href="./servicios/#gastronomia">
+        <span class="celda-txt"><strong>Gastronomía &amp; hospitality</strong>Restaurantes, bares, cafeterías, panaderías y hospitality.</span>
+        <span class="celda-num">02</span>
+      </a>
+      <a class="celda rv" href="./servicios/#corporativa">
+        <span class="celda-txt"><strong>Arquitectura corporativa</strong>Oficinas, sedes, espacios de atención y de trabajo.</span>
+        <span class="celda-num">03</span>
+      </a>
+      <a class="celda rv" href="./servicios/#franquicias">
+        <span class="celda-txt"><strong>Franquicias &amp; expansión</strong>Conceptos replicables y manuales de implementación.</span>
+        <span class="celda-num">04</span>
+      </a>
+      <a class="celda rv" href="./servicios/#identidad">
+        <span class="celda-txt"><strong>Identidad espacial &amp; dirección creativa</strong>Paleta, materialidad, iluminación y gráfica ambiental.</span>
+        <span class="celda-num">05</span>
+      </a>
+      <a class="celda rv" href="./servicios/#ejecutivo">
+        <span class="celda-txt"><strong>Proyecto ejecutivo &amp; acompañamiento de obra</strong>Documentación, coordinación y seguimiento de obra.</span>
+        <span class="celda-num">06</span>
+      </a>
+      <a class="celda rv" href="./asesorias/">
+        <span class="celda-txt"><strong>Asesorías para locales comerciales</strong>Diagnóstico para locales existentes o primeras aperturas.</span>
+        <span class="celda-num">07</span>
+      </a>
+      <div class="celda celda-oscura rv">
+        <p>El diseño no tiene que competir con la funcionalidad: se potencian.</p>
+        <a href="./servicios/">Ver servicios ›</a>
+      </div>
     </div>
-  </details>
-  <details class="servicio rv" id="gastronomia">
-    <summary><span class="num">02</span><h3>Gastronomía &amp; hospitality</h3><span class="mas" aria-hidden="true"></span></summary>
-    <div class="servicio-cuerpo">
-      <p>Restaurantes, bares, cafeterías, panaderías y espacios de hospitalidad. Diseñamos la experiencia del visitante y los recorridos operativos: salón, atención, despacho, producción y áreas de apoyo, según el programa.</p>
-      <p><a href="./contacto/?tipo=Gastronom%C3%ADa%20%26%20hospitality">Consultar por este servicio →</a></p>
-    </div>
-  </details>
-  <details class="servicio rv" id="corporativa">
-    <summary><span class="num">03</span><h3>Arquitectura corporativa</h3><span class="mas" aria-hidden="true"></span></summary>
-    <div class="servicio-cuerpo">
-      <p>Oficinas, sedes, espacios de atención y ámbitos de trabajo. Transformamos la cultura de una empresa en entornos que acompañan su manera de trabajar, recibir y relacionarse.</p>
-      <p><a href="./contacto/?tipo=Arquitectura%20corporativa">Consultar por este servicio →</a></p>
-    </div>
-  </details>
-  <details class="servicio rv" id="franquicias">
-    <summary><span class="num">04</span><h3>Franquicias &amp; expansión</h3><span class="mas" aria-hidden="true"></span></summary>
-    <div class="servicio-cuerpo">
-      <p>Conceptos espaciales replicables, criterios de adaptación por formato, lineamientos de materialidad, mobiliario y señalética, y manuales de implementación según alcance.</p>
-      <p><a href="./contacto/?tipo=Franquicias%20%26%20expansi%C3%B3n">Consultar por este servicio →</a></p>
-    </div>
-  </details>
-  <details class="servicio rv" id="identidad">
-    <summary><span class="num">05</span><h3>Identidad espacial &amp; dirección creativa</h3><span class="mas" aria-hidden="true"></span></summary>
-    <div class="servicio-cuerpo">
-      <p>Interpretamos o desarrollamos el concepto espacial de marca: paleta, materialidad, iluminación, mobiliario, gráfica ambiental y recursos sensoriales. Branding gráfico en colaboración con especialistas cuando corresponda.</p>
-      <p><a href="./contacto/?tipo=Identidad%20espacial%20%26%20direcci%C3%B3n%20creativa">Consultar por este servicio →</a></p>
-    </div>
-  </details>
-  <details class="servicio rv" id="ejecutivo">
-    <summary><span class="num">06</span><h3>Proyecto ejecutivo &amp; acompañamiento de obra</h3><span class="mas" aria-hidden="true"></span></summary>
-    <div class="servicio-cuerpo">
-      <p>Documentación constructiva, detalles, coordinación de especialidades, presupuestos y seguimiento de obra según contratación, ubicación y normativa local.</p>
-      <p><a href="./contacto/?tipo=Proyecto%20ejecutivo%20%26%20acompa%C3%B1amiento%20de%20obra">Consultar por este servicio →</a></p>
-    </div>
-  </details>
-  <details class="servicio rv destacado" id="asesorias">
-    <summary><span class="num">07</span><h3>Asesorías para locales comerciales</h3><span class="mas" aria-hidden="true"></span></summary>
-    <div class="servicio-cuerpo">
-      <p>Diagnóstico espacial y operativo para locales existentes o primeras aperturas. Detectamos disfunciones, priorizamos mejoras y orientamos decisiones sin exigir un proyecto integral.</p>
-      <p><a href="./asesorias/">Conocé cómo funciona la asesoría →</a></p>
-    </div>
-  </details>
-</div>
   </div>
 </section>
 
@@ -309,10 +315,31 @@
   </div>
 </section>
 
-<section class="sec estudio" aria-labelledby="est-t">
-  <div class="wrap">
-    <div class="rv"><div class="media ph v-tierra" role="img" aria-label="Retrato de Macarena (imagen pendiente)"><span class="ph-label">Retrato de Macarena</span></div></div>
-    <div>
+
+<section class="sec dibujado" aria-labelledby="est-t">
+  <div class="wrap dibujado-grid">
+    <figure class="composicion rv">
+      <div class="composicion-foto"><div class="media ph v-arena" role="img" aria-label="Retrato de Macarena / espacio real (imagen pendiente)"><span class="ph-label">Retrato de Macarena / espacio real</span></div></div>
+      <svg class="boceto" viewBox="0 0 700 560" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M521 18 C520 60 522 110 521 150" pathLength="1"/>
+  <path d="M471 192 C488 160 505 150 521 150 C540 151 556 162 572 192 C540 186 503 186 471 192 Z" pathLength="1"/>
+  <path d="M503 193 C507 212 535 212 539 193" pathLength="1"/>
+  <path d="M318 371 C400 362 480 355 562 349 C590 362 625 378 657 392 C580 400 500 410 418 419" pathLength="1"/>
+  <path d="M657 392 C656 440 658 490 655 528" pathLength="1"/>
+  <path d="M418 419 C419 455 417 495 419 532" pathLength="1"/>
+  <path d="M598 356 C598 330 599 300 601 282 C603 246 660 244 662 283 C663 310 662 340 663 372" pathLength="1"/>
+  <path d="M613 352 C613 330 612 312 614 300 C617 270 650 270 651 302 C651 325 650 345 651 362" pathLength="1"/>
+  <path d="M455 300 C449 328 451 356 458 371 L482 369 C489 350 489 324 480 299 C472 296 462 297 455 300 Z" pathLength="1"/>
+  <path d="M466 300 C461 268 446 246 430 231" pathLength="1"/>
+  <path d="M473 299 C480 262 474 228 456 206" pathLength="1"/>
+  <path d="M477 300 C496 266 516 254 538 256" pathLength="1"/>
+  <path d="M429 230 C419 222 410 232 418 240 C424 246 434 240 429 230 C440 222 446 234 438 240" pathLength="1"/>
+  <path d="M455 205 C447 194 437 205 446 212 C452 217 462 210 455 205 C466 198 470 212 461 214" pathLength="1"/>
+  <path d="M538 256 C548 246 560 256 552 264 C546 270 536 264 538 256 C544 246 556 250 552 262" pathLength="1"/>
+</svg>
+      <p class="composicion-manuscrito gesto" aria-hidden="true"><span>Una historia de</span><span>escucha,</span><span>materia</span><span>y colaboración.</span></p>
+    </figure>
+    <div class="dibujado-texto">
       <p class="eyebrow" id="est-t">Estudio</p>
       <blockquote class="rv">Mi trabajo empieza mucho antes de dibujar: empieza por escucharte.</blockquote>
       <span class="firma rv">Macarena Manino Alemany</span>

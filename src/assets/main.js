@@ -79,6 +79,20 @@
     items.forEach(el => el.classList.add("on"));
   }
 
+
+  /* Trazos a mano: se dibujan al entrar en pantalla */
+  const dibujos = document.querySelectorAll(".boceto, .subrayado, .composicion");
+  if ("IntersectionObserver" in window) {
+    const ioD = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add(en.target.classList.contains("composicion") ? "on" : "dibujar");
+      // retrasa cada trazo para que se dibuje en secuencia
+      en.target.querySelectorAll("path").forEach((p, i) => (p.style.transitionDelay = (i * 0.12) + "s"));
+      ioD.unobserve(en.target);
+    }), { threshold: 0.35 });
+    dibujos.forEach(el => ioD.observe(el));
+  } else dibujos.forEach(el => el.classList.add("dibujar", "on"));
+
   /* Manifiesto: palabras que aparecen al avanzar */
   const mani = document.querySelector("[data-manifiesto]");
   if (mani && !reduce) {
