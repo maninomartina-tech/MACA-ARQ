@@ -560,7 +560,7 @@ const PUERTA = () => `<svg class="boceto puerta" viewBox="0 0 260 200" fill="non
 
 const contactoIntro = ({ eyebrow, pre, titulo, texto, h1 = false, extra = "" }) => `
     <div class="contacto-intro">
-      <p class="eyebrow">${eyebrow}</p>
+      <p class="sr-only">${eyebrow}</p>
       <p class="gesto contacto-pre">${pre}</p>
       <${h1 ? "h1" : "h2"} class="rv contacto-titulo">${titulo}</${h1 ? "h1" : "h2"}>
       <p class="contacto-texto">${texto}</p>
@@ -782,8 +782,7 @@ const celdas = (items, { cols = 4, oscura = null, larga = false } = {}) => `
 
 const encabezado = ({ eyebrow, gesto = "", titulo, id = "" }) => `
 <div class="sec-head">
-  <p class="eyebrow">${eyebrow}</p>
-  ${gesto ? `<p class="gesto sec-gesto">${gesto}</p>` : ""}
+  ${gesto ? `<p class="gesto sec-gesto">${gesto}</p>` : `<p class="eyebrow">${eyebrow}</p>`}
   <h2${id ? ` id="${id}"` : ""} class="rv">${titulo}</h2>
 </div>`;
 
@@ -1009,7 +1008,6 @@ ${heroPagina({ R, foto: "proyectos/michela/salon.webp", pos: "50% 60%", eyebrow:
   <div class="wrap cols-2">
     <div>
       <p class="eyebrow">Para quién</p>
-      <p class="gesto sec-gesto">antes de invertir</p>
       <h2 class="rv" style="font-size:clamp(1.8rem,3.4vw,2.8rem);margin-bottom:28px">Marcas que necesitan claridad antes de invertir.</h2>
       <ul class="lista-check">
         <li>Locales existentes con problemas de circulación, exhibición, atención, distribución u operación.</li>

@@ -911,3 +911,10 @@ a.celda:hover .celda-num { color: var(--tierra); transform: translateY(-6px) rot
   .rotulo-ficha tr { display: grid; grid-template-columns: 38% 62%; }
   .rotulo-ficha th { width: auto; }
 }
+
+/* Eyebrows manuscritos, sin línea */
+.eyebrow { font-family: var(--f-gesto); font-weight: 400; text-transform: lowercase; letter-spacing: 0; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.1; color: var(--tierra); display: block; transform: rotate(-2deg); transform-origin: left; margin-bottom: .5rem; }
+.eyebrow::before, .hero-eyebrow::before { content: none; display: none; }
+.hero-eyebrow { color: var(--amarillo); }
+.hero-eyebrow a { border-bottom: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.mosaico-eyebrow { font-family: var(--f-gesto); font-weight: 400; text-transform: lowercase; letter-spacing: 0; font-size: 1.6rem; }
