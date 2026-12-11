@@ -48,46 +48,78 @@
 <section class="hero-int contacto-final" style="padding-bottom:clamp(80px,10vw,140px)">
   <svg class="curva" viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke="#F8EEAE" stroke-width="2"><path d="M0 300 C 150 120 300 480 450 300 S 600 120 700 260"/><path d="M0 340 C 150 160 300 520 450 340 S 600 160 700 300"/><path d="M0 380 C 150 200 300 560 450 380 S 600 200 700 340"/><path d="M0 420 C 150 240 300 600 450 420 S 600 240 700 380"/></svg>
   <div class="wrap contacto-grid">
-    <div>
+
+    <div class="contacto-intro">
       <p class="eyebrow">Contacto</p>
-      <h1 style="font-size:clamp(2.2rem,5vw,4.4rem)">¿Qué querés que las personas sientan cuando entren a tu espacio?</h1>
-      <p class="lead" style="opacity:.88">¿Tenés un local que no funciona como esperabas? Contanos qué sucede. Empecemos por entenderlo.</p>
-      <ul class="contacto-datos">
-  
-  
-  <li><small>Instagram</small><a href="https://www.instagram.com/mmaninoalemany_archstudio/" target="_blank" rel="noopener">@mmaninoalemany_archstudio</a></li>
-  <li><small>Base</small><span>Mendoza, Argentina · Proyectos en Argentina y Chile</span></li>
-</ul>
+      <p class="gesto contacto-pre">empecemos por entenderlo</p>
+      <h1 class="rv contacto-titulo">¿Qué querés que las personas sientan cuando entren a tu espacio?</h1>
+      <p class="contacto-texto">¿Tenés un local que no funciona como esperabas o una marca que necesita su propio lugar? Contanos qué sucede.</p>
+      <svg class="boceto puerta" viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M10 190 C70 189 140 191 250 189" pathLength="1"/>
+  <path d="M40 189 V70 C40 22 120 22 120 70 V189" pathLength="1"/>
+  <path d="M52 189 V74 C52 36 108 36 108 74 V189" pathLength="1"/>
+  <path d="M108 189 L150 172 V82 C150 60 132 50 108 74" pathLength="1"/>
+  <path d="M138 128 C141 126 144 128 143 132" pathLength="1"/>
+  <path d="M175 189 H245" pathLength="1"/>
+  <path d="M180 189 C180 160 205 140 238 140" pathLength="1"/>
+  <path d="M180 189 L238 140" pathLength="1"/>
+</svg>
+      <table class="rotulo rotulo-claro"><tr><th>Instagram</th><td><a href="https://www.instagram.com/mmaninoalemany_archstudio/" target="_blank" rel="noopener">@mmaninoalemany_archstudio</a></td></tr><tr><th>Estudio</th><td>Mendoza, Argentina</td></tr><tr><th>Obras</th><td>Argentina · Chile</td></tr></table>
       <p style="margin-top:28px"><a class="btn btn-linea" href="../asesorias/">¿Buscás una asesoría puntual? →</a></p>
     </div>
     <div>
-<form class="form" name="contacto" method="POST" data-netlify="true" netlify-honeypot="empresa_web" data-contacto>
+<form class="form ficha-form" name="contacto" method="POST" data-netlify="true" netlify-honeypot="empresa_web" data-contacto>
   <input type="hidden" name="form-name" value="contacto">
   <p class="hp"><label>No completar <input name="empresa_web" tabindex="-1" autocomplete="off"></label></p>
-  <div class="campo"><label for="contacto-nombre">Nombre</label><input id="contacto-nombre" name="nombre" required autocomplete="name"></div>
-  <div class="campo"><label for="contacto-marca">Marca / empresa</label><input id="contacto-marca" name="marca" autocomplete="organization"></div>
-  <div class="campo"><label for="contacto-email">Email o teléfono</label><input id="contacto-email" name="contacto" required autocomplete="email"></div>
-  <div class="campo"><label for="contacto-ciudad">Ciudad</label><input id="contacto-ciudad" name="ciudad" autocomplete="address-level2"></div>
-  <div class="campo"><label for="contacto-rubro">Rubro</label><input id="contacto-rubro" name="rubro" placeholder="Ej.: gastronomía, indumentaria, salud"></div>
-  <div class="campo"><label for="contacto-tipo">Tipo de proyecto</label>
-    <select id="contacto-tipo" name="tipo" required>
-      <option value="">Elegí una opción</option>
-      
-      <option>Arquitectura comercial &amp; retail</option><option>Gastronomía &amp; hospitality</option><option>Arquitectura corporativa</option><option>Franquicias &amp; expansión</option><option>Identidad espacial &amp; dirección creativa</option><option>Proyecto ejecutivo &amp; acompañamiento de obra</option><option>Asesorías para locales comerciales</option>
-      <option>Otro / no lo sé todavía</option>
-    </select>
-  </div>
-  <div class="campo"><label for="contacto-m2">m² aproximados <span class="opc">(opcional)</span></label><input id="contacto-m2" name="m2" inputmode="numeric"></div>
-  <div class="campo"><label for="contacto-plazo">Plazo <span class="opc">(opcional)</span></label><input id="contacto-plazo" name="plazo" placeholder="Ej.: apertura en marzo"></div>
-  <div class="campo full"><label for="contacto-pres">Presupuesto orientativo <span class="opc">(opcional)</span></label><input id="contacto-pres" name="presupuesto"></div>
-  <div class="campo full"><label for="contacto-msg">Contanos qué sucede</label><textarea id="contacto-msg" name="mensaje" required placeholder="¿Qué querés que las personas sientan cuando entren a tu espacio?"></textarea></div>
-  <div class="full btns" style="align-items:center;justify-content:space-between">
-    <p class="form-nota">Usamos tus datos solo para responder tu consulta.</p>
-    <button class="btn btn-primario" type="submit">Enviar consulta</button>
+  <div class="ficha-cab"><span>Ficha de proyecto</span><span>Manino Alemany · arch studio</span></div>
+
+  <fieldset class="ficha-bloque">
+    <legend><span class="gesto">01</span> Sobre vos</legend>
+    <div class="ficha-fila">
+      <div class="campo"><label for="contacto-nombre">Nombre</label><input id="contacto-nombre" name="nombre" required autocomplete="name"></div>
+      <div class="campo"><label for="contacto-contacto">Email o teléfono</label><input id="contacto-contacto" name="contacto" required autocomplete="email"></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="ficha-bloque">
+    <legend><span class="gesto">02</span> Tu marca</legend>
+    <div class="ficha-fila x3">
+      <div class="campo"><label for="contacto-marca">Marca / empresa</label><input id="contacto-marca" name="marca" autocomplete="organization"></div>
+      <div class="campo"><label for="contacto-rubro">Rubro</label><input id="contacto-rubro" name="rubro" placeholder="Ej.: gastronomía"></div>
+      <div class="campo"><label for="contacto-ciudad">Ciudad</label><input id="contacto-ciudad" name="ciudad" autocomplete="address-level2"></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="ficha-bloque">
+    <legend><span class="gesto">03</span> ¿Qué necesitás?</legend>
+    <div class="chips" role="radiogroup">
+      <label class="chip"><input type="radio" name="tipo" value="Arquitectura comercial &amp; retail" required><span>Comercial & retail</span></label><label class="chip"><input type="radio" name="tipo" value="Gastronomía &amp; hospitality" required><span>Gastronomía & hospitality</span></label><label class="chip"><input type="radio" name="tipo" value="Arquitectura corporativa" required><span>Corporativo</span></label><label class="chip"><input type="radio" name="tipo" value="Franquicias &amp; expansión" required><span>Franquicias</span></label><label class="chip"><input type="radio" name="tipo" value="Identidad espacial &amp; dirección creativa" required><span>Identidad espacial</span></label><label class="chip"><input type="radio" name="tipo" value="Proyecto ejecutivo &amp; acompañamiento de obra" required><span>Proyecto ejecutivo & obra</span></label><label class="chip"><input type="radio" name="tipo" value="Asesorías para locales comerciales" required><span>Asesoría para mi local</span></label>
+      <label class="chip"><input type="radio" name="tipo" value="Otro / no lo sé todavía"><span>No lo sé todavía</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="ficha-bloque">
+    <legend><span class="gesto">04</span> Tu espacio</legend>
+    <div class="ficha-fila x3">
+      <div class="campo"><label for="contacto-m2">m² aprox. <span class="opc">opcional</span></label><input id="contacto-m2" name="m2" inputmode="numeric"></div>
+      <div class="campo"><label for="contacto-plazo">Plazo <span class="opc">opcional</span></label><input id="contacto-plazo" name="plazo" placeholder="Ej.: abrir en marzo"></div>
+      <div class="campo"><label for="contacto-presupuesto">Presupuesto <span class="opc">opcional</span></label><input id="contacto-presupuesto" name="presupuesto" placeholder="Orientativo"></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="ficha-bloque">
+    <legend><span class="gesto">05</span> Contanos qué sucede</legend>
+    <div class="campo"><label class="sr-only" for="contacto-msg">Mensaje</label><textarea id="contacto-msg" name="mensaje" required rows="4" placeholder="Qué tenés hoy, qué te gustaría que pase, qué no está funcionando…"></textarea></div>
+  </fieldset>
+
+  <div class="ficha-pie">
+    <p class="form-nota">Macarena lee cada consulta personalmente. Usamos tus datos solo para responderte.</p>
+    <button class="btn btn-borgona" type="submit">Enviar consulta <span class="flecha">→</span></button>
   </div>
 </form>
 <div class="form-ok" role="status" aria-live="polite">
-  <h3>¡Gracias! Recibimos tu consulta.</h3>
+  <p class="gesto" style="font-size:2rem;margin:0 0 4px;color:var(--tierra)">¡gracias!</p>
+  <h3>Recibimos tu consulta.</h3>
   <p style="margin:0">Macarena la va a leer personalmente y te va a responder a la brevedad. Empecemos por entenderlo.</p>
 </div></div>
   </div>

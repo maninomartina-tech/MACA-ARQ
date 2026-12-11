@@ -434,50 +434,104 @@ const palabras = (R = "./") => {
 </div>`;
 };
 
+const CORTO_SERV = { comercial: "Comercial & retail", gastronomia: "Gastronomía & hospitality", corporativa: "Corporativo", franquicias: "Franquicias", identidad: "Identidad espacial", ejecutivo: "Proyecto ejecutivo & obra", asesorias: "Asesoría para mi local" };
+
+// Formulario como ficha de proyecto: secciones numeradas, tipo de proyecto en botones
 const formulario = (opts = {}) => {
   const id = opts.id || "contacto";
+  const campo = (name, label, attrs = "", opc = false) =>
+    `<div class="campo"><label for="${id}-${name}">${label}${opc ? ' <span class="opc">opcional</span>' : ""}</label><input id="${id}-${name}" name="${name}" ${attrs}></div>`;
   return `
-<form class="form" name="${id}" method="POST" data-netlify="true" netlify-honeypot="empresa_web" data-contacto>
+<form class="form ficha-form" name="${id}" method="POST" data-netlify="true" netlify-honeypot="empresa_web" data-contacto>
   <input type="hidden" name="form-name" value="${id}">
   <p class="hp"><label>No completar <input name="empresa_web" tabindex="-1" autocomplete="off"></label></p>
-  <div class="campo"><label for="${id}-nombre">Nombre</label><input id="${id}-nombre" name="nombre" required autocomplete="name"></div>
-  <div class="campo"><label for="${id}-marca">Marca / empresa</label><input id="${id}-marca" name="marca" autocomplete="organization"></div>
-  <div class="campo"><label for="${id}-email">Email o teléfono</label><input id="${id}-email" name="contacto" required autocomplete="email"></div>
-  <div class="campo"><label for="${id}-ciudad">Ciudad</label><input id="${id}-ciudad" name="ciudad" autocomplete="address-level2"></div>
-  <div class="campo"><label for="${id}-rubro">Rubro</label><input id="${id}-rubro" name="rubro" placeholder="Ej.: gastronomía, indumentaria, salud"></div>
-  <div class="campo"><label for="${id}-tipo">Tipo de proyecto</label>
-    <select id="${id}-tipo" name="tipo" required>
-      <option value="">Elegí una opción</option>
-      ${opts.asesoria ? `<option selected>Asesoría para local comercial</option>` : ""}
-      ${SERVICIOS.filter(s => !(opts.asesoria && s.destacado)).map(s => `<option>${esc(s.t)}</option>`).join("")}
-      <option>Otro / no lo sé todavía</option>
-    </select>
-  </div>
-  <div class="campo"><label for="${id}-m2">m² aproximados <span class="opc">(opcional)</span></label><input id="${id}-m2" name="m2" inputmode="numeric"></div>
-  <div class="campo"><label for="${id}-plazo">Plazo <span class="opc">(opcional)</span></label><input id="${id}-plazo" name="plazo" placeholder="Ej.: apertura en marzo"></div>
-  <div class="campo full"><label for="${id}-pres">Presupuesto orientativo <span class="opc">(opcional)</span></label><input id="${id}-pres" name="presupuesto"></div>
-  <div class="campo full"><label for="${id}-msg">Contanos qué sucede</label><textarea id="${id}-msg" name="mensaje" required placeholder="${opts.asesoria ? "¿Qué sentís que no funciona en tu local?" : "¿Qué querés que las personas sientan cuando entren a tu espacio?"}"></textarea></div>
-  <div class="full btns" style="align-items:center;justify-content:space-between">
-    <p class="form-nota">Usamos tus datos solo para responder tu consulta.</p>
-    <button class="btn ${opts.claro ? "btn-borgona" : "btn-primario"}" type="submit">Enviar consulta</button>
+  <div class="ficha-cab"><span>Ficha de proyecto</span><span>Manino Alemany · arch studio</span></div>
+
+  <fieldset class="ficha-bloque">
+    <legend><span class="gesto">01</span> Sobre vos</legend>
+    <div class="ficha-fila">
+      ${campo("nombre", "Nombre", 'required autocomplete="name"')}
+      ${campo("contacto", "Email o teléfono", 'required autocomplete="email"')}
+    </div>
+  </fieldset>
+
+  <fieldset class="ficha-bloque">
+    <legend><span class="gesto">02</span> Tu marca</legend>
+    <div class="ficha-fila x3">
+      ${campo("marca", "Marca / empresa", 'autocomplete="organization"')}
+      ${campo("rubro", "Rubro", 'placeholder="Ej.: gastronomía"')}
+      ${campo("ciudad", "Ciudad", 'autocomplete="address-level2"')}
+    </div>
+  </fieldset>
+
+  <fieldset class="ficha-bloque">
+    <legend><span class="gesto">03</span> ¿Qué necesitás?</legend>
+    <div class="chips" role="radiogroup">
+      ${SERVICIOS.map(sv => `<label class="chip"><input type="radio" name="tipo" value="${esc(sv.t)}" required${opts.asesoria && sv.destacado ? " checked" : ""}><span>${CORTO_SERV[sv.id]}</span></label>`).join("")}
+      <label class="chip"><input type="radio" name="tipo" value="Otro / no lo sé todavía"><span>No lo sé todavía</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="ficha-bloque">
+    <legend><span class="gesto">04</span> Tu espacio</legend>
+    <div class="ficha-fila x3">
+      ${campo("m2", "m² aprox.", 'inputmode="numeric"', true)}
+      ${campo("plazo", "Plazo", 'placeholder="Ej.: abrir en marzo"', true)}
+      ${campo("presupuesto", "Presupuesto", 'placeholder="Orientativo"', true)}
+    </div>
+  </fieldset>
+
+  <fieldset class="ficha-bloque">
+    <legend><span class="gesto">05</span> Contanos qué sucede</legend>
+    <div class="campo"><label class="sr-only" for="${id}-msg">Mensaje</label><textarea id="${id}-msg" name="mensaje" required rows="4" placeholder="${opts.asesoria ? "¿Qué sentís que no funciona en tu local?" : "Qué tenés hoy, qué te gustaría que pase, qué no está funcionando…"}"></textarea></div>
+  </fieldset>
+
+  <div class="ficha-pie">
+    <p class="form-nota">Macarena lee cada consulta personalmente. Usamos tus datos solo para responderte.</p>
+    <button class="btn btn-borgona" type="submit">Enviar consulta <span class="flecha">→</span></button>
   </div>
 </form>
 <div class="form-ok" role="status" aria-live="polite">
-  <h3>¡Gracias! Recibimos tu consulta.</h3>
+  <p class="gesto" style="font-size:2rem;margin:0 0 4px;color:var(--tierra)">¡gracias!</p>
+  <h3>Recibimos tu consulta.</h3>
   <p style="margin:0">Macarena la va a leer personalmente y te va a responder a la brevedad. Empecemos por entenderlo.</p>
 </div>`;
 };
 
 const datosContacto = () => {
   const wa = waUrl();
-  return `<ul class="contacto-datos">
-  ${wa ? `<li><small>WhatsApp del estudio</small><a href="${wa}" target="_blank" rel="noopener">Escribinos por WhatsApp →</a></li>` : ""}
-  ${SITE.email ? `<li><small>Email</small><a href="mailto:${SITE.email}">${SITE.email}</a></li>` : ""}
-  <li><small>Instagram</small><a href="${igUrl}" target="_blank" rel="noopener">@${SITE.instagram}</a></li>
-  <li><small>Base</small><span>${SITE.ciudad} · Proyectos en Argentina y Chile</span></li>
-</ul>`;
+  const filas = [
+    wa ? ["WhatsApp", `<a href="${wa}" target="_blank" rel="noopener">Escribinos →</a>`] : null,
+    SITE.email ? ["Email", `<a href="mailto:${SITE.email}">${SITE.email}</a>`] : null,
+    ["Instagram", `<a href="${igUrl}" target="_blank" rel="noopener">@${SITE.instagram}</a>`],
+    ["Estudio", SITE.ciudad],
+    ["Obras", "Argentina · Chile"],
+  ].filter(Boolean);
+  return `<table class="rotulo rotulo-claro">${filas.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>`;
 };
 
+// Puerta en arco dibujada (planta + alzado), se traza al entrar en pantalla
+const PUERTA = () => `<svg class="boceto puerta" viewBox="0 0 260 200" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  ${trazo("M10 190 C70 189 140 191 250 189")}
+  ${trazo("M40 189 V70 C40 22 120 22 120 70 V189")}
+  ${trazo("M52 189 V74 C52 36 108 36 108 74 V189")}
+  ${trazo("M108 189 L150 172 V82 C150 60 132 50 108 74")}
+  ${trazo("M138 128 C141 126 144 128 143 132")}
+  ${trazo("M175 189 H245")}
+  ${trazo("M180 189 C180 160 205 140 238 140")}
+  ${trazo("M180 189 L238 140")}
+</svg>`;
+
+const contactoIntro = ({ eyebrow, pre, titulo, texto, h1 = false, extra = "" }) => `
+    <div class="contacto-intro">
+      <p class="eyebrow">${eyebrow}</p>
+      <p class="gesto contacto-pre">${pre}</p>
+      <${h1 ? "h1" : "h2"} class="rv contacto-titulo">${titulo}</${h1 ? "h1" : "h2"}>
+      <p class="contacto-texto">${texto}</p>
+      ${PUERTA()}
+      ${datosContacto()}
+      ${extra}
+    </div>`;
 
 /* =========================================================
    BLOQUES EDITORIALES DE LA HOME
@@ -737,12 +791,7 @@ ${estudioDibujado(link)}
 
 <section class="sec sec-borgona contacto-final" id="contacto" aria-labelledby="cont-t">
   <div class="wrap contacto-grid">
-    <div>
-      <p class="eyebrow">Contacto</p>
-      <h2 id="cont-t" class="rv">¿Qué querés que las personas sientan cuando entren a tu espacio?</h2>
-      <p class="lead" style="opacity:.85">Contanos qué sucede. Empecemos por entenderlo.</p>
-      ${datosContacto()}
-    </div>
+${contactoIntro({ eyebrow: '<span id="cont-t">Contacto</span>', pre: "empecemos por entenderlo", titulo: "¿Qué querés que las personas sientan cuando entren a tu espacio?", texto: "¿Tenés un local que no funciona como esperabas o una marca que necesita su propio lugar? Contanos qué sucede." })}
     <div>${formulario({ id: "contacto-home" })}</div>
   </div>
 </section>`,
@@ -986,12 +1035,7 @@ pages.push({
 
 <section class="sec sec-borgona contacto-final" id="solicitar">
   <div class="wrap contacto-grid">
-    <div>
-      <p class="eyebrow">Solicitar asesoría</p>
-      <h2>¿Querés que te ayude a descubrir qué necesita tu local?</h2>
-      <p class="lead" style="opacity:.85">Contanos qué pasa en tu espacio y coordinamos la primera conversación.</p>
-      ${datosContacto()}
-    </div>
+${contactoIntro({ eyebrow: "Solicitar asesoría", pre: "primero, diagnosticamos", titulo: "¿Querés que te ayude a descubrir qué necesita tu local?", texto: "Contanos qué pasa en tu espacio y coordinamos la primera conversación con Macarena." })}
     <div>${formulario({ id: "asesoria", asesoria: true })}</div>
   </div>
 </section>`,
@@ -1110,13 +1154,7 @@ pages.push({
 <section class="hero-int contacto-final" style="padding-bottom:clamp(80px,10vw,140px)">
   ${CURVA}
   <div class="wrap contacto-grid">
-    <div>
-      <p class="eyebrow">Contacto</p>
-      <h1 style="font-size:clamp(2.2rem,5vw,4.4rem)">¿Qué querés que las personas sientan cuando entren a tu espacio?</h1>
-      <p class="lead" style="opacity:.88">¿Tenés un local que no funciona como esperabas? Contanos qué sucede. Empecemos por entenderlo.</p>
-      ${datosContacto()}
-      <p style="margin-top:28px"><a class="btn btn-linea" href="${link("asesorias/")}">¿Buscás una asesoría puntual? →</a></p>
-    </div>
+${contactoIntro({ h1: true, eyebrow: "Contacto", pre: "empecemos por entenderlo", titulo: "¿Qué querés que las personas sientan cuando entren a tu espacio?", texto: "¿Tenés un local que no funciona como esperabas o una marca que necesita su propio lugar? Contanos qué sucede.", extra: `<p style="margin-top:28px"><a class="btn btn-linea" href="${link("asesorias/")}">¿Buscás una asesoría puntual? →</a></p>` })}
     <div>${formulario({ id: "contacto" })}</div>
   </div>
 </section>`,
