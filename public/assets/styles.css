@@ -683,3 +683,86 @@ a.celda:hover .celda-num { transform: translateY(-6px); color: var(--tierra); }
 .celda-oscura a { font-size: .8rem; text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 560px) { .servicios-celdas { grid-template-columns: 1fr; } .celda { min-height: 120px; } }
 .composicion .ph-label { display: none; }
+
+/* =========================================================
+   v3 — tipografía de identidad, números manuscritos, lámina de proceso
+   ========================================================= */
+/* Bingo (identidad). Suplente: Comfortaa, geométrica y redondeada como el logotipo */
+:root { --f-titulo: "Bingo", "Comfortaa", "Montserrat", system-ui, sans-serif; }
+h1, h2, h3, h4 { letter-spacing: -0.01em; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Franja de palabras: tipografía de identidad, sólida, separada por el isotipo */
+.palabras { padding: 22px 0; }
+.palabras-pista { align-items: center; animation-duration: 46s; }
+.palabras-pista span {
+  font-family: var(--f-titulo); font-weight: 700; text-transform: none; letter-spacing: 0;
+  font-size: clamp(1.7rem, 4vw, 3.4rem); padding: 0 .55em; color: var(--amarillo);
+}
+.palabras-pista span::after { display: none; }
+.palabras-pista span:nth-child(even), .palabras-pista span:nth-of-type(even) { -webkit-text-stroke: 0; color: var(--tierra); }
+.palabras-pista .sep { width: clamp(22px, 2.4vw, 34px); height: auto; color: var(--tierra); flex: none; opacity: .9; }
+
+/* Manifiesto en tipografía de identidad */
+.mosaico-titulo { font-family: var(--f-titulo); font-weight: 700; text-transform: none; letter-spacing: -0.01em; font-size: clamp(2rem, 4.4vw, 3.9rem); line-height: 1.05; color: var(--borgona); }
+
+/* Servicios: logo y números manuscritos */
+.servicios-ed-logo { margin: 10px 0 4px; }
+.servicios-ed-logo svg { width: min(100%, 470px); height: auto; color: var(--borgona); display: block; }
+.servicios-ed-pre { font-size: 1.9rem; }
+.celda-num { font-family: var(--f-gesto); font-weight: 400; letter-spacing: 0; font-size: clamp(3.2rem, 5.2vw, 4.8rem); line-height: .7; color: var(--borgona); }
+a.celda:hover .celda-num { color: var(--tierra); transform: translateY(-6px) rotate(-4deg); }
+
+/* ---------- Lámina de proceso ---------- */
+.lamina { background: var(--borgona); padding: clamp(60px, 9vw, 130px) 0; }
+.lamina-hoja {
+  position: relative; background-color: #f4efe6; color: #3a1a16;
+  background-image:
+    linear-gradient(rgba(68,14,24,.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(68,14,24,.09) 1px, transparent 1px),
+    linear-gradient(rgba(68,14,24,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(68,14,24,.04) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  padding: clamp(28px, 4vw, 60px);
+  outline: 1.5px solid #3a1a16; outline-offset: -14px;
+  box-shadow: 0 30px 60px rgba(0,0,0,.25);
+}
+.lamina-cab { max-width: 640px; margin-bottom: clamp(36px, 5vw, 64px); }
+.lamina-pre { font-size: 1.9rem; color: var(--tierra); margin: 0; transform: rotate(-2deg); transform-origin: left; }
+.lamina-cab h2 { font-size: clamp(2.2rem, 4.6vw, 4rem); color: var(--borgona); margin: 4px 0 16px; }
+.lamina-bajada { max-width: 52ch; margin: 0; color: #4a3430; }
+.lamina-etapas {
+  list-style: none; margin: 0; padding: 0; position: relative;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 clamp(14px, 1.8vw, 26px);
+}
+/* línea de cota con ejes */
+.lamina-etapas::before { content: ""; position: absolute; left: 0; right: 0; top: 150px; height: 1.5px; background: #3a1a16; }
+.etapa { position: relative; padding-top: 0; }
+.etapa-dibujo { width: 100%; height: 124px; color: var(--borgona); margin-bottom: 8px; }
+.eje {
+  position: relative; z-index: 1; display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #3a1a16; background: #f4efe6;
+  font-size: .78rem; font-weight: 600; margin: 0 0 18px;
+}
+.etapa::after { content: ""; position: absolute; left: 17px; top: 132px; width: 1.5px; height: 10px; background: #3a1a16; }
+.etapa h3 { font-family: var(--f-titulo); font-size: 1.3rem; margin-bottom: 8px; color: var(--borgona); display: flex; align-items: baseline; gap: 8px; }
+.etapa h3 .gesto { font-size: 2.1rem; color: var(--tierra); line-height: .6; }
+.etapa p { font-size: .88rem; line-height: 1.45; margin: 0 0 10px; }
+.etapa small { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; opacity: .7; }
+.rotulo {
+  margin: clamp(40px, 5vw, 70px) 0 0 auto; border-collapse: collapse; font-size: .74rem;
+  min-width: min(100%, 380px); background: #f4efe6;
+}
+.rotulo th, .rotulo td { border: 1.5px solid #3a1a16; padding: 7px 12px; text-align: left; }
+.rotulo th { text-transform: uppercase; letter-spacing: .12em; font-weight: 600; width: 32%; }
+.rotulo a { font-weight: 600; }
+@media (max-width: 1000px) {
+  .lamina-etapas { grid-template-columns: 1fr; gap: 34px; padding-left: 56px; }
+  .lamina-etapas::before { left: 17px; right: auto; top: 0; bottom: 0; width: 1.5px; height: auto; }
+  .etapa { display: grid; grid-template-columns: 1fr 120px; gap: 0 16px; }
+  .etapa-dibujo { grid-column: 2; grid-row: 1 / 5; height: 96px; }
+  .eje { position: absolute; left: -56px; top: 0; margin: 0; }
+  .etapa::after { display: none; }
+}
+@media (max-width: 520px) { .etapa { grid-template-columns: 1fr; } .etapa-dibujo { grid-column: 1; grid-row: auto; width: 140px; } }
+.etapa small { display: block; line-height: 1.45; }

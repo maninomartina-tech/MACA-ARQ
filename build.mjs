@@ -285,7 +285,7 @@ function layout({ route, title, description, body, claro = false, current, intro
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23440E18'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23F8EEAE'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${R}assets/styles.css">
 ${intro ? `<script>try{var n=performance.getEntriesByType("navigation")[0],rl=n&&n.type==="reload",rm=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!rm&&(rl||!sessionStorage.getItem("ma-intro"))){document.documentElement.classList.add("con-intro");sessionStorage.setItem("ma-intro","1")}}catch(e){document.documentElement.classList.add("con-intro")}</script>` : ""}
 ${ld}
@@ -422,9 +422,10 @@ const bloquePasos = () => `
   </article>`).join("")}
 </div>`;
 
-const palabras = () => {
-  const w = ["IDENTIDAD", "ESTRATEGIA", "MATERIA", "EXPERIENCIA"];
-  const seq = [...w, ...w, ...w, ...w].map(x => `<span>${x}</span>`).join("");
+const palabras = (R = "./") => {
+  const w = ["identidad", "estrategia", "materia", "experiencia"];
+  const iso = `<svg class="sep" viewBox="0 0 168 161"><use href="${R}${SITE.logo}#iso"/></svg>`;
+  const seq = [...w, ...w, ...w, ...w].map(x => `<span>${x}</span>${iso}`).join("");
   return `<div class="palabras" aria-label="Identidad, estrategia, materia, experiencia">
   <div class="palabras-pista" aria-hidden="true">${seq}${seq}</div>
   <button class="btn-pausa" data-pausa-palabras aria-pressed="false">Pausar</button>
@@ -579,12 +580,65 @@ const estudioDibujado = link => `
 
 const SUBRAYADO = `<svg class="subrayado" viewBox="0 0 300 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">${trazo("M4 16 C60 6 130 4 200 10 C240 13 270 12 296 6")}${trazo("M30 21 C100 15 170 15 250 18")}</svg>`;
 
-const serviciosGrid = link => `
+
+// Proceso como lámina de plano: hoja cuadriculada, línea de cota con ejes, dibujo que evoluciona y rótulo
+const PROCESO_CORTO = [
+  "Macarena conoce tu marca, tu operación y tu espacio. Detectamos lo que funciona y lo que no, incluso lo que todavía no se ve.",
+  "Referentes, contexto y experiencia deseada se traducen en concepto, moodboard y primeras hipótesis de distribución.",
+  "Layout, recorridos, materialidad e iluminación. La funcionalidad guía cada decisión; validamos con vos.",
+  "Planos, detalles, especificaciones, mobiliario y coordinación de instalaciones, con etapas y costos claros.",
+  "Acompañamos compras y obra cuando se contrata: calidad de ejecución y coherencia con el proyecto.",
+  "En cadenas y franquicias, criterios replicables: cada espacio nutre al siguiente.",
+];
+const DIBUJOS_PROCESO = [
+  // 1 escuchar: notas a mano
+  ["M18 30 C40 26 62 34 86 28 C100 25 116 30 130 27", "M18 50 C46 46 70 54 98 48 C110 46 122 50 136 47", "M18 70 C36 66 58 74 76 68", "M104 80 C112 64 136 64 140 82 C142 98 120 104 108 96 L98 106 L104 92 C102 88 102 84 104 80Z"],
+  // 2 interpretar: moodboard
+  ["M16 20 H70 V70 H16Z", "M60 44 H118 V98 H60Z", "M126 40 a18 18 0 1 0 0.1 0", "M24 84 C34 78 44 90 54 84"],
+  // 3 diseñar: planta a mano alzada
+  ["M18 18 C60 16 100 19 142 17 C143 50 141 80 143 104 C100 106 60 103 18 105 C17 76 19 46 18 18Z", "M18 62 C40 61 60 63 82 62 C83 76 82 92 83 104", "M82 62 C82 52 92 44 102 44", "M112 17 C113 32 112 44 113 56"],
+  // 4 documentar: planta con cotas
+  ["M24 24 H136 V96 H24Z", "M24 60 H80 V96", "M80 60 a20 20 0 0 1 20 -20", "M24 110 H136", "M24 106 V114 M136 106 V114 M80 106 V114", "M10 24 V96 M6 24 H14 M6 96 H14"],
+  // 5 materializar: axonometría con rayado
+  ["M80 14 L138 44 L80 74 L22 44Z", "M22 44 V88 L80 118 V74 M138 44 V88 L80 118", "M30 56 L44 64 M30 68 L58 84 M30 80 L72 104 M88 82 L130 60 M88 94 L130 72 M88 106 L130 84"],
+  // 6 evolucionar: módulos replicables
+  ["M14 40 H54 V96 H14Z", "M60 40 H100 V96 H60Z", "M106 40 H146 V96 H106Z", "M14 40 L34 22 L54 40 M60 40 L80 22 L100 40 M106 40 L126 22 L146 40", "M20 108 C60 104 100 112 140 106"],
+];
+const laminaProceso = (link, { home = false } = {}) => `
+<section class="lamina" aria-labelledby="lam-t">
+  <div class="wrap">
+    <div class="lamina-hoja">
+      <div class="lamina-cab">
+        <p class="gesto lamina-pre">cómo trabajamos</p>
+        <h2 id="lam-t" class="rv">${home ? "Del boceto a la obra." : "Seis etapas, un mismo criterio."}</h2>
+        <p class="lamina-bajada rv">Cada decisión tiene un motivo. Combinamos exploración creativa y planificación técnica, y adaptamos el alcance a cada marca.</p>
+      </div>
+      <ol class="lamina-etapas">
+        ${PASOS.map((pa, i) => `
+        <li class="etapa rv" style="--d:${i * 0.08}s">
+          <svg class="boceto etapa-dibujo" viewBox="0 0 160 124" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DIBUJOS_PROCESO[i].map(d => trazo(d)).join("")}</svg>
+          <span class="eje" aria-hidden="true">${String.fromCharCode(65 + i)}</span>
+          <h3><span class="gesto">${pa.n}</span> ${pa.t}</h3>
+          <p>${esc(PROCESO_CORTO[i])}</p>
+          <small>Entrega · ${esc(pa.e)}</small>
+        </li>`).join("")}
+      </ol>
+      <table class="rotulo" aria-label="Rótulo de la lámina">
+        <tr><th>Estudio</th><td>Manino Alemany arch studio</td></tr>
+        <tr><th>Lámina</th><td>Proceso de trabajo</td></tr>
+        <tr><th>Escala</th><td>A medida de cada marca</td></tr>
+        <tr><th>Plano</th><td>${home ? `<a href="${link("metodo/")}">Ver método completo ›</a>` : `<a href="${link("contacto/")}">Empezar por escuchar ›</a>`}</td></tr>
+      </table>
+    </div>
+  </div>
+</section>`;
+
+const serviciosGrid = (link, R) => `
 <section class="sec servicios-ed" aria-labelledby="serv-t">
   <div class="wrap servicios-ed-grid">
     <div class="servicios-ed-intro">
       <p class="gesto servicios-ed-pre">lo que hacemos en</p>
-      <h2 id="serv-t" class="rv"><small>Manino</small> Alemany<span class="amp">,</span></h2>
+      <h2 id="serv-t" class="rv servicios-ed-logo"><span class="sr-only">Lo que hacemos en Manino Alemany</span><svg viewBox="0 0 659 161" aria-hidden="true"><use href="${R}${SITE.logo}#logo"/></svg></h2>
       ${SUBRAYADO}
       <p class="rv">Diseñamos espacios que reúnen identidad, operación y experiencia, adaptando el alcance a cada marca y a cada etapa del proyecto.</p>
       <div class="servicios-ed-foto rv">
@@ -623,7 +677,7 @@ pages.push({
   intro: true,
   title: "Manino Alemany Arch Studio | Arquitectura comercial y experiencias de marca · Mendoza",
   description: "Estudio de arquitectura en Mendoza especializado en espacios comerciales, corporativos y experiencias de marca. Retail, gastronomía, franquicias y asesorías para locales.",
-  body: link => `
+  body: (link, R) => `
 <section class="hero hero-editorial" aria-label="Presentación">
   <div class="hero-fondo" aria-hidden="true">${SITE.heroImg ? `<img src="${SITE.heroImg}" alt="">` : HERO_ESCENA}</div>
   <div class="wrap hero-contenido">
@@ -645,7 +699,7 @@ pages.push({
 
 ${mosaico()}
 
-${palabras()}
+${palabras(R)}
 
 <section class="sec sec-borgona" aria-labelledby="proy-t">
   <div class="wrap">
@@ -663,23 +717,9 @@ ${palabras()}
   </div>
 </section>
 
-${serviciosGrid(link)}
+${serviciosGrid(link, R)}
 
-<section class="sec sec-borgona" aria-labelledby="met-t">
-  <div class="wrap">
-    <div class="sec-head split">
-      <div>
-        <p class="eyebrow">Método</p>
-        <h2 id="met-t" class="rv">De la esencia al espacio</h2>
-      </div>
-      <p class="lead rv" style="--d:.1s;opacity:.85">Cada decisión tiene un motivo. Nuestro proceso combina exploración creativa y planificación técnica.</p>
-    </div>
-    ${bloquePasos()}
-    <div class="btns" style="margin-top:48px">
-      <a class="btn btn-linea" href="${link("metodo/")}">Ver el método completo <span class="flecha">→</span></a>
-    </div>
-  </div>
-</section>
+${laminaProceso(link, { home: true })}
 
 ${estudioDibujado(link)}
 
@@ -959,18 +999,19 @@ pages.push({
 pages.push({
   route: "metodo/",
   current: "metodo/",
-  title: "Método | De la esencia al espacio · Manino Alemany Arch Studio",
+  title: "Método | Del boceto a la obra · Manino Alemany Arch Studio",
   description: "Escuchar, interpretar, diseñar, documentar, materializar y evolucionar: el proceso de Manino Alemany Arch Studio para espacios comerciales y corporativos.",
   body: link => `
 <section class="hero-int">
   ${CURVA}
   <div class="wrap">
     <p class="eyebrow">Método</p>
-    <h1>De la esencia al espacio.</h1>
+    <h1>Del boceto a la obra.</h1>
     <p class="lead">Cada decisión tiene un motivo. Nuestro proceso combina exploración creativa y planificación técnica.</p>
   </div>
 </section>
-<section class="sec">
+${laminaProceso(link)}
+<section class="sec" style="padding-top:0">
   <div class="wrap">
     ${bloquePasos()}
     <p class="aviso" style="margin-top:48px">El alcance se adapta a cada proyecto: podés contratar etapas puntuales o el proceso completo. Acompañamiento presencial o remoto según ubicación.</p>
