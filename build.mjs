@@ -696,7 +696,6 @@ const serviciosGrid = (link, R) => `
     <div class="servicios-ed-intro">
       <p class="gesto servicios-ed-pre">lo que hacemos en</p>
       <h2 id="serv-t" class="rv servicios-ed-logo"><span class="sr-only">Lo que hacemos en Manino Alemany</span><svg viewBox="0 0 659 161" aria-hidden="true"><use href="${R}${SITE.logo}#logo"/></svg></h2>
-      ${SUBRAYADO}
       <p class="rv">Diseñamos espacios que reúnen identidad, operación y experiencia, adaptando el alcance a cada marca y a cada etapa del proyecto.</p>
       <div class="servicios-ed-foto rv">
         ${ph("Detalle de obra / materialidad", "v-tierra")}
