@@ -115,6 +115,16 @@ const CASOS = [
       "Cada requerimiento de elaboración convertido en una decisión de diseño.",
     ],
     galeria: ["Espacio de atención", "Área de producción", "Detalle de identidad", "Exhibición"],
+    cover: "proyectos/michela/mostrador.webp",
+    impacto: { src: "proyectos/michela/salon.webp", pos: "50% 62%" },
+    fotos: [
+      { src: "proyectos/michela/mostrador.webp", alt: "Mostrador curvo en madera clara frente al arco de azulejos rojos con el cartel de Michela" },
+      { src: "proyectos/michela/salon.webp", alt: "Salón con banqueta corrida, mesas de madera, sillas de terciopelo rojo y plantas colgantes" },
+      { src: "proyectos/michela/curva.webp", alt: "Detalle del canto curvo del mostrador de madera" },
+      { src: "proyectos/michela/silla.webp", alt: "Silla de terciopelo rojo y mesa redonda de madera vistas desde arriba" },
+      { src: "proyectos/michela/plantas.webp", alt: "Plantas colgantes en macetas de fibra bajo luz cálida" },
+      { src: "proyectos/michela/escena.webp", alt: "Persona sentada en la banqueta del salón, con el cartel de Michela de fondo" },
+    ],
   },
   {
     slug: "jm-alamo",
@@ -226,6 +236,7 @@ const waUrl = (msg = "Hola Macarena, quiero contarte sobre mi proyecto.") =>
 const ph = (label, variante = "", ar = "") =>
   `<div class="media ph ${variante}"${ar ? ` style="--ar:${ar}"` : ""} role="img" aria-label="${esc(label)} (imagen pendiente)"><span class="ph-label">${esc(label)}</span></div>`;
 
+const img = (R, f, alt, extra = "") => `<img src="${R}assets/${f}" alt="${esc(alt)}" loading="lazy" decoding="async"${extra}>`;
 const pend = v => v ? esc(v) : `<span class="pend">A confirmar</span>`;
 
 /* =========================================================
@@ -359,12 +370,14 @@ ${body(link, R)}
 /* =========================================================
    BLOQUES REUTILIZABLES
    ========================================================= */
-const tarjetaCaso = (c, link, extra = "") => `
+const tarjetaCaso = (c, link, R, extra = "") => `
 <a class="caso rv" href="${link(`proyectos/${c.slug}/`)}" data-cats="${c.cats.join(" ")}"${extra}>
-  <div class="media ph ${c.variante}" role="img" aria-label="${esc(c.nombre)}: imagen principal pendiente">
+  ${c.cover
+    ? `<div class="media">${c.impacto ? img(R, c.impacto.src, `${c.nombre}, ${c.ciudad}`, ` style="object-position:${c.impacto.pos || "50% 50%"}"`) : img(R, c.cover, `${c.nombre}, ${c.ciudad}`)}<span class="caso-ver">Ver caso →</span></div>`
+    : `<div class="media ph ${c.variante}" role="img" aria-label="${esc(c.nombre)}: imagen principal pendiente">
     <span class="caso-ver">Ver caso →</span>
     <span class="ph-label">${esc(c.galeria[1] || c.galeria[0])}</span>
-  </div>
+  </div>`}
   <div class="caso-meta">
     <h3>${esc(c.nombre)}</h3>
     <span class="tags">${esc(c.tipologia)} · ${esc(c.ciudad)}</span>
@@ -375,12 +388,12 @@ const tarjetaCaso = (c, link, extra = "") => `
 // Franja de paneles que se expanden (home): uno abierto, el resto comprimido; rota sola.
 // Para usar fotos: agregar `cover: "assets/proyectos/flores.webp"` al caso.
 
-const franjaCasos = link => `
+const franjaCasos = (link, R) => `
 <div class="franja rv" data-franja aria-roledescription="carrusel" aria-label="Proyectos seleccionados">
   ${CASOS.map((c, i) => `
   <a class="panel${i === 0 ? " activo" : ""}" href="${link(`proyectos/${c.slug}/`)}" data-i="${i}">
     ${c.cover
-      ? `<div class="media"><img src="${c.cover}" alt="${esc(c.nombre)}, ${esc(c.ciudad)}" loading="lazy"></div>`
+      ? `<div class="media">${img(R, c.cover, `${c.nombre}, ${c.ciudad}`)}</div>`
       : `<div class="media ph ${c.variante}" role="img" aria-label="${esc(c.nombre)}: imagen pendiente"></div>`}
     <span class="panel-tab" aria-hidden="true"><span>${String(i + 1).padStart(2, "0")}</span>${esc(c.nombre)}</span>
     <div class="panel-info">
@@ -766,7 +779,7 @@ ${palabras(R)}
       </div>
       <p class="lead rv" style="--d:.1s;opacity:.85">Cada proyecto es una oportunidad para construir un universo singular, donde la identidad toma forma y la experiencia cobra sentido.</p>
     </div>
-    ${franjaCasos(link)}
+    ${franjaCasos(link, R)}
     <div class="btns" style="margin-top:64px;justify-content:center">
       <a class="btn btn-primario" href="${link("proyectos/")}">Ver todos los proyectos <span class="flecha">→</span></a>
     </div>
@@ -803,7 +816,7 @@ pages.push({
   current: "proyectos/",
   title: "Proyectos | Retail, gastronomía, corporativo y franquicias · Manino Alemany Arch Studio",
   description: "Casos de arquitectura comercial, gastronómica, corporativa y de franquicias en Mendoza y Santiago de Chile. Cada caso muestra desafío, decisiones y resultado.",
-  body: link => `
+  body: (link, R) => `
 <section class="hero-int">
   ${CURVA}
   <div class="wrap">
@@ -819,7 +832,7 @@ pages.push({
       ${Object.entries(CATS).map(([k, v]) => `<button data-f="${k}" aria-pressed="false">${v}</button>`).join("")}
     </div>
     <div class="grilla-casos galeria">
-      ${CASOS.map(c => tarjetaCaso(c, link)).join("")}
+      ${CASOS.map(c => tarjetaCaso(c, link, R)).join("")}
     </div>
     <p class="nota-residencial">También desarrollamos proyectos residenciales seleccionados. <a href="${link("contacto/")}">Consultanos</a>.</p>
   </div>
@@ -841,7 +854,7 @@ CASOS.forEach((c, idx) => {
     current: "proyectos/",
     title: `${c.nombre} · ${c.ciudad} | ${c.tipologia} · Manino Alemany Arch Studio`,
     description: `${c.nombre} (${c.ciudad}, ${c.pais}): ${c.bajada} Caso de ${c.tipologia.toLowerCase()} por Manino Alemany Arch Studio.`,
-    body: link => `
+    body: (link, R) => `
 <section class="hero-int">
   ${CURVA}
   <div class="wrap">
@@ -856,7 +869,9 @@ CASOS.forEach((c, idx) => {
     </dl>
   </div>
 </section>
-<div class="wrap caso-cover">${ph(`${c.nombre} · imagen de impacto`, c.variante)}</div>
+<div class="wrap caso-cover">${c.impacto
+  ? `<div class="media">${img(R, c.impacto.src, `${c.nombre}, ${c.ciudad}`, ` style="object-position:${c.impacto.pos || "50% 50%"}"`)}</div>`
+  : ph(`${c.nombre} · imagen de impacto`, c.variante)}</div>
 
 <section class="sec">
   <div class="wrap">
@@ -878,9 +893,11 @@ CASOS.forEach((c, idx) => {
 <section class="sec" style="padding-top:0">
   <div class="wrap">
     <p class="eyebrow">Secuencia · plano, detalle y resultado</p>
-    <div class="secuencia">
+    ${c.fotos
+      ? `<div class="fotos-caso">${c.fotos.map((f, i) => `<figure class="rv" style="--d:${(i % 3) * 0.08}s">${img(R, f.src, f.alt)}</figure>`).join("")}</div>`
+      : `<div class="secuencia">
       ${c.galeria.map((g, i) => `<div class="rv" style="--d:${(i % 2) * 0.1}s">${ph(g, ["v-gris", "v-arena", "v-tierra", c.variante][i])}</div>`).join("")}
-    </div>
+    </div>`}
     <p class="creditos" style="margin-top:32px">Créditos · Arquitectura: Manino Alemany Arch Studio · Branding: a confirmar · Fotografía: a confirmar</p>
   </div>
 </section>
