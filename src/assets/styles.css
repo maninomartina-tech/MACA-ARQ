@@ -855,7 +855,7 @@ a.celda:hover .celda-num { color: var(--tierra); transform: translateY(-6px) rot
 @media (max-width: 760px) { .caso-cover .media { --ar: 4 / 5; } }
 .fotos-caso { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
 .fotos-caso figure { margin: 0; overflow: hidden; position: relative; aspect-ratio: 2 / 3; background: #2a0a10; }
-.fotos-caso figure.ancho, .fotos-caso figure.mitad { grid-column: span 2; aspect-ratio: 3 / 2; }
+.fotos-caso figure.ancho, .fotos-caso figure.mitad, .fotos-caso figure.pleno { grid-column: span 2; aspect-ratio: 3 / 2; }
 .fotos-caso img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
 .fotos-caso figure:hover img { transform: scale(1.03); }
 @media (min-width: 900px) {
@@ -863,6 +863,7 @@ a.celda:hover .celda-num { color: var(--tierra); transform: translateY(-6px) rot
   .fotos-caso figure { grid-column: span 2; }
   .fotos-caso figure.ancho { grid-column: span 4; aspect-ratio: auto; }
   .fotos-caso figure.mitad { grid-column: span 3; }
+  .fotos-caso figure.pleno { grid-column: span 6; aspect-ratio: 16 / 9; }
   .fotos-caso.escalonado figure:nth-child(3n+2) { margin-top: 56px; margin-bottom: -56px; }
   .fotos-caso.escalonado { padding-bottom: 56px; }
 }
