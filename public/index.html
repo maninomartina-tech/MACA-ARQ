@@ -101,42 +101,66 @@
       </div>
       <p class="lead rv" style="--d:.1s;opacity:.85">Cada proyecto es una oportunidad para construir un universo singular, donde la identidad toma forma y la experiencia cobra sentido.</p>
     </div>
-    <div class="grilla-casos home">
-      
-<a class="caso rv" href="./proyectos/flores-en-fuego/" data-cats="gastronomia">
-  <div class="media ph v-noche" role="img" aria-label="Flores en Fuego: imagen principal pendiente">
-    <span class="caso-ver">Ver caso →</span>
-    <span class="ph-label">Escena del salón</span>
-  </div>
-  <div class="caso-meta">
-    <h3>Flores en Fuego</h3>
-    <span class="tags">Gastronomía · Mendoza</span>
-  </div>
-  <p>Un bar de 460 m² donde operación y descubrimiento conviven.</p>
-</a>
-<a class="caso rv" href="./proyectos/bollo-guella/" data-cats="gastronomia franquicias">
-  <div class="media ph v-tierra" role="img" aria-label="Bollo Güella: imagen principal pendiente">
-    <span class="caso-ver">Ver caso →</span>
-    <span class="ph-label">Barra y despacho</span>
-  </div>
-  <div class="caso-meta">
-    <h3>Bollo Güella</h3>
-    <span class="tags">Gastronomía / expansión · Las Condes, Santiago</span>
-  </div>
-  <p>Restaurante y centro de producción pensado para franquiciar.</p>
-</a>
-<a class="caso rv" href="./proyectos/michela/" data-cats="retail gastronomia">
-  <div class="media ph v-arena" role="img" aria-label="Michela: imagen principal pendiente">
-    <span class="caso-ver">Ver caso →</span>
-    <span class="ph-label">Área de producción</span>
-  </div>
-  <div class="caso-meta">
-    <h3>Michela</h3>
-    <span class="tags">Retail / gastronomía · Guaymallén</span>
-  </div>
-  <p>Panadería con identidad integral y producción sin TACC.</p>
-</a>
+    
+<div class="franja rv" data-franja aria-roledescription="carrusel" aria-label="Proyectos seleccionados">
+  
+  <a class="panel activo" href="./proyectos/flores-en-fuego/" data-i="0">
+    <div class="media ph v-noche" role="img" aria-label="Flores en Fuego: imagen pendiente"></div>
+    <span class="panel-tab" aria-hidden="true"><span>01</span>Flores en Fuego</span>
+    <div class="panel-info">
+      <span class="tags">Gastronomía · Mendoza</span>
+      <h3>Flores en Fuego</h3>
+      <p>Un bar de 460 m² donde operación y descubrimiento conviven.</p>
+      <span class="panel-ver">Ver caso →</span>
     </div>
+  </a>
+  <a class="panel" href="./proyectos/bollo-guella/" data-i="1">
+    <div class="media ph v-tierra" role="img" aria-label="Bollo Güella: imagen pendiente"></div>
+    <span class="panel-tab" aria-hidden="true"><span>02</span>Bollo Güella</span>
+    <div class="panel-info">
+      <span class="tags">Gastronomía / expansión · Las Condes, Santiago</span>
+      <h3>Bollo Güella</h3>
+      <p>Restaurante y centro de producción pensado para franquiciar.</p>
+      <span class="panel-ver">Ver caso →</span>
+    </div>
+  </a>
+  <a class="panel" href="./proyectos/al-sushi/" data-i="2">
+    <div class="media ph v-gris" role="img" aria-label="Al Sushi: imagen pendiente"></div>
+    <span class="panel-tab" aria-hidden="true"><span>03</span>Al Sushi</span>
+    <div class="panel-info">
+      <span class="tags">Reconceptualización / franquicias · Mendoza</span>
+      <h3>Al Sushi</h3>
+      <p>De take away a una propuesta con salón, sin perder reconocimiento.</p>
+      <span class="panel-ver">Ver caso →</span>
+    </div>
+  </a>
+  <a class="panel" href="./proyectos/michela/" data-i="3">
+    <div class="media ph v-arena" role="img" aria-label="Michela: imagen pendiente"></div>
+    <span class="panel-tab" aria-hidden="true"><span>04</span>Michela</span>
+    <div class="panel-info">
+      <span class="tags">Retail / gastronomía · Guaymallén</span>
+      <h3>Michela</h3>
+      <p>Panadería con identidad integral y producción sin TACC.</p>
+      <span class="panel-ver">Ver caso →</span>
+    </div>
+  </a>
+  <a class="panel" href="./proyectos/jm-alamo/" data-i="4">
+    <div class="media ph v-tierra" role="img" aria-label="JM Álamo: imagen pendiente"></div>
+    <span class="panel-tab" aria-hidden="true"><span>05</span>JM Álamo</span>
+    <div class="panel-info">
+      <span class="tags">Bienestar / servicios · Mendoza</span>
+      <h3>JM Álamo</h3>
+      <p>Consultorios y recepción en 38 m²: cercanía y orden.</p>
+      <span class="panel-ver">Ver caso →</span>
+    </div>
+  </a>
+</div>
+<div class="franja-ctrl">
+  <div class="dots" role="group" aria-label="Elegir proyecto">
+    <button data-franja-dot="0" aria-label="Flores en Fuego" aria-current="true"></button><button data-franja-dot="1" aria-label="Bollo Güella"></button><button data-franja-dot="2" aria-label="Al Sushi"></button><button data-franja-dot="3" aria-label="Michela"></button><button data-franja-dot="4" aria-label="JM Álamo"></button>
+  </div>
+  <button class="btn-pausa" data-franja-pausa aria-pressed="false">Pausar</button>
+</div>
     <div class="btns" style="margin-top:64px;justify-content:center">
       <a class="btn btn-primario" href="./proyectos/">Ver todos los proyectos <span class="flecha">→</span></a>
     </div>

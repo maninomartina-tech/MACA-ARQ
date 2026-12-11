@@ -80,6 +80,33 @@
     if (!reduce) play(); else if (pausa) { pausa.textContent = "Reproducir"; pausa.setAttribute("aria-pressed", "true"); }
   }
 
+  /* Franja de proyectos: panel activo se expande, rota solo */
+  const franja = document.querySelector("[data-franja]");
+  if (franja) {
+    const panels = [...franja.querySelectorAll(".panel")];
+    const dots = [...document.querySelectorAll("[data-franja-dot]")];
+    const pausa = document.querySelector("[data-franja-pausa]");
+    let cur = 0, timer = null, hold = false, userPaused = reduce;
+    const set = n => {
+      cur = (n + panels.length) % panels.length;
+      panels.forEach((p, k) => p.classList.toggle("activo", k === cur));
+      dots.forEach((d, k) => d.setAttribute("aria-current", String(k === cur)));
+    };
+    const tick = () => { if (!hold && !userPaused) set(cur + 1); };
+    const start = () => { clearInterval(timer); timer = setInterval(tick, 3800); };
+    panels.forEach((p, k) => {
+      p.addEventListener("mouseenter", () => { hold = true; set(k); });
+      p.addEventListener("focus", () => { hold = true; set(k); });
+      p.addEventListener("click", e => { if (k !== cur) { e.preventDefault(); hold = true; set(k); } });
+    });
+    franja.addEventListener("mouseleave", () => { hold = false; start(); });
+    franja.addEventListener("focusout", e => { if (!franja.contains(e.relatedTarget)) { hold = false; start(); } });
+    dots.forEach((d, k) => d.addEventListener("click", () => { set(k); start(); }));
+    const label = () => { if (pausa) { pausa.textContent = userPaused ? "Reproducir" : "Pausar"; pausa.setAttribute("aria-pressed", String(userPaused)); } };
+    if (pausa) pausa.addEventListener("click", () => { userPaused = !userPaused; label(); start(); });
+    label(); start();
+  }
+
   /* Línea de palabras: pausa */
   document.querySelectorAll("[data-pausa-palabras]").forEach(btn => {
     const band = btn.closest(".palabras");

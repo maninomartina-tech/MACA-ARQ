@@ -323,6 +323,31 @@ const tarjetaCaso = (c, link, extra = "") => `
   <p>${esc(c.bajada)}</p>
 </a>`;
 
+// Franja de paneles que se expanden (home): uno abierto, el resto comprimido; rota sola.
+// Para usar fotos: agregar `cover: "assets/proyectos/flores.webp"` al caso.
+const franjaCasos = link => `
+<div class="franja rv" data-franja aria-roledescription="carrusel" aria-label="Proyectos seleccionados">
+  ${CASOS.map((c, i) => `
+  <a class="panel${i === 0 ? " activo" : ""}" href="${link(`proyectos/${c.slug}/`)}" data-i="${i}">
+    ${c.cover
+      ? `<div class="media"><img src="${c.cover}" alt="${esc(c.nombre)}, ${esc(c.ciudad)}" loading="lazy"></div>`
+      : `<div class="media ph ${c.variante}" role="img" aria-label="${esc(c.nombre)}: imagen pendiente"></div>`}
+    <span class="panel-tab" aria-hidden="true"><span>${String(i + 1).padStart(2, "0")}</span>${esc(c.nombre)}</span>
+    <div class="panel-info">
+      <span class="tags">${esc(c.tipologia)} · ${esc(c.ciudad)}</span>
+      <h3>${esc(c.nombre)}</h3>
+      <p>${esc(c.bajada)}</p>
+      <span class="panel-ver">Ver caso →</span>
+    </div>
+  </a>`).join("")}
+</div>
+<div class="franja-ctrl">
+  <div class="dots" role="group" aria-label="Elegir proyecto">
+    ${CASOS.map((c, i) => `<button data-franja-dot="${i}" aria-label="${esc(c.nombre)}"${i === 0 ? ' aria-current="true"' : ""}></button>`).join("")}
+  </div>
+  <button class="btn-pausa" data-franja-pausa aria-pressed="false">Pausar</button>
+</div>`;
+
 const listaServicios = (link, { abrirPrimero = false, conLinks = true } = {}) => `
 <div class="servicios">
   ${SERVICIOS.map((s, i) => `
@@ -469,9 +494,7 @@ ${palabras()}
       </div>
       <p class="lead rv" style="--d:.1s;opacity:.85">Cada proyecto es una oportunidad para construir un universo singular, donde la identidad toma forma y la experiencia cobra sentido.</p>
     </div>
-    <div class="grilla-casos home">
-      ${["flores-en-fuego", "bollo-guella", "michela"].map(s => tarjetaCaso(CASOS.find(c => c.slug === s), link)).join("")}
-    </div>
+    ${franjaCasos(link)}
     <div class="btns" style="margin-top:64px;justify-content:center">
       <a class="btn btn-primario" href="${link("proyectos/")}">Ver todos los proyectos <span class="flecha">→</span></a>
     </div>
