@@ -819,7 +819,6 @@ pages.push({
   </div>
 </section>
 
-${mosaico()}
 
 ${palabras(R)}
 
