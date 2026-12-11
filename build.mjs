@@ -216,10 +216,10 @@ const INTRO_BASE = [
   { bg: "#F8EEAE", m: "medios", c: "#440E18" },
   { bg: "#440E18", m: "iso", c: "#F8EEAE" },
 ];
-// Si desde /admin se cargan fotos para la intro, se intercalan con los bloques de color (el último, el isotipo, se mantiene)
+// Si desde /admin se cargan fotos para la intro, las capas son solo fotos (sin la capa del isotipo)
 const INTRO_FOTOS = (IMG.intro?.imagenes || []).map(x => typeof x === "string" ? x : x && x.imagen).filter(Boolean);
 const INTRO_CAPAS = INTRO_FOTOS.length
-  ? INTRO_BASE.map((k, i) => i < INTRO_BASE.length - 1 ? { bg: k.bg, img: INTRO_FOTOS[i % INTRO_FOTOS.length] } : k)
+  ? INTRO_BASE.slice(0, -1).map((k, i) => ({ bg: k.bg, img: INTRO_FOTOS[i % INTRO_FOTOS.length] }))
   : INTRO_BASE;
 const introHTML = R => `
 <div class="intro" aria-hidden="true">

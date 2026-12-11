@@ -235,4 +235,4 @@ collections:
             name: "intro"
             widget: "object"
             fields:
-              - { label: "Fotos", name: "imagenes", widget: "list", field: { label: "Imagen", name: "imagen", widget: "image", choose_url: false }, hint: "Se muestran en orden, una por capa (hasta 11). La última capa es siempre el isotipo. Si la lista está vacía, la intro usa solo colores de la marca." }
+              - { label: "Fotos", name: "imagenes", widget: "list", field: { label: "Imagen", name: "imagen", widget: "image", choose_url: false }, hint: "Se muestran en orden, una por capa (hasta 11). Si la lista está vacía, la intro usa solo colores de la marca." }
