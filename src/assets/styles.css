@@ -778,16 +778,6 @@ a.celda:hover .celda-num { color: var(--tierra); transform: translateY(-6px) rot
   transition: border-color .6s;
 }
 .panel.activo::before { border-color: rgba(248,238,174,.5); }
-/* planta que se dibuja al abrir */
-.panel-plano {
-  position: absolute; z-index: 2; right: 7%; top: 22%; width: min(42%, 340px); height: auto;
-  color: var(--amarillo); opacity: 0; transition: opacity .4s;
-}
-.panel-plano path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0s; }
-.panel-plano text { fill: var(--amarillo); stroke: none; font: 500 9px var(--f-texto); letter-spacing: .08em; text-anchor: middle; text-transform: uppercase; opacity: 0; transition: opacity .5s; }
-.panel.activo .panel-plano { opacity: .9; transition-delay: .3s; }
-.panel.activo .panel-plano path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s cubic-bezier(.6,.1,.3,1) .45s; }
-.panel.activo .panel-plano text { opacity: .8; transition-delay: 1.4s; }
 /* cota bajo el nombre */
 .panel-cota { display: flex; align-items: center; gap: 10px; max-width: 300px; margin: 0 0 14px; color: var(--tierra); font-size: .78rem; font-weight: 600; letter-spacing: .08em; }
 .panel-cota i { flex: 1; height: 1px; background: currentColor; position: relative; }
@@ -797,6 +787,4 @@ a.celda:hover .celda-num { color: var(--tierra); transform: translateY(-6px) rot
 @media (max-width: 760px) {
   .panel, .panel.activo { border-radius: 10px; }
   .panel.activo { border-radius: 160px 160px 10px 10px; }
-  .panel-plano { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .panel-plano path { stroke-dashoffset: 0; } }

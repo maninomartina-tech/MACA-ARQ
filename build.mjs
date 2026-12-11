@@ -374,37 +374,6 @@ const tarjetaCaso = (c, link, extra = "") => `
 // Franja de paneles que se expanden (home): uno abierto, el resto comprimido; rota sola.
 // Para usar fotos: agregar `cover: "assets/proyectos/flores.webp"` al caso.
 
-// Plantas esquemáticas por proyecto (solo programa confirmado en el brief). viewBox 300×220
-const PLANOS = {
-  "flores-en-fuego": {
-    d: ["M10 10 H290 V210 H10Z", "M10 70 H150 M80 10 V70 M150 10 V70", "M220 10 V90 H290", "M150 70 V120 H220 V90", "M10 150 H120 V210", "M120 150 a26 26 0 0 1 26 -26", "M190 150 H290 M190 150 V210", "M200 205 h20 M240 205 h20"],
-    t: [[45, 44, "cocina"], [115, 44, "cocina"], [255, 50, "cocina"], [185, 100, "cocina"], [60, 185, "salón"], [240, 182, "bar oculto"]],
-  },
-  "bollo-guella": {
-    d: ["M10 10 H290 V210 H10Z", "M10 80 H120 V10", "M120 80 H200 V10", "M200 80 H290", "M10 140 H290", "M150 140 V210", "M60 110 H250", "M240 104 l10 6 l-10 6"],
-    t: [[60, 48, "insumos · frío"], [160, 48, "producción"], [245, 48, "despacho"], [150, 128, "barra"], [80, 180, "take away"], [220, 180, "salón"]],
-  },
-  "al-sushi": {
-    d: ["M10 10 H290 V210 H10Z", "M10 70 H110 V10", "M110 70 C150 70 150 120 190 120 H290", "M10 150 H90", "M200 150 a20 20 0 1 0 0.1 0 M250 175 a20 20 0 1 0 0.1 0 M140 175 a20 20 0 1 0 0.1 0"],
-    t: [[60, 44, "take away"], [200, 70, "barra"], [150, 205, "salón"]],
-  },
-  "michela": {
-    d: ["M10 10 H290 V210 H10Z", "M10 90 H290", "M150 10 V90", "M40 130 H260 V150 H40Z", "M150 90 a22 22 0 0 0 22 22"],
-    t: [[80, 52, "producción"], [222, 52, "sin TACC"], [150, 125, "exhibición"], [150, 190, "atención"]],
-  },
-  "jm-alamo": {
-    d: ["M10 10 H290 V210 H10Z", "M10 120 C70 120 90 90 150 90 C210 90 230 120 290 120", "M100 10 V95 M200 10 V95", "M60 170 C90 150 130 150 160 170"],
-    t: [[55, 54, "consultorio"], [150, 50, "consultorio"], [245, 54, "consultorio"], [150, 190, "recepción"]],
-  },
-};
-const planoPanel = c => {
-  const pl = PLANOS[c.slug]; if (!pl) return "";
-  return `<svg class="panel-plano" viewBox="0 0 300 220" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
-    ${pl.d.map(d => `<path d="${d}" pathLength="1"/>`).join("")}
-    ${pl.t.map(([x, y, tx]) => `<text x="${x}" y="${y}">${esc(tx)}</text>`).join("")}
-  </svg>`;
-};
-
 const franjaCasos = link => `
 <div class="franja rv" data-franja aria-roledescription="carrusel" aria-label="Proyectos seleccionados">
   ${CASOS.map((c, i) => `
@@ -412,7 +381,6 @@ const franjaCasos = link => `
     ${c.cover
       ? `<div class="media"><img src="${c.cover}" alt="${esc(c.nombre)}, ${esc(c.ciudad)}" loading="lazy"></div>`
       : `<div class="media ph ${c.variante}" role="img" aria-label="${esc(c.nombre)}: imagen pendiente"></div>`}
-    ${planoPanel(c)}
     <span class="panel-tab" aria-hidden="true"><span>${String(i + 1).padStart(2, "0")}</span>${esc(c.nombre)}</span>
     <div class="panel-info">
       <span class="tags">${esc(c.tipologia)} · ${esc(c.ciudad)}</span>
