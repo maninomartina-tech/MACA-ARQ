@@ -930,3 +930,10 @@ a.celda:hover .celda-num { color: var(--tierra); transform: translateY(-6px) rot
 .pie-cierre:hover .pie-cierre-txt > span:last-child { color: var(--tierra); }
 .pie-cierre:hover .flecha { transform: translateX(.3em) rotate(-4deg); }
 @media (max-width: 760px) { .pie-cierre-txt > span:last-child { padding-left: 8vw; } }
+
+/* ---------- WhatsApp flotante ---------- */
+.wa-flotante { position: fixed; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); z-index: 60; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--tierra); color: var(--borgona); box-shadow: 0 10px 28px rgba(42,8,14,.28); transition: transform .4s var(--ease), background .3s, color .3s, opacity .6s; }
+.wa-flotante svg { width: 28px; height: 28px; }
+.wa-flotante:hover, .wa-flotante:focus-visible { transform: translateY(-3px) scale(1.05); background: var(--amarillo); }
+.con-intro .wa-flotante { opacity: 0; pointer-events: none; }
+@media (max-width: 760px) { .wa-flotante { width: 52px; height: 52px; } .wa-flotante svg { width: 25px; height: 25px; } }

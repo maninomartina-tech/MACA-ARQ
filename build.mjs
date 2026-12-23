@@ -14,8 +14,8 @@ const SITE = {
   nombre: "Manino Alemany Arch Studio",
   dominio: "https://mmaninoarchstudio.com.ar",
   instagram: "mmaninoalemany_archstudio",
-  whatsapp: "", // TODO: número del estudio en formato internacional, ej. 5492611234567
-  email: "",    // TODO: email del estudio
+  whatsapp: "5492613016005", // +54 9 261 301-6005
+  email: "maninoalemany.archstudio@gmail.com",
   ciudad: "Mendoza, Argentina",
   logo: "assets/logo.svg", // logo oficial extraído en vector del manual (p. 10); toma el color del texto
 };
@@ -245,6 +245,8 @@ const igUrl = `https://www.instagram.com/${SITE.instagram}/`;
 const waUrl = (msg = "Hola Macarena, quiero contarte sobre mi proyecto.") =>
   SITE.whatsapp ? `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}` : null;
 
+const ICONO_WA = `<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6 0-5.9 4.9-10.6 11-10.6s11 4.8 11 10.6-4.9 10.9-11 10.9zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 2-.8 2.2-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/></svg>`;
+
 const ph = (label, variante = "", ar = "") =>
   `<div class="media ph ${variante}"${ar ? ` style="--ar:${ar}"` : ""} role="img" aria-label="${esc(label)} (imagen pendiente)"><span class="ph-label">${esc(label)}</span></div>`;
 
@@ -378,6 +380,7 @@ ${body(link, R)}
     </div>
   </div>
 </footer>
+${wa ? `<a class="wa-flotante" href="${wa}" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">${ICONO_WA}</a>` : ""}
 <script src="${R}assets/main.js" defer></script>
 </body>
 </html>`;
