@@ -236,3 +236,17 @@ collections:
             widget: "object"
             fields:
               - { label: "Fotos", name: "imagenes", widget: "list", field: { label: "Imagen", name: "imagen", widget: "image", choose_url: false }, hint: "Se muestran en orden, una por capa (hasta 11). Si la lista está vacía, la intro usa solo colores de la marca." }
+
+  - name: "configuracion"
+    label: "Configuración"
+    files:
+      - name: "medicion"
+        label: "Medición (Google y Meta)"
+        file: "content/config.json"
+        fields:
+          - label: "Medición"
+            name: "medicion"
+            widget: "object"
+            fields:
+              - { label: "Google Analytics 4: ID de medición", name: "ga4", widget: "string", required: false, pattern: ['^(G-[A-Z0-9]+)?$', 'Tiene que empezar con G- (ej. G-AB12CD34EF)'], hint: "Google Analytics → Administrar → Flujos de datos → Web. Dejalo vacío para no usarlo." }
+              - { label: "Meta Pixel: ID del píxel", name: "meta_pixel", widget: "string", required: false, pattern: ['^([0-9]{8,20})?$', 'Son solo números (ej. 123456789012345)'], hint: "Meta Business → Administrador de eventos → Orígenes de datos. Dejalo vacío para no usarlo." }

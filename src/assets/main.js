@@ -213,12 +213,67 @@
         });
         if (!res.ok) throw new Error(res.status);
         form.classList.add("enviado");
-        if (window.gtag) window.gtag("event", "consulta_enviada", { tipo: form.tipo ? form.tipo.value : "" });
+        if (window.medir) window.medir.consulta(form.tipo ? form.tipo.value : "");
       } catch (err) {
         btn.disabled = false; btn.textContent = "Enviar consulta";
         alert("No pudimos enviar el formulario. Escribinos por WhatsApp o Instagram y te respondemos.");
       }
     });
+  });
+
+  /* Medición: visitas propias (sin cookies) + Google Analytics y Meta Pixel con consentimiento */
+  const M = window.MEDICION || {};
+  const enviar = datos => {
+    if (!M.activo) return;
+    const body = JSON.stringify(datos);
+    if (navigator.sendBeacon) navigator.sendBeacon("/api/track", new Blob([body], { type: "application/json" }));
+    else fetch("/api/track", { method: "POST", body, keepalive: true }).catch(() => {});
+  };
+  const qs = new URLSearchParams(location.search);
+  enviar({ t: "pv", p: location.pathname, r: document.referrer, u: qs.get("utm_source") || "", w: window.innerWidth });
+
+  const cargarPixeles = () => {
+    if (M.ga4 && !window.gtag) {
+      const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + M.ga4; document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag("js", new Date()); gtag("config", M.ga4);
+    }
+    if (M.meta && !window.fbq) {
+      !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+      fbq("init", M.meta); fbq("track", "PageView");
+      if (/^\/proyectos\/[^/]+/.test(location.pathname)) fbq("track", "ViewContent", { content_name: document.title });
+    }
+  };
+  const consent = document.querySelector(".consent");
+  if (consent && M.activo) {
+    let pref = null; try { pref = localStorage.getItem("ma-consent"); } catch (e) {}
+    if (pref === "si") cargarPixeles();
+    else if (pref !== "no") {
+      consent.hidden = false;
+      const elegir = v => { try { localStorage.setItem("ma-consent", v); } catch (e) {} consent.hidden = true; if (v === "si") cargarPixeles(); };
+      consent.querySelector(".consent-si").addEventListener("click", () => elegir("si"));
+      consent.querySelector(".consent-no").addEventListener("click", () => elegir("no"));
+    }
+  }
+
+  const evento = (n, ga, meta) => {
+    enviar({ t: "ev", n, p: location.pathname });
+    if (window.gtag && ga) gtag("event", ga);
+    if (window.fbq && meta) fbq("track", meta);
+  };
+  window.medir = {
+    consulta: tipo => {
+      if (window.gtag) gtag("event", "generate_lead", { tipo });
+      if (window.fbq) fbq("track", "Lead", { content_category: tipo });
+    },
+  };
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href]");
+    if (!a) return;
+    const h = a.getAttribute("href");
+    if (/wa\.me|whatsapp/.test(h)) evento("whatsapp", "contacto_whatsapp", "Contact");
+    else if (h.startsWith("mailto:")) evento("email", "contacto_email", "Contact");
+    else if (/instagram\.com/.test(h)) evento("instagram", "click_instagram");
   });
 
   /* Año en footer */

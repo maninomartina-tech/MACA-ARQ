@@ -143,6 +143,9 @@ const leerJSON = (f, def) => existsSync(f) ? JSON.parse(readFileSync(f, "utf8"))
 const ENCUADRE = { centro: "50% 50%", arriba: "50% 25%", abajo: "50% 75%", izquierda: "30% 50%", derecha: "70% 50%" };
 const enc = e => ENCUADRE[e] || ENCUADRE.centro;
 const IMG = leerJSON("content/paginas.json", {});
+const MED = (leerJSON("content/config.json", {}).medicion) || {};
+const GA4 = /^G-[A-Z0-9]+$/.test(MED.ga4 || "") ? MED.ga4 : "";
+const PIXEL = /^[0-9]{8,20}$/.test(MED.meta_pixel || "") ? MED.meta_pixel : "";
 const foto = (o) => (o && o.imagen) ? { src: o.imagen, pos: enc(o.encuadre) } : null;
 CASOS.forEach(c => {
   const d = leerJSON(`content/proyectos/${c.slug}.json`, {});
@@ -315,9 +318,14 @@ function layout({ route, title, description, body, claro = false, current, intro
 <link rel="stylesheet" href="${R}assets/styles.css">
 ${intro ? `<script>try{var n=performance.getEntriesByType("navigation")[0],rl=n&&n.type==="reload",rm=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!rm&&(rl||!sessionStorage.getItem("ma-intro"))){document.documentElement.classList.add("con-intro");sessionStorage.setItem("ma-intro","1")}}catch(e){document.documentElement.classList.add("con-intro")}</script>` : ""}
 ${ld}
+<script>window.MEDICION=${JSON.stringify({ activo: !PREVIEW, ga4: GA4, meta: PIXEL })}</script>
 </head>
 <body${claro ? ' class="claro"' : ""}${PREVIEW ? " data-preview" : ""}>
 ${intro ? introHTML(R) : ""}
+${GA4 || PIXEL ? `<div class="consent" role="dialog" aria-label="Cookies de medición" hidden>
+  <p>Usamos cookies de ${[GA4 && "Google", PIXEL && "Meta"].filter(Boolean).join(" y ")} para medir las visitas y mejorar la web. ¿Las aceptás?</p>
+  <div><button type="button" class="consent-no">No, gracias</button><button type="button" class="consent-si">Aceptar</button></div>
+</div>` : ""}
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="header">
   <div class="wrap">
@@ -1162,6 +1170,10 @@ if (existsSync(OUT)) rmSync(OUT, { recursive: true });
 mkdirSync(OUT, { recursive: true });
 cpSync("src/assets", join(OUT, "assets"), { recursive: true });
 if (!PREVIEW) cpSync("src/admin", join(OUT, "admin"), { recursive: true });
+// Panel de análisis (en la vista previa muestra datos de ejemplo)
+mkdirSync(join(OUT, "admin", "analisis"), { recursive: true });
+writeFileSync(join(OUT, "admin", "analisis", "index.html"),
+  readFileSync("src/panel/analisis.html", "utf8").replace("window.ANALISIS_DEMO = false; /*DEMO*/", `window.ANALISIS_DEMO = ${PREVIEW};`));
 
 for (const p of pages) {
   const file = join(OUT, p.route, "index.html");

@@ -46,3 +46,12 @@ Configuración única:
 2. En GitHub → Settings → Developer settings → OAuth Apps → New: callback `https://api.netlify.com/auth/done`.
 3. En Netlify → Site configuration → Access & security → OAuth → Install provider → GitHub, con el Client ID y Secret.
 4. Quien edite necesita una cuenta de GitHub con permiso de escritura en el repo.
+
+## Análisis de visitas (/admin/analisis)
+
+Panel privado con visitantes, páginas vistas, consultas, clics a WhatsApp, origen y dispositivos.
+
+- Medición propia sin cookies: `netlify/functions/track.mjs` registra cada visita en Netlify Blobs; `submission-created.mjs` cuenta cada consulta del formulario; `stats.mjs` arma los datos del panel.
+- Configuración única: en Netlify → Site configuration → Environment variables, crear `ANALISIS_CLAVE` con la clave del panel (y opcionalmente `MEDICION_SAL` con un texto al azar). Volver a publicar.
+- Google Analytics 4 y Meta Pixel: cargar los IDs en /admin → Configuración → Medición. Se activan solo si la persona acepta el aviso de cookies.
+- Eventos enviados: Google `generate_lead`, `contacto_whatsapp`, `contacto_email`; Meta `Lead`, `Contact`, `ViewContent` (casos).

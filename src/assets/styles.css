@@ -937,3 +937,13 @@ a.celda:hover .celda-num { color: var(--tierra); transform: translateY(-6px) rot
 .wa-flotante:hover, .wa-flotante:focus-visible { transform: translateY(-3px) scale(1.05); background: var(--amarillo); }
 .con-intro .wa-flotante { opacity: 0; pointer-events: none; }
 @media (max-width: 760px) { .wa-flotante { width: 52px; height: 52px; } .wa-flotante svg { width: 25px; height: 25px; } }
+
+/* ---------- Aviso de cookies de medición ---------- */
+.consent { position: fixed; left: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); z-index: 70; max-width: 420px; background: var(--base); color: var(--borgona); border: 1px solid rgba(68,14,24,.18); box-shadow: 0 14px 40px rgba(42,8,14,.22); padding: 18px 20px; font-size: .86rem; line-height: 1.45; }
+.consent[hidden] { display: none; }
+.consent p { margin: 0 0 14px; }
+.consent div { display: flex; gap: 10px; justify-content: flex-end; }
+.consent button { font: inherit; font-weight: 600; font-size: .8rem; padding: 9px 16px; border-radius: 999px; cursor: pointer; border: 1px solid var(--borgona); background: transparent; color: var(--borgona); }
+.consent .consent-si { background: var(--borgona); color: var(--amarillo); }
+.con-intro .consent { display: none; }
+@media (max-width: 760px) { .consent { right: 16px; max-width: none; bottom: 84px; } }

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Análisis de la web · Manino Alemany Arch Studio</title>
+<meta name="claude:search" content="Panel privado de análisis de visitas de la web del estudio: visitantes, páginas vistas, consultas, clics de WhatsApp, origen de las visitas y dispositivos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23440E18'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23F8EEAE'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: "Bingo"; src: url("../../assets/fonts/Bingo-Regular.woff2") format("woff2"); font-display: swap; }
+:root {
+  --borgona: #440E18; --borgona-2: #741D2F; --amarillo: #F8EEAE; --tierra: #CB9A62;
+  --base: #F5F4F2; --crema: #EFEAE3; --tinta: #2A1A1C; --tinta-2: #6B5A5C; --linea: rgba(68,14,24,.12);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: Montserrat, system-ui, sans-serif; background: var(--base); color: var(--tinta); font-size: 15px; line-height: 1.5; }
+a { color: var(--borgona); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+header.top { background: var(--borgona); color: var(--amarillo); padding: 22px 0; }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.marca { font-family: Bingo, Montserrat, sans-serif; font-size: 1.5rem; letter-spacing: .01em; }
+.marca small { display: block; font-family: "Reenie Beanie", cursive; font-size: 1.25rem; color: var(--tierra); line-height: 1; }
+.top a { color: var(--amarillo); font-size: .82rem; font-weight: 600; opacity: .85; }
+.nav-top { display: flex; gap: 18px; flex-wrap: wrap; }
+h1 { font-family: Bingo, Montserrat, sans-serif; font-weight: 400; color: var(--borgona); font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin: 0; }
+h2 { font-family: Bingo, Montserrat, sans-serif; font-weight: 400; color: var(--borgona); font-size: 1.25rem; margin: 0 0 4px; }
+.sub { color: var(--tinta-2); font-size: .86rem; margin: 0 0 14px; }
+.gesto { font-family: "Reenie Beanie", cursive; color: var(--tierra); font-size: 1.6rem; line-height: 1; display: block; transform: rotate(-2deg); transform-origin: left; }
+.cab { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 36px 0 22px; }
+.periodo { display: inline-flex; border: 1px solid var(--borgona); border-radius: 999px; overflow: hidden; }
+.periodo button { font: inherit; font-size: .82rem; font-weight: 600; padding: 9px 16px; background: transparent; color: var(--borgona); border: 0; cursor: pointer; }
+.periodo button[aria-pressed="true"] { background: var(--borgona); color: var(--amarillo); }
+.demo { background: var(--amarillo); color: var(--borgona); border: 1px dashed var(--tierra); padding: 12px 16px; font-size: .86rem; margin-top: 22px; }
+.kpis { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--linea); border-left: 1px solid var(--linea); }
+.kpi { padding: 20px 20px 18px; border-right: 1px solid var(--linea); border-bottom: 1px solid var(--linea); background: #fff; }
+.kpi span { display: block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--tinta-2); }
+.kpi strong { display: block; font-size: 2.1rem; font-weight: 500; color: var(--borgona); line-height: 1.15; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+.kpi em { font-style: normal; font-size: .78rem; color: var(--tinta-2); }
+.kpi.destacado { background: var(--borgona); }
+.kpi.destacado span, .kpi.destacado em { color: rgba(248,238,174,.75); }
+.kpi.destacado strong { color: var(--amarillo); }
+.bloque { background: #fff; border: 1px solid var(--linea); padding: 22px; margin-top: 20px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+.grid2 .bloque { margin-top: 0; }
+/* Gráfico de barras por día */
+.grafico { position: relative; }
+.grafico svg { display: block; width: 100%; height: 240px; overflow: visible; }
+.grafico .eje text { font-size: 11px; fill: var(--tinta-2); font-family: Montserrat, sans-serif; }
+.grafico .grid line { stroke: var(--linea); stroke-width: 1; }
+.grafico .barra { fill: var(--borgona-2); }
+.grafico .barra.on { fill: var(--borgona); }
+.grafico .hit { fill: transparent; cursor: default; }
+.tip { position: absolute; pointer-events: none; background: var(--tinta); color: #fff; font-size: .78rem; padding: 8px 10px; border-radius: 4px; white-space: nowrap; transform: translate(-50%, -100%); margin-top: -10px; opacity: 0; transition: opacity .12s; z-index: 2; }
+.tip b { color: var(--amarillo); font-weight: 600; }
+.tip.on { opacity: 1; }
+details.tabla { margin-top: 12px; font-size: .82rem; }
+details.tabla summary { cursor: pointer; color: var(--tinta-2); font-weight: 600; }
+details.tabla table { margin-top: 10px; max-height: 260px; overflow: auto; display: block; }
+/* Listas con barras */
+.lista { list-style: none; margin: 0; padding: 0; }
+.lista li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 9px 0; border-bottom: 1px solid var(--linea); font-size: .88rem; }
+.lista li:last-child { border-bottom: 0; }
+.lista .nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lista .val { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--borgona); }
+.lista .val small { font-weight: 500; color: var(--tinta-2); margin-left: 6px; }
+.lista .bar { grid-column: 1 / -1; height: 6px; background: var(--crema); border-radius: 3px; overflow: hidden; }
+.lista .bar i { display: block; height: 100%; background: var(--tierra); border-radius: 3px; }
+.vacio { color: var(--tinta-2); font-size: .86rem; padding: 12px 0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--linea); font-variant-numeric: tabular-nums; }
+th { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); }
+.enlaces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.enlaces a { display: block; padding: 16px 18px; border: 1px solid var(--linea); background: var(--base); text-decoration: none; color: var(--tinta); font-size: .86rem; }
+.enlaces a strong { display: block; color: var(--borgona); font-size: .95rem; margin-bottom: 2px; }
+.enlaces a:hover { border-color: var(--borgona); }
+footer.pie { color: var(--tinta-2); font-size: .78rem; padding-top: 30px; padding-bottom: 50px; }
+/* Ingreso */
+.login { min-height: 100vh; display: grid; place-items: center; background: var(--borgona); padding: 20px; }
+.login form { background: var(--base); padding: 34px 30px; width: min(380px, 100%); }
+.login label { display: block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--tinta-2); margin: 18px 0 6px; }
+.login input { width: 100%; font: inherit; padding: 11px 12px; border: 1px solid rgba(68,14,24,.3); background: #fff; }
+.login button { margin-top: 16px; width: 100%; font: inherit; font-weight: 600; padding: 12px; border: 0; border-radius: 999px; background: var(--borgona); color: var(--amarillo); cursor: pointer; }
+.login .error { color: #a3243b; font-size: .82rem; margin: 10px 0 0; min-height: 1.2em; }
+[hidden] { display: none !important; }
+@media (max-width: 960px) { .kpis { grid-template-columns: repeat(2, 1fr); } .kpi.destacado { grid-column: 1 / -1; } .grid2, .enlaces { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="login" id="login" hidden>
+  <form id="form-login">
+    <span class="gesto">panel privado</span>
+    <h1>Análisis de la web</h1>
+    <label for="clave">Clave</label>
+    <input id="clave" type="password" autocomplete="current-password" required>
+    <button type="submit">Entrar</button>
+    <p class="error" id="error" role="alert"></p>
+  </form>
+</div>
+
+<div id="panel" hidden>
+  <header class="top">
+    <div class="wrap">
+      <div class="marca">Manino Alemany <small>análisis de la web</small></div>
+      <div class="nav-top"><a href="../" id="link-admin">Panel de imágenes</a><a href="/" id="ver-web">Ver la web</a><a href="#" id="salir">Salir</a></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="demo" id="demo" hidden><strong>Datos de ejemplo.</strong> Así se va a ver el panel cuando la web esté publicada en Netlify; estos números no son reales.</div>
+    <div class="cab">
+      <div>
+        <span class="gesto">cómo viene la web</span>
+        <h1 id="titulo">Últimos 30 días</h1>
+      </div>
+      <div class="periodo" role="group" aria-label="Período">
+        <button type="button" data-dias="7" aria-pressed="false">7 días</button>
+        <button type="button" data-dias="30" aria-pressed="true">30 días</button>
+        <button type="button" data-dias="90" aria-pressed="false">90 días</button>
+      </div>
+    </div>
+
+    <section class="kpis" aria-label="Resumen">
+      <div class="kpi"><span>Visitantes</span><strong id="k-vis">–</strong><em>personas distintas por día</em></div>
+      <div class="kpi"><span>Páginas vistas</span><strong id="k-pv">–</strong><em id="k-pv-x">&nbsp;</em></div>
+      <div class="kpi destacado"><span>Consultas enviadas</span><strong id="k-cons">–</strong><em id="k-cons-x">por el formulario</em></div>
+      <div class="kpi"><span>Conversión</span><strong id="k-conv">–</strong><em>consultas / visitantes</em></div>
+      <div class="kpi"><span>Clics a WhatsApp</span><strong id="k-wa">–</strong><em id="k-wa-x">&nbsp;</em></div>
+    </section>
+
+    <section class="bloque">
+      <h2>Visitantes por día</h2>
+      <p class="sub">Pasá el mouse por una barra para ver el detalle del día.</p>
+      <div class="grafico" id="grafico"><div class="tip" id="tip"></div></div>
+      <details class="tabla"><summary>Ver como tabla</summary><table id="tabla-dias"></table></details>
+    </section>
+
+    <div class="grid2">
+      <section class="bloque"><h2>Páginas más vistas</h2><p class="sub">Qué recorren las personas.</p><ul class="lista" id="l-paginas"></ul></section>
+      <section class="bloque"><h2>De dónde llegan</h2><p class="sub">Primera visita de cada persona en el día.</p><ul class="lista" id="l-origenes"></ul></section>
+      <section class="bloque"><h2>Proyectos más vistos</h2><p class="sub">Visitas a cada caso.</p><ul class="lista" id="l-proyectos"></ul></section>
+      <section class="bloque"><h2>Acciones</h2><p class="sub">Lo que hacen además de mirar.</p><ul class="lista" id="l-acciones"></ul></section>
+      <section class="bloque"><h2>Dispositivos</h2><p class="sub">Desde dónde navegan.</p><ul class="lista" id="l-dispositivos"></ul></section>
+      <section class="bloque">
+        <h2>Más herramientas</h2><p class="sub">Para leer las consultas y ver la publicidad.</p>
+        <div class="enlaces" style="grid-template-columns:1fr">
+          <a href="https://app.netlify.com/" target="_blank" rel="noopener"><strong>Leer las consultas</strong>Netlify → tu sitio → Forms</a>
+          <a href="https://analytics.google.com/" target="_blank" rel="noopener"><strong>Google Analytics</strong>Detalle de visitas y campañas de Google</a>
+          <a href="https://business.facebook.com/events_manager2" target="_blank" rel="noopener"><strong>Meta · Administrador de eventos</strong>Píxel, conversiones y públicos para anuncios</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="pie wrap">Medición propia sin cookies: no guarda datos personales ni direcciones IP. Actualizado: <span id="generado">–</span></footer>
+</div>
+
+<script>
+window.ANALISIS_DEMO = false;
+(() => {
+  const $ = id => document.getElementById(id);
+  const fmt = n => new Intl.NumberFormat("es-AR").format(Math.round(n));
+  const pct = (a, b) => b ? (a / b * 100).toLocaleString("es-AR", { maximumFractionDigits: 1 }) + "%" : "–";
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const fechaCorta = d => new Date(d + "T12:00:00").toLocaleDateString("es-AR", { day: "numeric", month: "short" });
+  const fechaLarga = d => new Date(d + "T12:00:00").toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" });
+
+  const NOMBRES = {
+    "/": "Inicio", "/proyectos/": "Proyectos", "/servicios/": "Servicios", "/asesorias/": "Asesorías",
+    "/metodo/": "Método", "/estudio/": "Estudio", "/contacto/": "Contacto",
+  };
+  const PROY = { "flores-en-fuego": "Flores en Fuego", "bollo-guella": "Bollo Güella", "ai-sushi": "AI Sushi", "michela": "Michela", "jm-alamo": "JM Álamo" };
+  const ACC = { consulta: "Consultas por el formulario", consulta_asesoria: "Consultas de asesoría", whatsapp: "Clics a WhatsApp", email: "Clics al email", instagram: "Clics a Instagram" };
+  const norm = p => { p = (p || "/").replace(/index\.html$/, ""); return p.endsWith("/") ? p : p + "/"; };
+  const nombrePagina = p => { p = norm(p); const m = p.match(/^\/proyectos\/([^/]+)\/$/); return m ? "Caso · " + (PROY[m[1]] || m[1]) : (NOMBRES[p] || p); };
+
+  // ---------- Datos de ejemplo (solo vista previa) ----------
+  const demo = dias => {
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const serie = [];
+    for (let i = dias - 1; i >= 0; i--) {
+      const d = new Date(Date.now() - i * 864e5); const dia = d.toISOString().slice(0, 10);
+      const finde = [0, 6].includes(d.getDay());
+      const vis = Math.round((finde ? 14 : 24) + rnd() * 18 + (dias - i) * 0.08);
+      const pv = Math.round(vis * (2.4 + rnd()));
+      const reparto = (total, pesos) => { const s = Object.values(pesos).reduce((a, b) => a + b, 0); const o = {}; for (const k in pesos) o[k] = Math.round(total * pesos[k] / s * (0.8 + rnd() * 0.4)); return o; };
+      serie.push({
+        dia, visitantes: vis, vistas: pv,
+        paginas: reparto(pv, { "/": 30, "/proyectos/": 14, "/proyectos/ai-sushi/": 9, "/proyectos/flores-en-fuego/": 8, "/proyectos/michela/": 7, "/servicios/": 8, "/asesorias/": 6, "/contacto/": 5, "/estudio/": 5, "/metodo/": 3, "/proyectos/bollo-guella/": 2, "/proyectos/jm-alamo/": 2 }),
+        origenes: reparto(vis, { Instagram: 46, Directo: 24, Google: 18, WhatsApp: 7, Facebook: 5 }),
+        dispositivos: reparto(vis, { Celular: 72, Computadora: 25, Tablet: 3 }),
+        eventos: { consulta: rnd() < 0.35 ? 1 : 0, consulta_asesoria: rnd() < 0.12 ? 1 : 0, whatsapp: Math.round(rnd() * 3), email: rnd() < 0.2 ? 1 : 0, instagram: Math.round(rnd() * 2) },
+      });
+    }
+    return { dias, serie, generado: new Date().toISOString() };
+  };
+
+  // ---------- Carga ----------
+  let clave = sessionStorage.getItem("ma-analisis") || "";
+  let dias = 30;
+  const cargar = async () => {
+    if (window.ANALISIS_DEMO) return demo(dias);
+    const res = await fetch(`/api/stats?dias=${dias}`, { headers: { "x-clave": clave } });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) { const e = new Error(json.error || "No se pudieron cargar los datos."); e.status = res.status; throw e; }
+    return json;
+  };
+
+  const sumar = (serie, campo) => { const o = {}; for (const d of serie) for (const [k, n] of Object.entries(d[campo] || {})) o[k] = (o[k] || 0) + n; return o; };
+
+  const lista = (el, entradas, total, vacioTxt) => {
+    entradas = entradas.filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    if (!entradas.length) { el.innerHTML = `<li class="vacio">${vacioTxt || "Todavía no hay datos."}</li>`; return; }
+    const max = entradas[0][1];
+    el.innerHTML = entradas.map(([k, n]) => `<li><span class="nom">${esc(k)}</span><span class="val">${fmt(n)}${total ? `<small>${pct(n, total)}</small>` : ""}</span><span class="bar"><i style="width:${(n / max * 100).toFixed(1)}%"></i></span></li>`).join("");
+  };
+
+  const grafico = serie => {
+    const cont = $("grafico"), tip = $("tip");
+    cont.querySelector("svg")?.remove();
+    const W = cont.clientWidth || 800, H = 240, mL = 36, mB = 26, mT = 8;
+    const max = Math.max(4, ...serie.map(d => d.visitantes));
+    const paso = Math.pow(10, Math.floor(Math.log10(max))); const tope = Math.ceil(max / paso) * paso;
+    const ticks = [0, tope / 2, tope];
+    const iw = W - mL, ih = H - mB - mT, bw = iw / serie.length, gap = Math.min(4, bw * 0.25);
+    const y = v => mT + ih - v / tope * ih;
+    const cadaN = Math.ceil(serie.length / (W < 600 ? 5 : 8));
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Visitantes por día"><g class="grid">${ticks.map(t => `<line x1="${mL}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/>`).join("")}</g><g class="eje">${ticks.map(t => `<text x="${mL - 8}" y="${y(t) + 4}" text-anchor="end">${fmt(t)}</text>`).join("")}`;
+    serie.forEach((d, i) => { if (i % cadaN === 0) s += `<text x="${mL + i * bw + bw / 2}" y="${H - 6}" text-anchor="middle">${fechaCorta(d.dia)}</text>`; });
+    s += `</g><g>`;
+    serie.forEach((d, i) => {
+      const x = mL + i * bw + gap / 2, w = Math.max(1, bw - gap), h = Math.max(0, ih - (y(d.visitantes) - mT));
+      const r = Math.min(4, w / 2, h);
+      const top = mT + ih - h;
+      s += h > 0 ? `<path class="barra" data-i="${i}" d="M${x} ${mT + ih} V${top + r} Q${x} ${top} ${x + r} ${top} H${x + w - r} Q${x + w} ${top} ${x + w} ${top + r} V${mT + ih} Z"/>` : "";
+      s += `<rect class="hit" data-i="${i}" x="${mL + i * bw}" y="${mT}" width="${bw}" height="${ih}"/>`;
+    });
+    s += `</g></svg>`;
+    cont.insertAdjacentHTML("beforeend", s);
+    const svg = cont.querySelector("svg");
+    svg.addEventListener("mousemove", e => {
+      const i = e.target.dataset?.i; if (i === undefined) return;
+      const d = serie[i];
+      svg.querySelectorAll(".barra").forEach(b => b.classList.toggle("on", b.dataset.i === i));
+      const cons = (d.eventos?.consulta || 0) + (d.eventos?.consulta_asesoria || 0);
+      tip.innerHTML = `${fechaLarga(d.dia)}<br><b>${fmt(d.visitantes)}</b> visitantes · ${fmt(d.vistas)} páginas${cons ? ` · <b>${cons}</b> consulta${cons > 1 ? "s" : ""}` : ""}`;
+      const r = cont.getBoundingClientRect();
+      tip.style.left = Math.min(Math.max(e.clientX - r.left, 110), r.width - 110) + "px";
+      tip.style.top = (y(d.visitantes) * (svg.clientHeight / H)) + "px";
+      tip.classList.add("on");
+    });
+    svg.addEventListener("mouseleave", () => { tip.classList.remove("on"); svg.querySelectorAll(".barra").forEach(b => b.classList.remove("on")); });
+    $("tabla-dias").innerHTML = `<tr><th>Día</th><th>Visitantes</th><th>Páginas</th><th>Consultas</th><th>WhatsApp</th></tr>` +
+      serie.slice().reverse().map(d => `<tr><td>${fechaCorta(d.dia)}</td><td>${fmt(d.visitantes)}</td><td>${fmt(d.vistas)}</td><td>${(d.eventos?.consulta || 0) + (d.eventos?.consulta_asesoria || 0)}</td><td>${d.eventos?.whatsapp || 0}</td></tr>`).join("");
+  };
+
+  let ultimo = null;
+  const pintar = data => {
+    ultimo = data;
+    const s = data.serie;
+    const vis = s.reduce((a, d) => a + d.visitantes, 0), pv = s.reduce((a, d) => a + d.vistas, 0);
+    const ev = sumar(s, "eventos"); const cons = (ev.consulta || 0) + (ev.consulta_asesoria || 0);
+    $("titulo").textContent = `Últimos ${data.dias} días`;
+    $("k-vis").textContent = fmt(vis);
+    $("k-pv").textContent = fmt(pv);
+    $("k-pv-x").textContent = vis ? `${(pv / vis).toLocaleString("es-AR", { maximumFractionDigits: 1 })} páginas por visitante` : "\u00a0";
+    $("k-cons").textContent = fmt(cons);
+    $("k-cons-x").textContent = ev.consulta_asesoria ? `${fmt(ev.consulta_asesoria)} de asesoría` : "por el formulario";
+    $("k-conv").textContent = pct(cons, vis);
+    $("k-wa").textContent = fmt(ev.whatsapp || 0);
+    $("k-wa-x").textContent = ev.email ? `y ${fmt(ev.email)} al email` : "\u00a0";
+    grafico(s);
+    const pag = sumar(s, "paginas"), porNombre = {};
+    for (const [p, n] of Object.entries(pag)) { const k = nombrePagina(p); porNombre[k] = (porNombre[k] || 0) + n; }
+    lista($("l-paginas"), Object.entries(porNombre), pv);
+    const ori = sumar(s, "origenes"); lista($("l-origenes"), Object.entries(ori), Object.values(ori).reduce((a, b) => a + b, 0));
+    lista($("l-proyectos"), Object.entries(porNombre).filter(([k]) => k.startsWith("Caso · ")).map(([k, n]) => [k.slice(7), n]), 0, "Todavía nadie entró a un caso.");
+    lista($("l-acciones"), Object.entries(ev).map(([k, n]) => [ACC[k] || k, n]), 0, "Todavía no hay acciones registradas.");
+    const dis = sumar(s, "dispositivos"); lista($("l-dispositivos"), Object.entries(dis), Object.values(dis).reduce((a, b) => a + b, 0));
+    $("generado").textContent = new Date(data.generado).toLocaleString("es-AR", { dateStyle: "medium", timeStyle: "short" });
+  };
+
+  const mostrar = async () => {
+    try {
+      const data = await cargar();
+      $("login").hidden = true; $("panel").hidden = false;
+      pintar(data);
+    } catch (e) {
+      $("panel").hidden = true; $("login").hidden = false;
+      if (e.status === 401) { sessionStorage.removeItem("ma-analisis"); clave = ""; }
+      $("error").textContent = clave || e.status !== 401 ? e.message : "";
+    }
+  };
+
+  $("form-login").addEventListener("submit", e => {
+    e.preventDefault(); clave = $("clave").value; sessionStorage.setItem("ma-analisis", clave); mostrar();
+  });
+  $("salir").addEventListener("click", e => { e.preventDefault(); sessionStorage.removeItem("ma-analisis"); clave = ""; $("panel").hidden = true; $("login").hidden = false; $("error").textContent = ""; });
+  document.querySelectorAll(".periodo button").forEach(b => b.addEventListener("click", () => {
+    dias = +b.dataset.dias;
+    document.querySelectorAll(".periodo button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    mostrar();
+  }));
+  let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => ultimo && grafico(ultimo.serie), 150); });
+
+  if (window.ANALISIS_DEMO) { $("demo").hidden = false; $("ver-web").href = "../../index.html"; $("salir").hidden = true; $("link-admin").hidden = true; mostrar(); }
+  else if (clave) mostrar();
+  else $("login").hidden = false;
+})();
+</script>
+</body>
+</html>
