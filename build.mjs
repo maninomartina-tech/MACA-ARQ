@@ -383,7 +383,7 @@ ${body(link, R)}
       </div>
     </div>
     <div class="footer-legal">
-      <span>© <span data-anio>2026</span> ${SITE.nombre}</span>
+      <span>© <span data-anio>2026</span> ${SITE.nombre}</span>${PREVIEW ? ` · <a href="${R}admin/analisis/index.html" style="color:inherit">Panel de análisis (ejemplo)</a>` : ""}
       <span>Arquitectura comercial, corporativa y experiencias de marca · Mendoza</span>
     </div>
   </div>
